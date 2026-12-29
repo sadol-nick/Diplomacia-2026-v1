@@ -107,6 +107,16 @@ def atualizar_feudos(mapa, regras, estado):
     return mudancas
 
 
+def previsto(mapa, regras, estado):
+    """No Outono, enquanto se espera a Fase 3 e 4, devolve uma cópia com os Feudos já de quem está no Castelo, que é como a
+    Fase 4 será julgada. Só para mostrar: uma retirada ainda pode mudar um Castelo. Fora dessa hora, devolve o próprio estado."""
+    if estado.fase != 'retiradas' or estado.estacao != 'Outono':
+        return estado
+    e = estado.copia()
+    atualizar_feudos(mapa, regras, e)
+    return e
+
+
 # ------------------------------------------------------------------ Deposição Real e renascimento
 def depor(estado, reino, regras):
     """Jogador abandonou: mercenários dispensados, demais unidades ficam estacionárias para sempre."""

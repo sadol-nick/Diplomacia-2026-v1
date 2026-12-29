@@ -145,7 +145,8 @@ def tabelas():
             'territorios': {t: {'feudo': d['feudo'], 'numero': d['numero'], 'castelo': bool(d['castelo']), 'costeiro': bool(d['costeiro'])}
                             for t, d in m.territorios.items()},
             'feudos': {f.sigla: {'nome': f.nome, 'grupo': f.grupo, 'origem': f.reino_origem, 'castelo': f.castelo,
-                                 'territorios': f.territorios} for f in m.feudos.values()},
+                                 'territorios': f.territorios, 'recrutamento': r.recrutamento_feudo(len(f.territorios))}
+                       for f in m.feudos.values()},
             'reinos': {n: {'cor': d['cor'], 'cor_clara': d['cor_clara']} for n, d in m.reinos.items()},
             'exercito': {a: sorted(b) for a, b in sorted(m.exercito.items()) if b},
             'nau': {a: sorted(b) for a, b in sorted(m.nau.items()) if b},
@@ -155,6 +156,9 @@ def tabelas():
                      for t, u in r.unidades.items()},
         'niveis': [{'titulo': n.titulo, 'hierarquia': n.hierarquia, 'castelo': n.castelo, 'tn': n.tn, 'producao': n.producao,
                     'custo': n.custo_elevacao} for n in r.niveis],
+        # limite de Infantarias e Cavalarias para cada TN inteira, de 0 ao máximo possível
+        'limites': {u: [r.limite(u, t) for t in range(int(max(len(m.feudos) for m in map(_mapa, _mapas())) * max(n.tn for n in r.niveis)) + 1)]
+                    for u in ('I', 'K')},
         'turnos': r.p['partida']['turnos'],
         'mapas': mapas,
         'pecas': dict(icones.PECAS),

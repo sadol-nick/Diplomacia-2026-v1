@@ -139,9 +139,31 @@ export class Posicao {
   }
 
   // o Feudo de um Castelo que muda de mãos nesta mesma Fase 4 já conta: quem termina a Fase 3 no Castelo é o novo dono
-  donoNaFase4(f) {
-    const u = this.em.get(this.M.feudos[f].castelo);
-    return u && u.reino && !u.passagem ? u.reino : this.e.donos[f];
+  // (ret: retiradas já escolhidas, que também podem terminar num Castelo)
+  donoNaFase4(f, ret = {}) {
+    const c = this.M.feudos[f].castelo, u = this.em.get(c);
+    if (u) return u.reino && !u.passagem ? u.reino : this.e.donos[f];
+    const p = this.e.retiradas.find(k => ret[k.local]?.acao === 'M' && ret[k.local].destino === c && !ret[k.local].passagem);
+    return p ? p.reino : this.e.donos[f];
+  }
+
+  donosPrevistos(ret) {
+    return this.e.fase === 'retiradas' && this.e.estacao === 'Outono'
+      ? Object.fromEntries(Object.keys(this.M.feudos).map(f => [f, this.donoNaFase4(f, ret)])) : this.e.donos;
+  }
+
+  // como o Reino chega à Fase 4 e como fica com as ordens já montadas (as mesmas contas do Juiz)
+  recursos(reino, ret = {}, f4 = []) {
+    const donos = this.donosPrevistos(ret), M = this.M, T = this.T, meus = Object.keys(M.feudos).filter(f => donos[f] === reino);
+    const sobe = new Set(f4.filter(o => o.acao === 'ETN').map(o => o.feudo)), sai = new Set(f4.filter(o => o.acao === 'D').map(o => o.local));
+    const tn = meus.reduce((s, f) => s + T.niveis[Math.min(this.e.niveis[f] + (sobe.has(f) ? 1 : 0), T.niveis.length - 1)].tn, 0);
+    const us = [...this.e.unidades.filter(u => u.reino === reino && !sai.has(u.local)),
+      ...this.e.retiradas.filter(p => p.reino === reino && ret[p.local]?.acao === 'M' && ret[p.local].destino),
+      ...f4.filter(o => o.acao === 'CRIAR')].filter(u => !u.merc);
+    const n = t => us.filter(u => u.tipo === t).length, lim = t => T.limites[t][Math.min(Math.floor(tn), T.limites[t].length - 1)];
+    return { feudos: meus.length, tn, recrutamento: meus.reduce((s, f) => s + M.feudos[f].recrutamento, 0),
+      usado: us.reduce((s, u) => s + T.unidades[u.tipo].custo, 0), I: n('I'), K: n('K'), limI: lim('I'), limK: lim('K'),
+      ganhos: meus.filter(f => this.e.donos[f] !== reino), perdidos: Object.keys(M.feudos).filter(f => this.e.donos[f] === reino && donos[f] !== reino) };
   }
 
   castelosLivres(reino, retiradas = []) {
@@ -149,8 +171,8 @@ export class Posicao {
       && !retiradas.includes(d.castelo)).map(([, d]) => d.castelo).sort();
   }
 
-  feudosElevaveis(reino) {
-    return Object.keys(this.M.feudos).filter(f => this.donoNaFase4(f) === reino && this.e.niveis[f] + 1 < this.T.niveis.length).sort();
+  feudosElevaveis(reino, ret) {
+    return Object.keys(this.M.feudos).filter(f => this.donoNaFase4(f, ret) === reino && this.e.niveis[f] + 1 < this.T.niveis.length).sort();
   }
 }
 

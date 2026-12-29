@@ -303,13 +303,18 @@ def arquivar(carimbo):
                  + '</ul><p><a href="../">Voltar</a></p></main></body></html>')
 
 
+PREVISTO = ('<p><small>Previsão: Feudos, Recrutamento e TN já contam os Castelos ocupados neste Outono, como o Juiz fará depois das retiradas. '
+            'Uma retirada ainda pode mudar um Castelo.</small></p>')
+
+
 def publicar(mapa, regras, e, endereco='', site_url='', onu=''):
     os.makedirs(DOCS, exist_ok=True)
     open(os.path.join(DOCS, '.nojekyll'), 'w').close()
     _publicar_jogar(regras, e, endereco, onu)
     _copiar_publicos()
     turnos = _turnos()
-    tabs = _tabelas(mapa, regras, e)
+    ep = economia.previsto(mapa, regras, e)               # Outono, Fases 3 e 4: já com os Castelos conquistados
+    tabs = _tabelas(mapa, regras, ep)
     arqs = _planilhas(tabs)
     graf = _graficos(mapa, e)
     # mapa mais recente
@@ -346,7 +351,7 @@ def publicar(mapa, regras, e, endereco='', site_url='', onu=''):
         L.append('</ul>')
     if atual:
         L.append(f'<h2>Mapa</h2><div class="mapa"><a href="turnos/{_e(atual)}"><img src="turnos/{_e(atual)}" alt="Mapa atual da partida"></a></div>')
-    L.append('<h2>Reinos</h2>' + _tabela_html(tabs['Reinos'], cores))
+    L.append('<h2>Reinos</h2>' + (PREVISTO if ep is not e else '') + _tabela_html(tabs['Reinos'], cores))
     L.append('<p><small>O Tesouro estimado soma a Produção e desconta só os gastos visíveis. Transferências não entram.</small></p>')
     if graf:
         L.append('<h2>Evolução</h2><div class="graficos">' + ''.join(f'<img src="dados/{g}" alt="Gráfico por Reino e por turno: {_e(t)}">' for g, t in graf) + '</div>')

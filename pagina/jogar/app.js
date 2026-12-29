@@ -73,6 +73,8 @@ class Mesa {
     }
     return out;
   }
+  // Outono, Fases 3 e 4: o Feudo já aparece com quem está no Castelo, porque é assim que o Juiz vai julgar a Fase 4
+  donos() { return this.P.donosPrevistos(this.plano.ret); }
   texto(r = this.reino) { return this.linhas(r).map(l => l.t).join('\n'); }
 
   // pergunta ao Juiz se as ordens valem; a resposta chega depois e redesenha
@@ -234,6 +236,20 @@ function cartaRetirada(m, p) {
       o.acao === 'M' && !m.P.ehMar(o.destino) ? h('div', { class: 'larga' }, marcador('rp-' + p.local, 'de Passagem', o.passagem, v => por({ ...o, passagem: v }))) : null), aviso);
 }
 
+function blocoRecursos(m) {
+  const r = m.reino, x = m.P.recursos(r, m.plano.ret, m.plano.f4[r]), nomes = fs => fs.map(f => m.M.feudos[f].nome).join(', '), livre = x.recrutamento - x.usado;
+  const quadro = (t, v, ruim) => h('div', { class: ruim ? 'ruim' : '' }, h('span', {}, t), h('b', {}, v));
+  const abertas = m.e.retiradas.some(p => p.reino !== r && p.opcoes.some(o => m.M.territorios[o]?.castelo));
+  return h('div', { class: 'recursos', id: 'recursos' },
+    x.ganhos.length ? h('p', {}, h('b', {}, `Conquistado neste Outono: ${nomes(x.ganhos)}.`), ' Já conta nos números abaixo.') : null,
+    x.perdidos.length ? h('p', {}, h('b', {}, `Perdido neste Outono: ${nomes(x.perdidos)}.`)) : null,
+    h('div', { class: 'quadros' }, quadro('Recrutamento livre', `${num(livre)} de ${num(x.recrutamento)}`, livre < 0), quadro('Infantarias', `${x.I} de ${x.limI}`, x.I > x.limI),
+      quadro('Cavalarias', `${x.K} de ${x.limK}`, x.K > x.limK), quadro('TN', num(x.tn))),
+    livre < 0 || x.I > x.limI || x.K > x.limK ? h('p', {}, 'Acima do limite: dispense unidades ou tire criações. Se nada mudar, o Juiz escolhe pela regra.') : null,
+    !x.feudos ? h('p', {}, 'Sem nenhum Feudo, o Reino ressurge num Feudo neutro, se houver, e pode criar unidades nele.') : null,
+    h('p', { class: 'fraca' }, x.ganhos.length ? 'As Coroas dos Feudos novos entram na próxima Primavera. ' : '', abertas ? 'Previsão: a retirada de outro Reino ainda pode mudar um Castelo.' : ''));
+}
+
 function blocoFase4(m) {
   const r = m.reino, L = m.plano.f4[r] ||= [], P = m.P;
   const trocar = (i, n) => { L[i] = { ...L[i], ...n }; m.mudou(); }, somar = o => { L.push(o); m.mudou(); };
@@ -241,7 +257,7 @@ function blocoFase4(m) {
   const usados = i => L.filter((o, j) => j !== i && o.acao === 'CRIAR').map(o => o.local);
   const livres = i => [...new Set([...P.castelosLivres(r, Object.values(m.plano.ret).map(o => o?.destino)),
     ...saindo.filter(l => m.M.territorios[l]?.castelo && P.donoNaFase4(P.feudoDe(l)) === r)])].filter(c => !usados(i).includes(c)).sort();
-  const elevaveis = i => P.feudosElevaveis(r).filter(f => !L.some((o, j) => j !== i && o.acao === 'ETN' && o.feudo === f));
+  const elevaveis = i => P.feudosElevaveis(r, m.plano.ret).filter(f => !L.some((o, j) => j !== i && o.acao === 'ETN' && o.feudo === f));
   const dispensaveis = i => m.unidades(r).filter(u => !L.some((o, j) => j !== i && o.acao === 'D' && o.local === u.local));
   const outros = m.reinos().filter(x => x !== r && !m.e.depostos.includes(x));
   const linha = (o, i) => {
@@ -259,7 +275,7 @@ function blocoFase4(m) {
   };
   const castelo = livres(-1)[0], feudo = elevaveis(-1)[0], sair = dispensaveis(-1)[0];
   const tesouro = m.simulador ? m.e.tesouro[r] : m.tesouro, estimado = m.e.tesouro_estimado?.[r] ?? m.e.tesouro[r];
-  return [h('h2', {}, 'Fase 4 · Atualização dos Feudos'),
+  return [h('h2', {}, 'Fase 4 · Atualização dos Feudos'), blocoRecursos(m),
     h('div', { class: 'topo' }, h('label', {}, h('span', {}, m.simulador ? `Tesouro de ${r} (Coroas)` : 'Seu Tesouro, do último extrato (fica só neste aparelho)'),
       h('input', { type: 'text', inputmode: 'decimal', id: 'tesouro', value: tesouro === null ? '' : num(tesouro), placeholder: `em branco, vale o estimado: ${num(estimado)}`, onchange: ev => {
         const v = parseFloat(ev.target.value.replace(',', '.')), ok = Number.isFinite(v) ? Math.max(-999, Math.min(9999, v)) : null;
@@ -431,7 +447,7 @@ function blocoReinos() {
   return h('details', { id: 'tabela', ontoggle: async ev => {
     if (!ev.target.open) return;
     try {
-      const { reinos } = await juiz.chamar('indicadores', { estado: S.e });
+      const { reinos } = await juiz.chamar('indicadores', { estado: { ...S.e, donos: S.donos() } });
       const cab = ['Reino', 'Feudos', 'Terr.', 'TN', 'Recr. usado', 'Lim. I/K', 'Merc.', 'Prod./Ano', 'Tesouro'];
       corpo.replaceChildren(h('div', { class: 'rolar' }, h('table', {}, h('thead', {}, h('tr', {}, cab.map(c => h('th', {}, c)))), h('tbody', {}, Object.entries(reinos).filter(([r]) => !S.e.eliminados.includes(r)).map(([r, d]) =>
         h('tr', {}, h('td', {}, bandeira(S, r), r), [d.feudos, d.territorios, num(d.tn), `${num(d.custo_unidades)}/${num(d.recrutamento)}`, `${d.limite_I}/${d.limite_K}`, d.mercenarios, num(d.producao_anual), num(S.e.tesouro[r])].map(c => h('td', {}, String(c)))))))));
@@ -555,13 +571,13 @@ function legenda(m) {
   }
   const r = m.info;
   if (!r || !(r in m.M.territorios || r in m.M.mares)) return '';
-  const u = m.P.em.get(r), t = m.M.territorios[r], p = m.e.fase === 'retiradas' && m.e.retiradas.find(k => k.local === r);
-  return [onde(m, r), t ? `${t.castelo ? T.niveis[m.e.niveis[t.feudo]].castelo + ', ' : ''}${m.e.donos[t.feudo] ? 'de ' + m.e.donos[t.feudo] : 'neutro'}` : '', u ? `${nomeUnidade(u)} ${u.reino ? 'de ' + u.reino : 'neutra'}` : '', p ? `${nomeUnidade(p)} de ${p.reino} em retirada` : ''].filter(Boolean).join(' · ');
+  const u = m.P.em.get(r), t = m.M.territorios[r], dono = t && m.donos()[t.feudo], p = m.e.fase === 'retiradas' && m.e.retiradas.find(k => k.local === r);
+  return [onde(m, r), t ? `${t.castelo ? T.niveis[m.e.niveis[t.feudo]].castelo + ', ' : ''}${dono ? 'de ' + dono : 'neutro'}` : '', u ? `${nomeUnidade(u)} ${u.reino ? 'de ' + u.reino : 'neutra'}` : '', p ? `${nomeUnidade(p)} de ${p.reino} em retirada` : ''].filter(Boolean).join(' · ');
 }
 
 function enquadrarReino(m) {
   const r = m.reino;
-  mapa.enquadrar([...m.unidades(r).map(u => u.local), ...Object.entries(m.M.feudos).filter(([f]) => m.e.donos[f] === r).map(([, d]) => d.castelo)]);
+  mapa.enquadrar([...m.unidades(r).map(u => u.local), ...Object.entries(m.M.feudos).filter(([f]) => m.donos()[f] === r).map(([, d]) => d.castelo)]);
 }
 
 async function trocarPosicao(m, estado) {
@@ -603,7 +619,7 @@ function desenhar() {
   }
   for (const a of ['ordens', 'simulador']) $('aba-' + a).setAttribute('aria-selected', String(a === aba));
   $('legenda').textContent = legenda(m);
-  if (mapa.pasta === (m.e.mapa || 'mapa')) mapa.mostrar({ estado: m.e, setas: setas(m), opcoes: m === S && S.editando ? new Set() : destinosDoToque(m), selecao: m === S && S.editando ? S.regiao : m.sel, pilhados: m.e.pilhados, desalojadas: m.e.fase === 'retiradas' ? m.e.retiradas : [] });
+  if (mapa.pasta === (m.e.mapa || 'mapa')) mapa.mostrar({ estado: m === S && S.editando ? m.e : { ...m.e, donos: m.donos() }, setas: setas(m), opcoes: m === S && S.editando ? new Set() : destinosDoToque(m), selecao: m === S && S.editando ? S.regiao : m.sel, pilhados: m.e.pilhados, desalojadas: m.e.fase === 'retiradas' ? m.e.retiradas : [] });
 }
 
 function irPara(nova, semHistorico) {

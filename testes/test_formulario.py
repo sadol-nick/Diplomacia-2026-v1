@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from motor import navegador, site
+from motor import economia, navegador, site
 from motor.dados import RAIZ, carregar_regras
 from testes.estresse import textos_aleatorios
 
@@ -54,7 +54,7 @@ def test_toda_ordem_oferecida_pelo_formulario_vale_para_o_juiz():
     r = subprocess.run([NODE, os.path.join(RAIZ, 'testes', 'formulario_aleatorio.mjs')], input=entrada, capture_output=True,
                        text=True, encoding='utf-8')
     assert r.returncode == 0, r.stderr[-2000:]
-    contas, ordens, fases = {}, 0, set()
+    contas, ordens, fases, mudou = {}, 0, set(), 0
     for e, s in zip(casos, json.loads(r.stdout)):
         assert s['link']                                        # o cenário volta igual do link
         fases.add((e['fase'], e['estacao']))
@@ -72,6 +72,17 @@ def test_toda_ordem_oferecida_pelo_formulario_vale_para_o_juiz():
                 ok = l['situacao'] != 'anulada' or 'comboio ordenado' in l['motivo'] or l['motivo'].startswith(
                     ('Tesouro', 'limite', 'Limite', 'Coroas', 'Recrutamento', 'recrutamento', 'não há', 'o Castelo', 'outra unidade'))
                 assert ok, (reino, l)
+        # os números que a página mostra antes da Fase 4 são os que o Juiz usa depois de atualizar os Feudos
+        m, est = navegador.abrir(e)
+        prev = economia.previsto(m, carregar_regras(), est)
+        assert s['donos'] == prev.donos
+        mudou += prev.donos != est.donos
+        for r, d in economia.indicadores(m, carregar_regras(), prev).items():
+            x = s['recursos'][r]
+            reg = [u.tipo for u in prev.unidades if u.reino == r and not u.merc]
+            assert (x['feudos'], x['tn'], x['recrutamento'], x['usado'], x['limI'], x['limK'], x['I'], x['K']) == (
+                d['feudos'], d['tn'], d['recrutamento'], d['custo_unidades'], d['limite_I'], d['limite_K'], reg.count('I'), reg.count('K')), r
+    assert mudou >= 3
     assert ordens > 2000 and min(contas.get(k, 0) for k in 'EMSC') > 60, contas
     assert ('retiradas', 'Outono') in fases
 
