@@ -1,0 +1,3194 @@
+{
+ "feudos": [
+  {
+   "id": 0,
+   "name": "London",
+   "abbr": "Lon",
+   "group": "GB",
+   "kingdom": "London",
+   "n": 4,
+   "city": [
+    -0.1,
+    51.5
+   ],
+   "terrs": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "area": 31803
+  },
+  {
+   "id": 1,
+   "name": "Hampshire",
+   "abbr": "Ham",
+   "group": "GB",
+   "kingdom": "London",
+   "n": 3,
+   "city": [
+    -1.1,
+    50.84
+   ],
+   "terrs": [
+    6,
+    5,
+    4
+   ],
+   "area": 23848
+  },
+  {
+   "id": 2,
+   "name": "Stafford",
+   "abbr": "Sta",
+   "group": "GB",
+   "kingdom": "London",
+   "n": 3,
+   "city": [
+    -2.12,
+    52.81
+   ],
+   "terrs": [
+    8,
+    9,
+    7
+   ],
+   "area": 23858
+  },
+  {
+   "id": 3,
+   "name": "Cornwall",
+   "abbr": "Cor",
+   "group": "GB",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -3.53,
+    50.72
+   ],
+   "terrs": [
+    10,
+    12,
+    11
+   ],
+   "area": 18434
+  },
+  {
+   "id": 4,
+   "name": "Wales",
+   "abbr": "Wal",
+   "group": "GB",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -4.27,
+    53.14
+   ],
+   "terrs": [
+    14,
+    15,
+    13
+   ],
+   "area": 29306
+  },
+  {
+   "id": 5,
+   "name": "York",
+   "abbr": "Yor",
+   "group": "GB",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -1.08,
+    53.96
+   ],
+   "terrs": [
+    17,
+    16,
+    18
+   ],
+   "area": 23884
+  },
+  {
+   "id": 6,
+   "name": "Scotland",
+   "abbr": "Sco",
+   "group": "GB",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -3.19,
+    55.95
+   ],
+   "terrs": [
+    21,
+    19,
+    20
+   ],
+   "area": 23876
+  },
+  {
+   "id": 7,
+   "name": "Leinster",
+   "abbr": "Lei",
+   "group": "IE",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -6.26,
+    53.35
+   ],
+   "terrs": [
+    24,
+    23,
+    22
+   ],
+   "area": 28348
+  },
+  {
+   "id": 8,
+   "name": "Munster",
+   "abbr": "Mun",
+   "group": "IE",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -8.47,
+    51.9
+   ],
+   "terrs": [
+    25,
+    27,
+    26
+   ],
+   "area": 28339
+  },
+  {
+   "id": 9,
+   "name": "Connacht",
+   "abbr": "Con",
+   "group": "IE",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -9.05,
+    53.27
+   ],
+   "terrs": [
+    29,
+    30,
+    28
+   ],
+   "area": 28325
+  },
+  {
+   "id": 10,
+   "name": "Île-de-France",
+   "abbr": "Ile",
+   "group": "FR",
+   "kingdom": "Île-de-France",
+   "n": 4,
+   "city": [
+    2.35,
+    48.86
+   ],
+   "terrs": [
+    34,
+    33,
+    31,
+    32
+   ],
+   "area": 32415
+  },
+  {
+   "id": 11,
+   "name": "Ponthieu",
+   "abbr": "Pon",
+   "group": "FR",
+   "kingdom": "Île-de-France",
+   "n": 3,
+   "city": [
+    1.61,
+    50.73
+   ],
+   "terrs": [
+    35,
+    37,
+    36
+   ],
+   "area": 24265
+  },
+  {
+   "id": 12,
+   "name": "Normandie",
+   "abbr": "Nor",
+   "group": "FR",
+   "kingdom": "Île-de-France",
+   "n": 3,
+   "city": [
+    0.11,
+    49.49
+   ],
+   "terrs": [
+    39,
+    38,
+    40
+   ],
+   "area": 24298
+  },
+  {
+   "id": 13,
+   "name": "Aquitaine",
+   "abbr": "Aqu",
+   "group": "FR",
+   "kingdom": "Aquitaine",
+   "n": 4,
+   "city": [
+    -0.58,
+    44.84
+   ],
+   "terrs": [
+    41,
+    42,
+    44,
+    43
+   ],
+   "area": 32025
+  },
+  {
+   "id": 14,
+   "name": "Périgord",
+   "abbr": "Per",
+   "group": "FR",
+   "kingdom": "Aquitaine",
+   "n": 3,
+   "city": [
+    0.72,
+    45.18
+   ],
+   "terrs": [
+    46,
+    47,
+    45
+   ],
+   "area": 24288
+  },
+  {
+   "id": 15,
+   "name": "Poitou",
+   "abbr": "Poi",
+   "group": "FR",
+   "kingdom": "Aquitaine",
+   "n": 3,
+   "city": [
+    -1.15,
+    46.16
+   ],
+   "terrs": [
+    48,
+    50,
+    49
+   ],
+   "area": 24296
+  },
+  {
+   "id": 16,
+   "name": "Flandre",
+   "abbr": "Fla",
+   "group": "FR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    3.06,
+    50.63
+   ],
+   "terrs": [
+    52,
+    51,
+    53
+   ],
+   "area": 24302
+  },
+  {
+   "id": 17,
+   "name": "Champagne",
+   "abbr": "Chm",
+   "group": "FR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    4.07,
+    48.3
+   ],
+   "terrs": [
+    55,
+    54,
+    56
+   ],
+   "area": 24294
+  },
+  {
+   "id": 18,
+   "name": "Bretagne",
+   "abbr": "Bre",
+   "group": "FR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -1.68,
+    48.11
+   ],
+   "terrs": [
+    59,
+    58,
+    57
+   ],
+   "area": 24235
+  },
+  {
+   "id": 19,
+   "name": "Anjou",
+   "abbr": "Anj",
+   "group": "FR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -0.55,
+    47.47
+   ],
+   "terrs": [
+    61,
+    60,
+    62
+   ],
+   "area": 24351
+  },
+  {
+   "id": 20,
+   "name": "Orléanais",
+   "abbr": "Orl",
+   "group": "FR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    1.91,
+    47.9
+   ],
+   "terrs": [
+    65,
+    63,
+    64
+   ],
+   "area": 24306
+  },
+  {
+   "id": 21,
+   "name": "Bourgogne",
+   "abbr": "Bou",
+   "group": "FR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    5.04,
+    47.32
+   ],
+   "terrs": [
+    68,
+    67,
+    66
+   ],
+   "area": 24297
+  },
+  {
+   "id": 22,
+   "name": "Nevers",
+   "abbr": "Nev",
+   "group": "FR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    3.16,
+    46.99
+   ],
+   "terrs": [
+    69,
+    70,
+    71
+   ],
+   "area": 24301
+  },
+  {
+   "id": 23,
+   "name": "Limoges",
+   "abbr": "Lim",
+   "group": "FR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    1.26,
+    45.83
+   ],
+   "terrs": [
+    73,
+    72,
+    74
+   ],
+   "area": 24310
+  },
+  {
+   "id": 24,
+   "name": "Auvergne",
+   "abbr": "Auv",
+   "group": "FR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    3.08,
+    45.78
+   ],
+   "terrs": [
+    75,
+    77,
+    76
+   ],
+   "area": 24302
+  },
+  {
+   "id": 25,
+   "name": "Cisjurania",
+   "abbr": "Cis",
+   "group": "FR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    4.83,
+    45.76
+   ],
+   "terrs": [
+    78,
+    79,
+    80
+   ],
+   "area": 24311
+  },
+  {
+   "id": 26,
+   "name": "Gascogne",
+   "abbr": "Gas",
+   "group": "FR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -1.47,
+    43.49
+   ],
+   "terrs": [
+    83,
+    82,
+    81
+   ],
+   "area": 24697
+  },
+  {
+   "id": 27,
+   "name": "Toulouse",
+   "abbr": "Tou",
+   "group": "FR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    1.44,
+    43.6
+   ],
+   "terrs": [
+    85,
+    86,
+    84
+   ],
+   "area": 24310
+  },
+  {
+   "id": 28,
+   "name": "Septimanie",
+   "abbr": "Sep",
+   "group": "FR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    3.0,
+    43.18
+   ],
+   "terrs": [
+    87,
+    89,
+    88
+   ],
+   "area": 24290
+  },
+  {
+   "id": 29,
+   "name": "Provence",
+   "abbr": "Pro",
+   "group": "FR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    5.37,
+    43.3
+   ],
+   "terrs": [
+    91,
+    90,
+    92
+   ],
+   "area": 24300
+  },
+  {
+   "id": 30,
+   "name": "Berry",
+   "abbr": "Ber",
+   "group": "FR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    2.4,
+    47.08
+   ],
+   "terrs": [
+    94,
+    93,
+    95
+   ],
+   "area": 24295
+  },
+  {
+   "id": 31,
+   "name": "Portugal",
+   "abbr": "Por",
+   "group": "IBR",
+   "kingdom": "Portugal",
+   "n": 4,
+   "city": [
+    -8.43,
+    40.2
+   ],
+   "terrs": [
+    99,
+    97,
+    98,
+    96
+   ],
+   "area": 39663
+  },
+  {
+   "id": 32,
+   "name": "Alentejo",
+   "abbr": "Ale",
+   "group": "IBR",
+   "kingdom": "Portugal",
+   "n": 3,
+   "city": [
+    -7.91,
+    38.57
+   ],
+   "terrs": [
+    100,
+    102,
+    101
+   ],
+   "area": 27408
+  },
+  {
+   "id": 33,
+   "name": "Algarve",
+   "abbr": "Alg",
+   "group": "IBR",
+   "kingdom": "Portugal",
+   "n": 3,
+   "city": [
+    -8.44,
+    37.19
+   ],
+   "terrs": [
+    103,
+    105,
+    104
+   ],
+   "area": 32019
+  },
+  {
+   "id": 34,
+   "name": "Aragón",
+   "abbr": "Ara",
+   "group": "IBR",
+   "kingdom": "Aragón",
+   "n": 4,
+   "city": [
+    -0.88,
+    41.65
+   ],
+   "terrs": [
+    108,
+    109,
+    107,
+    106
+   ],
+   "area": 39642
+  },
+  {
+   "id": 35,
+   "name": "Catalunya",
+   "abbr": "Cat",
+   "group": "IBR",
+   "kingdom": "Aragón",
+   "n": 3,
+   "city": [
+    2.17,
+    41.39
+   ],
+   "terrs": [
+    112,
+    110,
+    111
+   ],
+   "area": 29730
+  },
+  {
+   "id": 36,
+   "name": "Galicia",
+   "abbr": "Gal",
+   "group": "IBR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -8.4,
+    43.36
+   ],
+   "terrs": [
+    113,
+    114,
+    115
+   ],
+   "area": 29734
+  },
+  {
+   "id": 37,
+   "name": "Asturias",
+   "abbr": "Ast",
+   "group": "IBR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -5.85,
+    43.36
+   ],
+   "terrs": [
+    116,
+    118,
+    117
+   ],
+   "area": 29729
+  },
+  {
+   "id": 38,
+   "name": "León",
+   "abbr": "Leo",
+   "group": "IBR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -5.57,
+    42.6
+   ],
+   "terrs": [
+    119,
+    120,
+    121
+   ],
+   "area": 29718
+  },
+  {
+   "id": 39,
+   "name": "Navarra",
+   "abbr": "Nav",
+   "group": "IBR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -1.64,
+    42.82
+   ],
+   "terrs": [
+    122,
+    124,
+    123
+   ],
+   "area": 29765
+  },
+  {
+   "id": 40,
+   "name": "Castilla",
+   "abbr": "Cas",
+   "group": "IBR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -3.7,
+    42.34
+   ],
+   "terrs": [
+    125,
+    127,
+    126
+   ],
+   "area": 29723
+  },
+  {
+   "id": 41,
+   "name": "Badajoz",
+   "abbr": "Bad",
+   "group": "IBR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -6.97,
+    38.88
+   ],
+   "terrs": [
+    129,
+    128,
+    130
+   ],
+   "area": 29690
+  },
+  {
+   "id": 42,
+   "name": "Toledo",
+   "abbr": "Tol",
+   "group": "IBR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -4.02,
+    39.86
+   ],
+   "terrs": [
+    133,
+    132,
+    131
+   ],
+   "area": 29754
+  },
+  {
+   "id": 43,
+   "name": "La Mancha",
+   "abbr": "LaM",
+   "group": "IBR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -2.13,
+    40.07
+   ],
+   "terrs": [
+    134,
+    136,
+    135
+   ],
+   "area": 29737
+  },
+  {
+   "id": 44,
+   "name": "Valencia",
+   "abbr": "Val",
+   "group": "IBR",
+   "kingdom": "Aragón",
+   "n": 3,
+   "city": [
+    -0.38,
+    39.47
+   ],
+   "terrs": [
+    138,
+    137,
+    139
+   ],
+   "area": 29737
+  },
+  {
+   "id": 45,
+   "name": "Murcia",
+   "abbr": "Mur",
+   "group": "IBR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -0.99,
+    37.6
+   ],
+   "terrs": [
+    141,
+    140,
+    142
+   ],
+   "area": 29717
+  },
+  {
+   "id": 46,
+   "name": "Córdoba",
+   "abbr": "Crb",
+   "group": "IBR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -4.78,
+    37.88
+   ],
+   "terrs": [
+    144,
+    145,
+    143
+   ],
+   "area": 29761
+  },
+  {
+   "id": 47,
+   "name": "Sevilla",
+   "abbr": "Sev",
+   "group": "IBR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -5.98,
+    37.39
+   ],
+   "terrs": [
+    147,
+    146,
+    148
+   ],
+   "area": 29711
+  },
+  {
+   "id": 48,
+   "name": "Granada",
+   "abbr": "Gra",
+   "group": "IBR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -3.6,
+    37.18
+   ],
+   "terrs": [
+    150,
+    151,
+    149
+   ],
+   "area": 29725
+  },
+  {
+   "id": 49,
+   "name": "Málaga",
+   "abbr": "Mal",
+   "group": "IBR",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -4.42,
+    36.72
+   ],
+   "terrs": [
+    153,
+    154,
+    152
+   ],
+   "area": 29735
+  },
+  {
+   "id": 50,
+   "name": "Fas",
+   "abbr": "Fas",
+   "group": "AF",
+   "kingdom": "Fas",
+   "n": 4,
+   "city": [
+    -5.0,
+    34.03
+   ],
+   "terrs": [
+    158,
+    156,
+    155,
+    157
+   ],
+   "area": 43728
+  },
+  {
+   "id": 51,
+   "name": "Slan",
+   "abbr": "Sla",
+   "group": "AF",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -6.8,
+    34.04
+   ],
+   "terrs": [
+    161,
+    160,
+    159
+   ],
+   "area": 32625
+  },
+  {
+   "id": 52,
+   "name": "Tanjah",
+   "abbr": "Tan",
+   "group": "AF",
+   "kingdom": "Fas",
+   "n": 3,
+   "city": [
+    -5.81,
+    35.77
+   ],
+   "terrs": [
+    162,
+    163,
+    164
+   ],
+   "area": 32719
+  },
+  {
+   "id": 53,
+   "name": "Marakish",
+   "abbr": "Mar",
+   "group": "AF",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    -7.99,
+    31.63
+   ],
+   "terrs": [
+    167,
+    165,
+    166
+   ],
+   "area": 32555
+  },
+  {
+   "id": 54,
+   "name": "Talmisan",
+   "abbr": "Tal",
+   "group": "AF",
+   "kingdom": "Fas",
+   "n": 3,
+   "city": [
+    -0.64,
+    35.7
+   ],
+   "terrs": [
+    170,
+    168,
+    169
+   ],
+   "area": 33962
+  },
+  {
+   "id": 55,
+   "name": "Al-Jazayir",
+   "abbr": "Alj",
+   "group": "AF",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    3.06,
+    36.75
+   ],
+   "terrs": [
+    173,
+    172,
+    171
+   ],
+   "area": 34780
+  },
+  {
+   "id": 56,
+   "name": "Bijayatan",
+   "abbr": "Bij",
+   "group": "AF",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    5.08,
+    36.75
+   ],
+   "terrs": [
+    176,
+    175,
+    174
+   ],
+   "area": 35902
+  },
+  {
+   "id": 57,
+   "name": "Al-Qayrawan",
+   "abbr": "Alq",
+   "group": "AF",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    10.1,
+    35.68
+   ],
+   "terrs": [
+    177,
+    178,
+    179
+   ],
+   "area": 36253
+  },
+  {
+   "id": 58,
+   "name": "Maiorca",
+   "abbr": "Mai",
+   "group": "ISL",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    2.65,
+    39.57
+   ],
+   "terrs": [
+    180,
+    181,
+    182
+   ],
+   "area": 5201
+  },
+  {
+   "id": 59,
+   "name": "Sardinia",
+   "abbr": "Sar",
+   "group": "ISL",
+   "kingdom": null,
+   "n": 3,
+   "city": [
+    9.11,
+    39.22
+   ],
+   "terrs": [
+    184,
+    185,
+    183
+   ],
+   "area": 33317
+  }
+ ],
+ "territories": [
+  {
+   "id": 0,
+   "feudo": 0,
+   "num": 1,
+   "castle": true,
+   "code": "Lon1",
+   "area": 7888,
+   "cy": 885.2454361054766,
+   "cx": 1091.2778904665315
+  },
+  {
+   "id": 1,
+   "feudo": 0,
+   "num": 2,
+   "castle": false,
+   "code": "Lon2",
+   "area": 7953,
+   "cy": 765.0435055953728,
+   "cx": 1067.5840563309443
+  },
+  {
+   "id": 2,
+   "feudo": 0,
+   "num": 3,
+   "castle": false,
+   "code": "Lon3",
+   "area": 7962,
+   "cy": 788.2601105249937,
+   "cx": 1136.2270786234615
+  },
+  {
+   "id": 3,
+   "feudo": 0,
+   "num": 4,
+   "castle": false,
+   "code": "Lon4",
+   "area": 8328,
+   "cy": 814.6444524495678,
+   "cx": 995.8601104707012
+  },
+  {
+   "id": 6,
+   "feudo": 1,
+   "num": 1,
+   "castle": true,
+   "code": "Ham1",
+   "area": 8392,
+   "cy": 932.5264679994971,
+   "cx": 948.3432666918144
+  },
+  {
+   "id": 5,
+   "feudo": 1,
+   "num": 2,
+   "castle": false,
+   "code": "Ham2",
+   "area": 7476,
+   "cy": 847.050026752274,
+   "cx": 927.8243713215624
+  },
+  {
+   "id": 4,
+   "feudo": 1,
+   "num": 3,
+   "castle": false,
+   "code": "Ham3",
+   "area": 8159,
+   "cy": 917.0569922784655,
+   "cx": 1034.8583159700943
+  },
+  {
+   "id": 8,
+   "feudo": 2,
+   "num": 1,
+   "castle": true,
+   "code": "Sta1",
+   "area": 7940,
+   "cy": 739.3078085642318,
+   "cx": 962.4211586901763
+  },
+  {
+   "id": 9,
+   "feudo": 2,
+   "num": 2,
+   "castle": false,
+   "code": "Sta2",
+   "area": 7956,
+   "cy": 664.2171945701358,
+   "cx": 949.8598541980895
+  },
+  {
+   "id": 7,
+   "feudo": 2,
+   "num": 3,
+   "castle": false,
+   "code": "Sta3",
+   "area": 7974,
+   "cy": 662.3210433910208,
+   "cx": 1030.3122648607975
+  },
+  {
+   "id": 10,
+   "feudo": 3,
+   "num": 1,
+   "castle": true,
+   "code": "Cor1",
+   "area": 5464,
+   "cy": 949.5472181551977,
+   "cx": 805.7763543191801
+  },
+  {
+   "id": 12,
+   "feudo": 3,
+   "num": 2,
+   "castle": false,
+   "code": "Cor2",
+   "area": 4597,
+   "cy": 937.1498803567544,
+   "cx": 874.1844681313901
+  },
+  {
+   "id": 11,
+   "feudo": 3,
+   "num": 3,
+   "castle": false,
+   "code": "Cor3",
+   "area": 6113,
+   "cy": 989.4916448230668,
+   "cx": 737.214121887287
+  },
+  {
+   "id": 14,
+   "feudo": 4,
+   "num": 1,
+   "castle": true,
+   "code": "Wal1",
+   "area": 9838,
+   "cy": 690.2397845090466,
+   "cx": 836.5299857694654
+  },
+  {
+   "id": 15,
+   "feudo": 4,
+   "num": 2,
+   "castle": false,
+   "code": "Wal2",
+   "area": 9707,
+   "cy": 807.1016075845013,
+   "cx": 779.5990313272877
+  },
+  {
+   "id": 13,
+   "feudo": 4,
+   "num": 3,
+   "castle": false,
+   "code": "Wal3",
+   "area": 11963,
+   "cy": 811.0107832483491,
+   "cx": 857.0473961380925
+  },
+  {
+   "id": 17,
+   "feudo": 5,
+   "num": 1,
+   "castle": true,
+   "code": "Yor1",
+   "area": 7974,
+   "cy": 573.5887885628292,
+   "cx": 969.9137195886632
+  },
+  {
+   "id": 16,
+   "feudo": 5,
+   "num": 2,
+   "castle": false,
+   "code": "Yor2",
+   "area": 7946,
+   "cy": 480.9169393405487,
+   "cx": 928.7255222753587
+  },
+  {
+   "id": 18,
+   "feudo": 5,
+   "num": 3,
+   "castle": false,
+   "code": "Yor3",
+   "area": 7942,
+   "cy": 571.9413246033745,
+   "cx": 887.1074036766557
+  },
+  {
+   "id": 21,
+   "feudo": 6,
+   "num": 1,
+   "castle": true,
+   "code": "Sco1",
+   "area": 7973,
+   "cy": 393.94167816380286,
+   "cx": 866.9456917095197
+  },
+  {
+   "id": 19,
+   "feudo": 6,
+   "num": 2,
+   "castle": false,
+   "code": "Sco2",
+   "area": 8460,
+   "cy": 433.38187296008033,
+   "cx": 780.2054983680642
+  },
+  {
+   "id": 20,
+   "feudo": 6,
+   "num": 3,
+   "castle": false,
+   "code": "Sco3",
+   "area": 8570,
+   "cy": 483.9737073845767,
+   "cx": 831.4294879859102
+  },
+  {
+   "id": 24,
+   "feudo": 7,
+   "num": 1,
+   "castle": true,
+   "code": "Lei1",
+   "area": 9479,
+   "cy": 587.4795864542673,
+   "cx": 632.7154763160671
+  },
+  {
+   "id": 23,
+   "feudo": 7,
+   "num": 2,
+   "castle": false,
+   "code": "Lei2",
+   "area": 9482,
+   "cy": 656.623391689517,
+   "cx": 551.7566968993883
+  },
+  {
+   "id": 22,
+   "feudo": 7,
+   "num": 3,
+   "castle": false,
+   "code": "Lei3",
+   "area": 9365,
+   "cy": 727.947031183255,
+   "cx": 603.7561939342162
+  },
+  {
+   "id": 25,
+   "feudo": 8,
+   "num": 1,
+   "castle": true,
+   "code": "Mun1",
+   "area": 9457,
+   "cy": 764.8164322723908,
+   "cx": 508.353494765782
+  },
+  {
+   "id": 27,
+   "feudo": 8,
+   "num": 2,
+   "castle": false,
+   "code": "Mun2",
+   "area": 9405,
+   "cy": 687.5877015052845,
+   "cx": 454.5588769082951
+  },
+  {
+   "id": 26,
+   "feudo": 8,
+   "num": 3,
+   "castle": false,
+   "code": "Mun3",
+   "area": 9450,
+   "cy": 795.9965079365079,
+   "cx": 413.44095238095235
+  },
+  {
+   "id": 29,
+   "feudo": 9,
+   "num": 1,
+   "castle": true,
+   "code": "Con1",
+   "area": 9349,
+   "cy": 586.1001176596427,
+   "cx": 456.8118515349235
+  },
+  {
+   "id": 30,
+   "feudo": 9,
+   "num": 2,
+   "castle": false,
+   "code": "Con2",
+   "area": 9564,
+   "cy": 492.13832128261555,
+   "cx": 619.3596353348004
+  },
+  {
+   "id": 28,
+   "feudo": 9,
+   "num": 3,
+   "castle": false,
+   "code": "Con3",
+   "area": 9548,
+   "cy": 535.9946434198089,
+   "cx": 546.6802856842769
+  },
+  {
+   "id": 34,
+   "feudo": 10,
+   "num": 1,
+   "castle": true,
+   "code": "Ile1",
+   "area": 8093,
+   "cy": 1186.4108488817496,
+   "cx": 1301.3150871123194
+  },
+  {
+   "id": 33,
+   "feudo": 10,
+   "num": 2,
+   "castle": false,
+   "code": "Ile2",
+   "area": 8104,
+   "cy": 1138.2161895360316,
+   "cx": 1334.13005923001
+  },
+  {
+   "id": 31,
+   "feudo": 10,
+   "num": 3,
+   "castle": false,
+   "code": "Ile3",
+   "area": 8138,
+   "cy": 1194.632587859425,
+   "cx": 1206.064020643893
+  },
+  {
+   "id": 32,
+   "feudo": 10,
+   "num": 4,
+   "castle": false,
+   "code": "Ile4",
+   "area": 8102,
+   "cy": 1258.3432485805974,
+   "cx": 1303.119353246112
+  },
+  {
+   "id": 35,
+   "feudo": 11,
+   "num": 1,
+   "castle": true,
+   "code": "Pon1",
+   "area": 8058,
+   "cy": 1095.5290394638869,
+   "cx": 1166.5429386944652
+  },
+  {
+   "id": 37,
+   "feudo": 11,
+   "num": 2,
+   "castle": false,
+   "code": "Pon2",
+   "area": 8092,
+   "cy": 1069.0755066732575,
+   "cx": 1251.13136431043
+  },
+  {
+   "id": 36,
+   "feudo": 11,
+   "num": 3,
+   "castle": false,
+   "code": "Pon3",
+   "area": 8093,
+   "cy": 1093.251946126282,
+   "cx": 1335.1986902261212
+  },
+  {
+   "id": 39,
+   "feudo": 12,
+   "num": 1,
+   "castle": true,
+   "code": "Nor1",
+   "area": 7748,
+   "cy": 1129.8891326794012,
+   "cx": 1094.6255807950438
+  },
+  {
+   "id": 38,
+   "feudo": 12,
+   "num": 2,
+   "castle": false,
+   "code": "Nor2",
+   "area": 6301,
+   "cy": 1136.58580267014,
+   "cx": 972.1004558775643
+  },
+  {
+   "id": 40,
+   "feudo": 12,
+   "num": 3,
+   "castle": false,
+   "code": "Nor3",
+   "area": 8844,
+   "cy": 1196.0541610131163,
+   "cx": 1024.0572139303483
+  },
+  {
+   "id": 41,
+   "feudo": 13,
+   "num": 1,
+   "castle": true,
+   "code": "Aqu1",
+   "area": 7791,
+   "cy": 1616.3370988446727,
+   "cx": 995.5021822849808
+  },
+  {
+   "id": 42,
+   "feudo": 13,
+   "num": 2,
+   "castle": false,
+   "code": "Aqu2",
+   "area": 7842,
+   "cy": 1575.9432542718694,
+   "cx": 1041.1299413414945
+  },
+  {
+   "id": 44,
+   "feudo": 13,
+   "num": 3,
+   "castle": false,
+   "code": "Aqu3",
+   "area": 8197,
+   "cy": 1692.3705014029522,
+   "cx": 1088.3102354519947
+  },
+  {
+   "id": 43,
+   "feudo": 13,
+   "num": 4,
+   "castle": false,
+   "code": "Aqu4",
+   "area": 8027,
+   "cy": 1711.7147128441509,
+   "cx": 1002.548025414227
+  },
+  {
+   "id": 46,
+   "feudo": 14,
+   "num": 1,
+   "castle": true,
+   "code": "Per1",
+   "area": 8105,
+   "cy": 1584.6906847624923,
+   "cx": 1134.3638494756324
+  },
+  {
+   "id": 47,
+   "feudo": 14,
+   "num": 2,
+   "castle": false,
+   "code": "Per2",
+   "area": 8272,
+   "cy": 1672.1441005802708,
+   "cx": 1163.589095744681
+  },
+  {
+   "id": 45,
+   "feudo": 14,
+   "num": 3,
+   "castle": false,
+   "code": "Per3",
+   "area": 8099,
+   "cy": 1664.4228917150265,
+   "cx": 1242.5967403383133
+  },
+  {
+   "id": 48,
+   "feudo": 15,
+   "num": 1,
+   "castle": true,
+   "code": "Poi1",
+   "area": 8493,
+   "cy": 1496.2145654834762,
+   "cx": 1041.0488372093023
+  },
+  {
+   "id": 50,
+   "feudo": 15,
+   "num": 2,
+   "castle": false,
+   "code": "Poi2",
+   "area": 8176,
+   "cy": 1416.9565001858966,
+   "cx": 963.2388152187384
+  },
+  {
+   "id": 49,
+   "feudo": 15,
+   "num": 3,
+   "castle": false,
+   "code": "Poi3",
+   "area": 8071,
+   "cy": 1419.7932102589518,
+   "cx": 1060.8324866807086
+  },
+  {
+   "id": 52,
+   "feudo": 16,
+   "num": 1,
+   "castle": true,
+   "code": "Fla1",
+   "area": 8068,
+   "cy": 991.4858701041151,
+   "cx": 1224.2371095686663
+  },
+  {
+   "id": 51,
+   "feudo": 16,
+   "num": 2,
+   "castle": false,
+   "code": "Fla2",
+   "area": 8121,
+   "cy": 938.0616919098633,
+   "cx": 1289.480482699175
+  },
+  {
+   "id": 53,
+   "feudo": 16,
+   "num": 3,
+   "castle": false,
+   "code": "Fla3",
+   "area": 8102,
+   "cy": 1014.4596395951617,
+   "cx": 1336.3032584547025
+  },
+  {
+   "id": 55,
+   "feudo": 17,
+   "num": 1,
+   "castle": true,
+   "code": "Chm1",
+   "area": 8090,
+   "cy": 1258.370086526576,
+   "cx": 1386.7805933250927
+  },
+  {
+   "id": 54,
+   "feudo": 17,
+   "num": 2,
+   "castle": false,
+   "code": "Chm2",
+   "area": 8217,
+   "cy": 1182.4334915419254,
+   "cx": 1440.4281367895826
+  },
+  {
+   "id": 56,
+   "feudo": 17,
+   "num": 3,
+   "castle": false,
+   "code": "Chm3",
+   "area": 8014,
+   "cy": 1286.162465685051,
+   "cx": 1473.3799600698778
+  },
+  {
+   "id": 59,
+   "feudo": 18,
+   "num": 1,
+   "castle": true,
+   "code": "Bre1",
+   "area": 8702,
+   "cy": 1227.7485635486096,
+   "cx": 863.4328889910365
+  },
+  {
+   "id": 58,
+   "feudo": 18,
+   "num": 2,
+   "castle": false,
+   "code": "Bre2",
+   "area": 8096,
+   "cy": 1238.0156095143707,
+   "cx": 764.1819871159564
+  },
+  {
+   "id": 57,
+   "feudo": 18,
+   "num": 3,
+   "castle": false,
+   "code": "Bre3",
+   "area": 8173,
+   "cy": 1301.1053414301648,
+   "cx": 868.3313917461891
+  },
+  {
+   "id": 61,
+   "feudo": 19,
+   "num": 1,
+   "castle": true,
+   "code": "Anj1",
+   "area": 8150,
+   "cy": 1340.9423312883437,
+   "cx": 1050.0894478527607
+  },
+  {
+   "id": 60,
+   "feudo": 19,
+   "num": 2,
+   "castle": false,
+   "code": "Anj2",
+   "area": 8742,
+   "cy": 1269.7990162434226,
+   "cx": 1016.6925188743994
+  },
+  {
+   "id": 62,
+   "feudo": 19,
+   "num": 3,
+   "castle": false,
+   "code": "Anj3",
+   "area": 8411,
+   "cy": 1319.1983117346333,
+   "cx": 947.990488645821
+  },
+  {
+   "id": 65,
+   "feudo": 20,
+   "num": 1,
+   "castle": true,
+   "code": "Orl1",
+   "area": 8106,
+   "cy": 1271.4875400937576,
+   "cx": 1209.381199111769
+  },
+  {
+   "id": 63,
+   "feudo": 20,
+   "num": 2,
+   "castle": false,
+   "code": "Orl2",
+   "area": 8100,
+   "cy": 1241.6235802469137,
+   "cx": 1103.9341975308641
+  },
+  {
+   "id": 64,
+   "feudo": 20,
+   "num": 3,
+   "castle": false,
+   "code": "Orl3",
+   "area": 8092,
+   "cy": 1320.2347998022738,
+   "cx": 1167.0374443895205
+  },
+  {
+   "id": 68,
+   "feudo": 21,
+   "num": 1,
+   "castle": true,
+   "code": "Bou1",
+   "area": 8097,
+   "cy": 1390.8546375200692,
+   "cx": 1491.1778436457948
+  },
+  {
+   "id": 67,
+   "feudo": 21,
+   "num": 2,
+   "castle": false,
+   "code": "Bou2",
+   "area": 8086,
+   "cy": 1355.6951521147662,
+   "cx": 1531.8811526094485
+  },
+  {
+   "id": 66,
+   "feudo": 21,
+   "num": 3,
+   "castle": false,
+   "code": "Bou3",
+   "area": 8108,
+   "cy": 1443.2414898865318,
+   "cx": 1505.3040207202762
+  },
+  {
+   "id": 69,
+   "feudo": 22,
+   "num": 1,
+   "castle": true,
+   "code": "Nev1",
+   "area": 8087,
+   "cy": 1354.7388401137628,
+   "cx": 1324.3997774205516
+  },
+  {
+   "id": 70,
+   "feudo": 22,
+   "num": 2,
+   "castle": false,
+   "code": "Nev2",
+   "area": 8112,
+   "cy": 1371.3207593688362,
+   "cx": 1388.9409516765286
+  },
+  {
+   "id": 71,
+   "feudo": 22,
+   "num": 3,
+   "castle": false,
+   "code": "Nev3",
+   "area": 8126,
+   "cy": 1461.7773812453852,
+   "cx": 1373.9366231848387
+  },
+  {
+   "id": 73,
+   "feudo": 23,
+   "num": 1,
+   "castle": true,
+   "code": "Lim1",
+   "area": 8062,
+   "cy": 1526.26693128256,
+   "cx": 1163.3638055073184
+  },
+  {
+   "id": 72,
+   "feudo": 23,
+   "num": 2,
+   "castle": false,
+   "code": "Lim2",
+   "area": 8120,
+   "cy": 1441.0729064039408,
+   "cx": 1146.2081280788177
+  },
+  {
+   "id": 74,
+   "feudo": 23,
+   "num": 3,
+   "castle": false,
+   "code": "Lim3",
+   "area": 8122,
+   "cy": 1558.9639251415908,
+   "cx": 1239.4029795616843
+  },
+  {
+   "id": 75,
+   "feudo": 24,
+   "num": 1,
+   "castle": true,
+   "code": "Auv1",
+   "area": 8104,
+   "cy": 1558.995064165844,
+   "cx": 1340.2599950641659
+  },
+  {
+   "id": 77,
+   "feudo": 24,
+   "num": 2,
+   "castle": false,
+   "code": "Auv2",
+   "area": 8070,
+   "cy": 1549.1359355638167,
+   "cx": 1424.741511771995
+  },
+  {
+   "id": 76,
+   "feudo": 24,
+   "num": 3,
+   "castle": false,
+   "code": "Auv3",
+   "area": 8100,
+   "cy": 1626.8220987654322,
+   "cx": 1385.153950617284
+  },
+  {
+   "id": 78,
+   "feudo": 25,
+   "num": 1,
+   "castle": true,
+   "code": "Cis1",
+   "area": 8086,
+   "cy": 1495.7018303240168,
+   "cx": 1511.355676477863
+  },
+  {
+   "id": 79,
+   "feudo": 25,
+   "num": 2,
+   "castle": false,
+   "code": "Cis2",
+   "area": 8115,
+   "cy": 1584.0515095502155,
+   "cx": 1504.1349353049907
+  },
+  {
+   "id": 80,
+   "feudo": 25,
+   "num": 3,
+   "castle": false,
+   "code": "Cis3",
+   "area": 8111,
+   "cy": 1560.2280853162372,
+   "cx": 1581.7799284921712
+  },
+  {
+   "id": 83,
+   "feudo": 26,
+   "num": 1,
+   "castle": true,
+   "code": "Gas1",
+   "area": 8239,
+   "cy": 1799.6010438159972,
+   "cx": 985.5624468988955
+  },
+  {
+   "id": 82,
+   "feudo": 26,
+   "num": 2,
+   "castle": false,
+   "code": "Gas2",
+   "area": 8224,
+   "cy": 1764.8897130350194,
+   "cx": 1086.2532830739299
+  },
+  {
+   "id": 81,
+   "feudo": 26,
+   "num": 3,
+   "castle": false,
+   "code": "Gas3",
+   "area": 8220,
+   "cy": 1808.3170316301703,
+   "cx": 1121.333698296837
+  },
+  {
+   "id": 85,
+   "feudo": 27,
+   "num": 1,
+   "castle": true,
+   "code": "Tou1",
+   "area": 8099,
+   "cy": 1777.4548709717249,
+   "cx": 1210.6263736263736
+  },
+  {
+   "id": 86,
+   "feudo": 27,
+   "num": 2,
+   "castle": false,
+   "code": "Tou2",
+   "area": 8110,
+   "cy": 1738.5641183723799,
+   "cx": 1292.5429099876696
+  },
+  {
+   "id": 84,
+   "feudo": 27,
+   "num": 3,
+   "castle": false,
+   "code": "Tou3",
+   "area": 8110,
+   "cy": 1852.2384710234278,
+   "cx": 1232.6865598027127
+  },
+  {
+   "id": 87,
+   "feudo": 28,
+   "num": 1,
+   "castle": true,
+   "code": "Sep1",
+   "area": 7864,
+   "cy": 1778.7332146490335,
+   "cx": 1334.1162258392676
+  },
+  {
+   "id": 89,
+   "feudo": 28,
+   "num": 2,
+   "castle": false,
+   "code": "Sep2",
+   "area": 8002,
+   "cy": 1676.0779805048737,
+   "cx": 1390.0242439390152
+  },
+  {
+   "id": 88,
+   "feudo": 28,
+   "num": 3,
+   "castle": false,
+   "code": "Sep3",
+   "area": 8401,
+   "cy": 1734.2459231043924,
+   "cx": 1450.5600523747173
+  },
+  {
+   "id": 91,
+   "feudo": 29,
+   "num": 1,
+   "castle": true,
+   "code": "Pro1",
+   "area": 8148,
+   "cy": 1759.809822747415,
+   "cx": 1559.7037173806007
+  },
+  {
+   "id": 90,
+   "feudo": 29,
+   "num": 2,
+   "castle": false,
+   "code": "Pro2",
+   "area": 8085,
+   "cy": 1678.4988249845392,
+   "cx": 1517.6238713667285
+  },
+  {
+   "id": 92,
+   "feudo": 29,
+   "num": 3,
+   "castle": false,
+   "code": "Pro3",
+   "area": 8109,
+   "cy": 1682.0392156862745,
+   "cx": 1606.2388703909237
+  },
+  {
+   "id": 94,
+   "feudo": 30,
+   "num": 1,
+   "castle": true,
+   "code": "Ber1",
+   "area": 8109,
+   "cy": 1406.017758046615,
+   "cx": 1261.1100012331976
+  },
+  {
+   "id": 93,
+   "feudo": 30,
+   "num": 2,
+   "castle": false,
+   "code": "Ber2",
+   "area": 8096,
+   "cy": 1401.069787549407,
+   "cx": 1187.5865859683795
+  },
+  {
+   "id": 95,
+   "feudo": 30,
+   "num": 3,
+   "castle": false,
+   "code": "Ber3",
+   "area": 8080,
+   "cy": 1511.3155940594058,
+   "cx": 1286.2668316831682
+  },
+  {
+   "id": 99,
+   "feudo": 31,
+   "num": 1,
+   "castle": true,
+   "code": "Por1",
+   "area": 9905,
+   "cy": 2106.652902574457,
+   "cx": 335.2384654215043
+  },
+  {
+   "id": 97,
+   "feudo": 31,
+   "num": 2,
+   "castle": false,
+   "code": "Por2",
+   "area": 9932,
+   "cy": 1968.9804671768022,
+   "cx": 376.3710229561015
+  },
+  {
+   "id": 98,
+   "feudo": 31,
+   "num": 3,
+   "castle": false,
+   "code": "Por3",
+   "area": 9911,
+   "cy": 2017.4199374432449,
+   "cx": 469.55292099687216
+  },
+  {
+   "id": 96,
+   "feudo": 31,
+   "num": 4,
+   "castle": false,
+   "code": "Por4",
+   "area": 9905,
+   "cy": 2086.725996971227,
+   "cx": 427.6060575466936
+  },
+  {
+   "id": 100,
+   "feudo": 32,
+   "num": 1,
+   "castle": true,
+   "code": "Ale1",
+   "area": 9187,
+   "cy": 2202.6304560792423,
+   "cx": 381.5790791335583
+  },
+  {
+   "id": 102,
+   "feudo": 32,
+   "num": 2,
+   "castle": false,
+   "code": "Ale2",
+   "area": 9155,
+   "cy": 2221.423484434735,
+   "cx": 300.0349535772802
+  },
+  {
+   "id": 101,
+   "feudo": 32,
+   "num": 3,
+   "castle": false,
+   "code": "Ale3",
+   "area": 9041,
+   "cy": 2211.662537329941,
+   "cx": 449.327286804557
+  },
+  {
+   "id": 103,
+   "feudo": 33,
+   "num": 1,
+   "castle": true,
+   "code": "Alg1",
+   "area": 10694,
+   "cy": 2351.6700018702077,
+   "cx": 311.2612680007481
+  },
+  {
+   "id": 105,
+   "feudo": 33,
+   "num": 2,
+   "castle": false,
+   "code": "Alg2",
+   "area": 10707,
+   "cy": 2319.489773045671,
+   "cx": 391.75361912767346
+  },
+  {
+   "id": 104,
+   "feudo": 33,
+   "num": 3,
+   "castle": false,
+   "code": "Alg3",
+   "area": 10680,
+   "cy": 2411.592693208431,
+   "cx": 395.80056206088994
+  },
+  {
+   "id": 108,
+   "feudo": 34,
+   "num": 1,
+   "castle": true,
+   "code": "Ara1",
+   "area": 9861,
+   "cy": 2013.0939052834399,
+   "cx": 986.0278876381706
+  },
+  {
+   "id": 109,
+   "feudo": 34,
+   "num": 2,
+   "castle": false,
+   "code": "Ara2",
+   "area": 9931,
+   "cy": 1936.3096364917933,
+   "cx": 1010.2052159903333
+  },
+  {
+   "id": 107,
+   "feudo": 34,
+   "num": 3,
+   "castle": false,
+   "code": "Ara3",
+   "area": 9913,
+   "cy": 2009.441944920811,
+   "cx": 886.3649752849793
+  },
+  {
+   "id": 106,
+   "feudo": 34,
+   "num": 4,
+   "castle": false,
+   "code": "Ara4",
+   "area": 9931,
+   "cy": 2010.7054677273186,
+   "cx": 1089.019031316081
+  },
+  {
+   "id": 112,
+   "feudo": 35,
+   "num": 1,
+   "castle": true,
+   "code": "Cat1",
+   "area": 9834,
+   "cy": 1952.1799877974374,
+   "cx": 1264.5781980882653
+  },
+  {
+   "id": 110,
+   "feudo": 35,
+   "num": 2,
+   "castle": false,
+   "code": "Cat2",
+   "area": 9912,
+   "cy": 1902.7695722356739,
+   "cx": 1127.7322437449557
+  },
+  {
+   "id": 111,
+   "feudo": 35,
+   "num": 3,
+   "castle": false,
+   "code": "Cat3",
+   "area": 9972,
+   "cy": 1959.9096470116326,
+   "cx": 1187.659346169274
+  },
+  {
+   "id": 113,
+   "feudo": 36,
+   "num": 1,
+   "castle": true,
+   "code": "Gal1",
+   "area": 9948,
+   "cy": 1769.547145154805,
+   "cx": 424.0039203860072
+  },
+  {
+   "id": 114,
+   "feudo": 36,
+   "num": 2,
+   "castle": false,
+   "code": "Gal2",
+   "area": 9918,
+   "cy": 1850.6349062310949,
+   "cx": 359.4011897559992
+  },
+  {
+   "id": 115,
+   "feudo": 36,
+   "num": 3,
+   "castle": false,
+   "code": "Gal3",
+   "area": 9875,
+   "cy": 1864.3829873417722,
+   "cx": 441.94744303797467
+  },
+  {
+   "id": 116,
+   "feudo": 37,
+   "num": 1,
+   "castle": true,
+   "code": "Ast1",
+   "area": 9948,
+   "cy": 1813.484217933253,
+   "cx": 587.7870928829916
+  },
+  {
+   "id": 118,
+   "feudo": 37,
+   "num": 2,
+   "castle": false,
+   "code": "Ast2",
+   "area": 9913,
+   "cy": 1821.3956420861496,
+   "cx": 520.3880762634924
+  },
+  {
+   "id": 117,
+   "feudo": 37,
+   "num": 3,
+   "castle": false,
+   "code": "Ast3",
+   "area": 9868,
+   "cy": 1810.1555533036076,
+   "cx": 687.6489663558979
+  },
+  {
+   "id": 119,
+   "feudo": 38,
+   "num": 1,
+   "castle": true,
+   "code": "Leo1",
+   "area": 9888,
+   "cy": 1931.4042273462783,
+   "cx": 527.4733009708738
+  },
+  {
+   "id": 120,
+   "feudo": 38,
+   "num": 2,
+   "castle": false,
+   "code": "Leo2",
+   "area": 9939,
+   "cy": 1933.2397625515646,
+   "cx": 641.6556997685884
+  },
+  {
+   "id": 121,
+   "feudo": 38,
+   "num": 3,
+   "castle": false,
+   "code": "Leo3",
+   "area": 9891,
+   "cy": 2000.6049944393894,
+   "cx": 575.9873622485087
+  },
+  {
+   "id": 122,
+   "feudo": 39,
+   "num": 1,
+   "castle": true,
+   "code": "Nav1",
+   "area": 10291,
+   "cy": 1903.1400252647945,
+   "cx": 882.2259255660285
+  },
+  {
+   "id": 124,
+   "feudo": 39,
+   "num": 2,
+   "castle": false,
+   "code": "Nav2",
+   "area": 9552,
+   "cy": 1821.5511934673366,
+   "cx": 837.079878559464
+  },
+  {
+   "id": 123,
+   "feudo": 39,
+   "num": 3,
+   "castle": false,
+   "code": "Nav3",
+   "area": 9940,
+   "cy": 1867.3911468812878,
+   "cx": 982.8762575452716
+  },
+  {
+   "id": 125,
+   "feudo": 40,
+   "num": 1,
+   "castle": true,
+   "code": "Cas1",
+   "area": 9902,
+   "cy": 1873.1644112300546,
+   "cx": 768.8468996162392
+  },
+  {
+   "id": 127,
+   "feudo": 40,
+   "num": 2,
+   "castle": false,
+   "code": "Cas2",
+   "area": 9879,
+   "cy": 1935.6444984310153,
+   "cx": 706.8622330195363
+  },
+  {
+   "id": 126,
+   "feudo": 40,
+   "num": 3,
+   "castle": false,
+   "code": "Cas3",
+   "area": 9912,
+   "cy": 1983.8577481840193,
+   "cx": 781.139628732849
+  },
+  {
+   "id": 129,
+   "feudo": 41,
+   "num": 1,
+   "castle": true,
+   "code": "Bad1",
+   "area": 9902,
+   "cy": 2155.7558069076954,
+   "cx": 522.5861442132903
+  },
+  {
+   "id": 128,
+   "feudo": 41,
+   "num": 2,
+   "castle": false,
+   "code": "Bad2",
+   "area": 9907,
+   "cy": 2088.959725446654,
+   "cx": 580.1900676289492
+  },
+  {
+   "id": 130,
+   "feudo": 41,
+   "num": 3,
+   "castle": false,
+   "code": "Bad3",
+   "area": 9866,
+   "cy": 2183.8197851206164,
+   "cx": 617.5374011757551
+  },
+  {
+   "id": 133,
+   "feudo": 42,
+   "num": 1,
+   "castle": true,
+   "code": "Tol1",
+   "area": 10235,
+   "cy": 2190.026575476307,
+   "cx": 721.0696629213484
+  },
+  {
+   "id": 132,
+   "feudo": 42,
+   "num": 2,
+   "castle": false,
+   "code": "Tol2",
+   "area": 9388,
+   "cy": 2084.56252662974,
+   "cx": 678.5565615679591
+  },
+  {
+   "id": 131,
+   "feudo": 42,
+   "num": 3,
+   "castle": false,
+   "code": "Tol3",
+   "area": 10160,
+   "cy": 2087.498720472441,
+   "cx": 759.7933070866142
+  },
+  {
+   "id": 134,
+   "feudo": 43,
+   "num": 1,
+   "castle": true,
+   "code": "LaM1",
+   "area": 9918,
+   "cy": 2175.2787860455737,
+   "cx": 890.030953821335
+  },
+  {
+   "id": 136,
+   "feudo": 43,
+   "num": 2,
+   "castle": false,
+   "code": "LaM2",
+   "area": 9909,
+   "cy": 2102.5498032092037,
+   "cx": 835.1349278433747
+  },
+  {
+   "id": 135,
+   "feudo": 43,
+   "num": 3,
+   "castle": false,
+   "code": "LaM3",
+   "area": 9900,
+   "cy": 2235.5650505050503,
+   "cx": 815.1250505050505
+  },
+  {
+   "id": 138,
+   "feudo": 44,
+   "num": 1,
+   "castle": true,
+   "code": "Val1",
+   "area": 9917,
+   "cy": 2118.8671977412523,
+   "cx": 1057.7669658162752
+  },
+  {
+   "id": 137,
+   "feudo": 44,
+   "num": 2,
+   "castle": false,
+   "code": "Val2",
+   "area": 9878,
+   "cy": 2101.144361206722,
+   "cx": 965.9986839441183
+  },
+  {
+   "id": 139,
+   "feudo": 44,
+   "num": 3,
+   "castle": false,
+   "code": "Val3",
+   "area": 9940,
+   "cy": 2204.711670020121,
+   "cx": 977.4275653923542
+  },
+  {
+   "id": 141,
+   "feudo": 45,
+   "num": 1,
+   "castle": true,
+   "code": "Mur1",
+   "area": 9968,
+   "cy": 2361.5411859135147,
+   "cx": 898.8585331594261
+  },
+  {
+   "id": 140,
+   "feudo": 45,
+   "num": 2,
+   "castle": false,
+   "code": "Mur2",
+   "area": 9894,
+   "cy": 2286.62583383869,
+   "cx": 944.3518293915504
+  },
+  {
+   "id": 142,
+   "feudo": 45,
+   "num": 3,
+   "castle": false,
+   "code": "Mur3",
+   "area": 9908,
+   "cy": 2343.2460293373797,
+   "cx": 994.3261507334345
+  },
+  {
+   "id": 144,
+   "feudo": 46,
+   "num": 1,
+   "castle": true,
+   "code": "Crb1",
+   "area": 10005,
+   "cy": 2348.154022988506,
+   "cx": 661.7150424787607
+  },
+  {
+   "id": 145,
+   "feudo": 46,
+   "num": 2,
+   "castle": false,
+   "code": "Crb2",
+   "area": 10017,
+   "cy": 2271.849156434062,
+   "cx": 614.602276130578
+  },
+  {
+   "id": 143,
+   "feudo": 46,
+   "num": 3,
+   "castle": false,
+   "code": "Crb3",
+   "area": 9733,
+   "cy": 2302.3994657351277,
+   "cx": 734.5858419808898
+  },
+  {
+   "id": 147,
+   "feudo": 47,
+   "num": 1,
+   "castle": true,
+   "code": "Sev1",
+   "area": 9908,
+   "cy": 2450.64291481631,
+   "cx": 524.2565603552684
+  },
+  {
+   "id": 146,
+   "feudo": 47,
+   "num": 2,
+   "castle": false,
+   "code": "Sev2",
+   "area": 9919,
+   "cy": 2297.1591894344187,
+   "cx": 535.2035487448331
+  },
+  {
+   "id": 148,
+   "feudo": 47,
+   "num": 3,
+   "castle": false,
+   "code": "Sev3",
+   "area": 9866,
+   "cy": 2359.050780458139,
+   "cx": 487.2474153659031
+  },
+  {
+   "id": 150,
+   "feudo": 48,
+   "num": 1,
+   "castle": true,
+   "code": "Gra1",
+   "area": 9901,
+   "cy": 2456.4176345823653,
+   "cx": 768.5068174931826
+  },
+  {
+   "id": 151,
+   "feudo": 48,
+   "num": 2,
+   "castle": false,
+   "code": "Gra2",
+   "area": 9917,
+   "cy": 2353.7268327115057,
+   "cx": 821.0882323283251
+  },
+  {
+   "id": 149,
+   "feudo": 48,
+   "num": 3,
+   "castle": false,
+   "code": "Gra3",
+   "area": 9897,
+   "cy": 2464.414266949581,
+   "cx": 853.0441547943822
+  },
+  {
+   "id": 153,
+   "feudo": 49,
+   "num": 1,
+   "castle": true,
+   "code": "Mal1",
+   "area": 9955,
+   "cy": 2482.1208437970868,
+   "cx": 664.8714213962833
+  },
+  {
+   "id": 154,
+   "feudo": 49,
+   "num": 2,
+   "castle": false,
+   "code": "Mal2",
+   "area": 9742,
+   "cy": 2412.809690002053,
+   "cx": 654.8422295216589
+  },
+  {
+   "id": 152,
+   "feudo": 49,
+   "num": 3,
+   "castle": false,
+   "code": "Mal3",
+   "area": 10040,
+   "cy": 2514.863844621514,
+   "cx": 564.9897410358566
+  },
+  {
+   "id": 158,
+   "feudo": 50,
+   "num": 1,
+   "castle": true,
+   "code": "Fas1",
+   "area": 10926,
+   "cy": 2839.3361706022333,
+   "cx": 610.435200439319
+  },
+  {
+   "id": 156,
+   "feudo": 50,
+   "num": 2,
+   "castle": false,
+   "code": "Fas2",
+   "area": 10950,
+   "cy": 2781.7547031963472,
+   "cx": 772.6328767123288
+  },
+  {
+   "id": 155,
+   "feudo": 50,
+   "num": 3,
+   "castle": false,
+   "code": "Fas3",
+   "area": 10951,
+   "cy": 2792.4778559035703,
+   "cx": 701.562779654826
+  },
+  {
+   "id": 157,
+   "feudo": 50,
+   "num": 4,
+   "castle": false,
+   "code": "Fas4",
+   "area": 10920,
+   "cy": 2892.0317765567765,
+   "cx": 539.487912087912
+  },
+  {
+   "id": 161,
+   "feudo": 51,
+   "num": 1,
+   "castle": true,
+   "code": "Sla1",
+   "area": 10871,
+   "cy": 2854.233465182596,
+   "cx": 369.37935792475395
+  },
+  {
+   "id": 160,
+   "feudo": 51,
+   "num": 2,
+   "castle": false,
+   "code": "Sla2",
+   "area": 10881,
+   "cy": 2906.278375149343,
+   "cx": 393.28627883466595
+  },
+  {
+   "id": 159,
+   "feudo": 51,
+   "num": 3,
+   "castle": false,
+   "code": "Sla3",
+   "area": 10869,
+   "cy": 2923.502622136351,
+   "cx": 458.9906155120066
+  },
+  {
+   "id": 162,
+   "feudo": 52,
+   "num": 1,
+   "castle": true,
+   "code": "Tan1",
+   "area": 10912,
+   "cy": 2694.5398643695016,
+   "cx": 563.3559384164223
+  },
+  {
+   "id": 163,
+   "feudo": 52,
+   "num": 2,
+   "castle": false,
+   "code": "Tan2",
+   "area": 10896,
+   "cy": 2706.0750803120695,
+   "cx": 656.7555759522717
+  },
+  {
+   "id": 164,
+   "feudo": 52,
+   "num": 3,
+   "castle": false,
+   "code": "Tan3",
+   "area": 10911,
+   "cy": 2761.2493813582623,
+   "cx": 514.7371459994501
+  },
+  {
+   "id": 167,
+   "feudo": 53,
+   "num": 1,
+   "castle": true,
+   "code": "Mar1",
+   "area": 10815,
+   "cy": 3016.115857605178,
+   "cx": 333.481368469718
+  },
+  {
+   "id": 165,
+   "feudo": 53,
+   "num": 2,
+   "castle": false,
+   "code": "Mar2",
+   "area": 10847,
+   "cy": 2947.70259057804,
+   "cx": 252.76094772748226
+  },
+  {
+   "id": 166,
+   "feudo": 53,
+   "num": 3,
+   "castle": false,
+   "code": "Mar3",
+   "area": 10882,
+   "cy": 3036.3299944863074,
+   "cx": 204.74591067818415
+  },
+  {
+   "id": 170,
+   "feudo": 54,
+   "num": 1,
+   "castle": true,
+   "code": "Tal1",
+   "area": 11458,
+   "cy": 2696.8267585966137,
+   "cx": 984.9882178390644
+  },
+  {
+   "id": 168,
+   "feudo": 54,
+   "num": 2,
+   "castle": false,
+   "code": "Tal2",
+   "area": 11233,
+   "cy": 2642.2011038903233,
+   "cx": 1091.46123030357
+  },
+  {
+   "id": 169,
+   "feudo": 54,
+   "num": 3,
+   "castle": false,
+   "code": "Tal3",
+   "area": 11268,
+   "cy": 2744.1981718139864,
+   "cx": 873.7642882499113
+  },
+  {
+   "id": 173,
+   "feudo": 55,
+   "num": 1,
+   "castle": true,
+   "code": "Alj1",
+   "area": 11597,
+   "cy": 2568.876519789601,
+   "cx": 1320.417004397689
+  },
+  {
+   "id": 172,
+   "feudo": 55,
+   "num": 2,
+   "castle": false,
+   "code": "Alj2",
+   "area": 11580,
+   "cy": 2546.9512953367876,
+   "cx": 1442.0925734024179
+  },
+  {
+   "id": 171,
+   "feudo": 55,
+   "num": 3,
+   "castle": false,
+   "code": "Alj3",
+   "area": 11607,
+   "cy": 2602.4705780994227,
+   "cx": 1196.1821314723873
+  },
+  {
+   "id": 176,
+   "feudo": 56,
+   "num": 1,
+   "castle": true,
+   "code": "Bij1",
+   "area": 11968,
+   "cy": 2547.837817513369,
+   "cx": 1568.5594919786097
+  },
+  {
+   "id": 175,
+   "feudo": 56,
+   "num": 2,
+   "castle": false,
+   "code": "Bij2",
+   "area": 11985,
+   "cy": 2504.009845640384,
+   "cx": 1712.3261576971213
+  },
+  {
+   "id": 174,
+   "feudo": 56,
+   "num": 3,
+   "castle": false,
+   "code": "Bij3",
+   "area": 11954,
+   "cy": 2566.71047348168,
+   "cx": 1731.0982098042496
+  },
+  {
+   "id": 177,
+   "feudo": 57,
+   "num": 1,
+   "castle": true,
+   "code": "Alq1",
+   "area": 12089,
+   "cy": 2538.9457357928695,
+   "cx": 1994.44230292001
+  },
+  {
+   "id": 178,
+   "feudo": 57,
+   "num": 2,
+   "castle": false,
+   "code": "Alq2",
+   "area": 12090,
+   "cy": 2468.022497932175,
+   "cx": 1904.2698097601324
+  },
+  {
+   "id": 179,
+   "feudo": 57,
+   "num": 3,
+   "castle": false,
+   "code": "Alq3",
+   "area": 12065,
+   "cy": 2554.5018648984665,
+   "cx": 1877.0920016576874
+  },
+  {
+   "id": 180,
+   "feudo": 58,
+   "num": 1,
+   "castle": true,
+   "code": "Mai1",
+   "area": 3839,
+   "cy": 2201.3593050802842,
+   "cx": 1313.927612529613
+  },
+  {
+   "id": 181,
+   "feudo": 58,
+   "num": 2,
+   "castle": false,
+   "code": "Mai2",
+   "area": 742,
+   "cy": 2159.533692722372,
+   "cx": 1408.6159029649596
+  },
+  {
+   "id": 182,
+   "feudo": 58,
+   "num": 3,
+   "castle": false,
+   "code": "Mai3",
+   "area": 775,
+   "cy": 2275.4560606060604,
+   "cx": 1182.0969696969696
+  },
+  {
+   "id": 184,
+   "feudo": 59,
+   "num": 1,
+   "castle": true,
+   "code": "Sar1",
+   "area": 12165,
+   "cy": 2169.8453719008266,
+   "cx": 1829.2928925619835
+  },
+  {
+   "id": 185,
+   "feudo": 59,
+   "num": 2,
+   "castle": false,
+   "code": "Sar2",
+   "area": 8970,
+   "cy": 1883.463526515999,
+   "cx": 1810.034571492504
+  },
+  {
+   "id": 183,
+   "feudo": 59,
+   "num": 3,
+   "castle": false,
+   "code": "Sar3",
+   "area": 12399,
+   "cy": 2057.5009365583514,
+   "cx": 1827.1302223308087
+  }
+ ],
+ "seas": [
+  {
+   "id": 0,
+   "abbr": "At1",
+   "name": "Atlantic Ocean 1",
+   "area": 116150
+  },
+  {
+   "id": 1,
+   "abbr": "At2",
+   "name": "Atlantic Ocean 2",
+   "area": 37942
+  },
+  {
+   "id": 2,
+   "abbr": "At3",
+   "name": "Atlantic Ocean 3",
+   "area": 150270
+  },
+  {
+   "id": 3,
+   "abbr": "At4",
+   "name": "Atlantic Ocean 4",
+   "area": 142799
+  },
+  {
+   "id": 4,
+   "abbr": "At5",
+   "name": "Atlantic Ocean 5",
+   "area": 254555
+  },
+  {
+   "id": 5,
+   "abbr": "NoS",
+   "name": "North Sea",
+   "area": 396445
+  },
+  {
+   "id": 6,
+   "abbr": "FiF",
+   "name": "Firth of Forth",
+   "area": 85471
+  },
+  {
+   "id": 7,
+   "abbr": "TWa",
+   "name": "The Wash",
+   "area": 71434
+  },
+  {
+   "id": 8,
+   "abbr": "SBi",
+   "name": "Southern Bight",
+   "area": 52023
+  },
+  {
+   "id": 9,
+   "abbr": "SoD",
+   "name": "Strait of Dover",
+   "area": 11782
+  },
+  {
+   "id": 10,
+   "abbr": "ECh",
+   "name": "English Channel",
+   "area": 31093
+  },
+  {
+   "id": 11,
+   "abbr": "LyB",
+   "name": "Lyme Bay",
+   "area": 24306
+  },
+  {
+   "id": 12,
+   "abbr": "SBB",
+   "name": "Saint-Brieuc Bay",
+   "area": 15541
+  },
+  {
+   "id": 13,
+   "abbr": "BCh",
+   "name": "Bristol Channel",
+   "area": 13713
+  },
+  {
+   "id": 14,
+   "abbr": "CeS",
+   "name": "Celtic Sea",
+   "area": 118856
+  },
+  {
+   "id": 15,
+   "abbr": "SGC",
+   "name": "Saint George's Channel",
+   "area": 35137
+  },
+  {
+   "id": 16,
+   "abbr": "IrS",
+   "name": "Irish Sea",
+   "area": 25855
+  },
+  {
+   "id": 17,
+   "abbr": "NCh",
+   "name": "North Channel",
+   "area": 44263
+  },
+  {
+   "id": 18,
+   "abbr": "DiB",
+   "name": "Dingle Bay",
+   "area": 57294
+  },
+  {
+   "id": 19,
+   "abbr": "GBa",
+   "name": "Galway Bay",
+   "area": 136050
+  },
+  {
+   "id": 20,
+   "abbr": "OBB",
+   "name": "Outer Bay of Biscay",
+   "area": 124171
+  },
+  {
+   "id": 21,
+   "abbr": "CPo",
+   "name": "Coast of Poitou",
+   "area": 57096
+  },
+  {
+   "id": 22,
+   "abbr": "IBB",
+   "name": "Inner Bay of Biscay",
+   "area": 68907
+  },
+  {
+   "id": 23,
+   "abbr": "CVe",
+   "name": "Costa Verde",
+   "area": 79153
+  },
+  {
+   "id": 24,
+   "abbr": "CGa",
+   "name": "Coast of Galicia",
+   "area": 71990
+  },
+  {
+   "id": 25,
+   "abbr": "CLi",
+   "name": "Coast of Lisbon",
+   "area": 92112
+  },
+  {
+   "id": 26,
+   "abbr": "GCa",
+   "name": "Gulf of Cadiz",
+   "area": 55283
+  },
+  {
+   "id": 27,
+   "abbr": "CRa",
+   "name": "Coast of Rabat",
+   "area": 80634
+  },
+  {
+   "id": 28,
+   "abbr": "Alb",
+   "name": "Alboran Sea",
+   "area": 54758
+  },
+  {
+   "id": 29,
+   "abbr": "CMu",
+   "name": "Coast of Murcia",
+   "area": 65903
+  },
+  {
+   "id": 30,
+   "abbr": "Bal",
+   "name": "Balearic Sea",
+   "area": 77869
+  },
+  {
+   "id": 31,
+   "abbr": "GLy",
+   "name": "Gulf of Lyon",
+   "area": 57273
+  },
+  {
+   "id": 32,
+   "abbr": "Lig",
+   "name": "Ligurian Sea",
+   "area": 56234
+  },
+  {
+   "id": 33,
+   "abbr": "SBo",
+   "name": "Strait of Bonifacio",
+   "area": 90554
+  },
+  {
+   "id": 34,
+   "abbr": "WMe",
+   "name": "West Mediterranean",
+   "area": 81677
+  },
+  {
+   "id": 35,
+   "abbr": "CAl",
+   "name": "Coast of Algiers",
+   "area": 39522
+  },
+  {
+   "id": 36,
+   "abbr": "GBu",
+   "name": "Gulf of Bugia",
+   "area": 48476
+  },
+  {
+   "id": 37,
+   "abbr": "CSe",
+   "name": "Cape Serrat",
+   "area": 70892
+  },
+  {
+   "id": 38,
+   "abbr": "Tyr",
+   "name": "Tyrrhenian Sea",
+   "area": 104452
+  },
+  {
+   "id": 39,
+   "abbr": "GHa",
+   "name": "Gulf of Hammamet",
+   "area": 57487
+  }
+ ]
+}

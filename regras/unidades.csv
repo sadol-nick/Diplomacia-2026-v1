@@ -1,0 +1,5 @@
+tipo,nome,forca,custo_recrutamento,custo_mercenario_ano,meio,limitada_por_tn,ordem_dispensa,genero
+A,Arqueiro,1,1,4,terra,,4,m
+N,Nau,1,1,8,mar,,3,f
+I,Infantaria,2,1.5,8,terra,I,2,f
+K,Cavalaria,3,2.5,16,terra,K,1,f

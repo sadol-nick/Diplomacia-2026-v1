@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chave do cofre · Diplomacia</title>
+<style>
+body{margin:0;background:#f6efdc;color:#2b2118;font:18px/1.5 Georgia,serif}
+main{max-width:640px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:28px}
+.l{display:grid;grid-template-columns:1fr auto;gap:8px;margin:8px 0}
+input{min-width:0;min-height:48px;padding:8px 12px;border:1px solid #a8966b;border-radius:8px;background:#fcf8ec;color:inherit;font:15px ui-monospace,Menlo,Consolas,monospace}
+button{min-height:48px;padding:8px 16px;border:0;border-radius:9px;background:#7a2e1d;color:#fdf7e6;font:600 1rem Georgia,serif;cursor:pointer}
+button.s{background:none;border:1px solid #7a2e1d;color:#7a2e1d}
+</style>
+</head>
+<body>
+<main>
+<h1>Chave do cofre</h1>
+<p>A chave protege os Tesouros, as Transferências, as ordens e os e-mails pessoais. Ela é sorteada neste aparelho e não é enviada a lugar nenhum.</p>
+<p><b>Faça os dois passos sem fechar nem recarregar esta página:</b> cada vez que ela abre, sorteia uma chave nova.</p>
+<h2>1. Cole no GitHub</h2>
+<p>Segredo <b>CHAVE_ESTADO</b> do repositório. Depois de salvo, nem o GitHub mostra a chave de novo.</p>
+<div class="l"><input id="c" readonly aria-label="Chave inteira"><button data-de="c">Copiar</button></div>
+<h2>2. Guarde a cópia de segurança em duas metades</h2>
+<p>Mande cada metade a um jogador diferente. Sozinha, nenhuma abre o cofre; juntas, recuperam a partida se o segredo do GitHub se perder. A Central não guarda a chave inteira: assim ninguém, nem ela, consegue ver os dados sigilosos.</p>
+<div class="l"><input id="m1" readonly aria-label="Metade 1"><button data-de="m1">Copiar</button></div>
+<div class="l"><input id="m2" readonly aria-label="Metade 2"><button data-de="m2">Copiar</button></div>
+<p><button class="s" id="outra" type="button">Gerar outra chave</button></p>
+<p>Não troque a chave no meio de uma partida: o cofre só abre com a chave que o fechou.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const gerar = () => {
+  const k = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replace(/\+/g, '-').replace(/\//g, '_');
+  $('c').value = k; $('m1').value = 'metade 1: ' + k.slice(0, 22); $('m2').value = 'metade 2: ' + k.slice(22);
+  for (const b of document.querySelectorAll('[data-de]')) b.textContent = 'Copiar';
+};
+$('outra').onclick = gerar;
+for (const b of document.querySelectorAll('[data-de]')) b.onclick = async () => {
+  const c = $(b.dataset.de);
+  try { await navigator.clipboard.writeText(c.value); } catch { c.select(); document.execCommand('copy'); }
+  b.textContent = 'Copiada';
+};
+gerar();
+</script>
+</body>
+</html>

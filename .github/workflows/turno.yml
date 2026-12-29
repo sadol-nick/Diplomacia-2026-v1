@@ -1,0 +1,106 @@
+name: turno
+# Confere os e-mails a cada hora e resolve a fase quando o prazo vence (ou antes, se todos marcarem PRONTO).
+# Os botões da Central ficam em Actions > turno > Run workflow. Aperte um de cada vez e espere terminar.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: 'O que fazer'
+        required: true
+        default: rodar
+        type: choice
+        options: [rodar, sorteio, iniciar, adiar, prazo, duracoes, voltar_fase, onu_pedido, onu_resultado, onu_condenar, depor, prorrogar, cadastrar, nova_partida]
+      reino:
+        description: 'Reino (onu_..., depor, cadastrar)'
+        required: false
+        default: ''
+      data:
+        description: 'Data AAAA-MM-DD, com HH:MM opcional (iniciar, prazo e voltar_fase = novo prazo)'
+        required: false
+        default: ''
+      dias:
+        description: 'Quantos dias (adiar)'
+        required: false
+        default: '1'
+        type: choice
+        options: ['1', '2', '3', '5', '7']
+      duracoes:
+        description: 'Dias de cada fase (duracoes), ex.: Primavera 4 1; Outono 5 2'
+        required: false
+        default: ''
+      detalhe:
+        description: 'onu_resultado: procedente ou negado · onu_condenar: vazio, grave, grave 4 ou grave 5 · prorrogar: nº de turnos'
+        required: false
+        default: ''
+      confirmacao:
+        description: 'Escreva VOLTAR (voltar_fase) ou APAGAR (nova_partida)'
+        required: false
+        default: ''
+      email:
+        description: 'Gmail do Reino, nunca um e-mail pessoal (cadastrar)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: turno
+  cancel-in-progress: false
+
+jobs:
+  turno:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      pagina: ${{ steps.gravar.outputs.pagina }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Dependências
+        run: |
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq librsvg2-bin >/dev/null || echo "sem rsvg-convert; o mapa será desenhado pelo cairosvg"
+          pip install -q -r requirements.txt
+      # Os campos do botão são lidos do arquivo do evento, e não daqui, para não aparecerem no registro público.
+      - name: Rotina da partida
+        env:
+          CHAVE_ESTADO: ${{ secrets.CHAVE_ESTADO }}
+          GMAIL_ENDERECO: ${{ secrets.GMAIL_ENDERECO }}
+          GMAIL_SENHA_APP: ${{ secrets.GMAIL_SENHA_APP }}
+          CENTRAL_EMAIL: ${{ secrets.CENTRAL_EMAIL }}
+          ONU_EMAIL: ${{ secrets.ONU_EMAIL }}
+        run: python -m motor.automatico evento
+      # Primeiro a partida fica gravada; só depois os e-mails saem. Se o Gmail falhar, a fila é tentada de novo na próxima hora.
+      - name: Gravar no repositório
+        id: gravar
+        env:
+          ACAO: ${{ github.event.inputs.acao || 'rodar' }}
+        run: |
+          bash .github/gravar.sh "Rotina, $ACAO"
+      - name: Enviar os e-mails
+        env:
+          CHAVE_ESTADO: ${{ secrets.CHAVE_ESTADO }}
+          GMAIL_ENDERECO: ${{ secrets.GMAIL_ENDERECO }}
+          GMAIL_SENHA_APP: ${{ secrets.GMAIL_SENHA_APP }}
+          CENTRAL_EMAIL: ${{ secrets.CENTRAL_EMAIL }}
+          ONU_EMAIL: ${{ secrets.ONU_EMAIL }}
+        run: python -m motor.automatico enviar
+      - name: Gravar a fila de e-mails
+        if: ${{ !cancelled() && steps.gravar.outcome == 'success' }}
+        run: |
+          bash .github/gravar.sh "E-mails enviados"
+
+  pagina:
+    needs: turno
+    if: ${{ !cancelled() && needs.turno.outputs.pagina == 'sim' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pagina.yml

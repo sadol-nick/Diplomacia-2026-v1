@@ -1,0 +1,766 @@
+origem,destino,exercito,nau,tipo
+Ile1,Ile2,S,N,Terra
+Ile1,Ile3,S,N,Terra
+Ile1,Ile4,S,N,Terra
+Ile1,Pon2,S,N,Terra
+Ile1,Chm1,S,N,Terra
+Ile1,Chm2,S,N,Terra
+Ile2,Ile1,S,N,Terra
+Ile2,Pon2,S,N,Terra
+Ile2,Pon3,S,N,Terra
+Ile2,Chm2,S,N,Terra
+Ile3,Ile1,S,N,Terra
+Ile3,Ile4,S,N,Terra
+Ile3,Pon1,S,N,Terra
+Ile3,Pon2,S,N,Terra
+Ile3,Nor1,S,N,Terra
+Ile3,Nor3,S,N,Terra
+Ile3,Orl1,S,N,Terra
+Ile3,Orl2,S,N,Terra
+Ile4,Ile1,S,N,Terra
+Ile4,Ile3,S,N,Terra
+Ile4,Chm1,S,N,Terra
+Ile4,Orl1,S,N,Terra
+Ile4,Nev1,S,N,Terra
+Pon1,Ile3,S,N,Terra
+Pon1,Pon2,S,N,Terra
+Pon1,Nor1,S,S,Terra e costa
+Pon1,Fla1,S,S,Terra e costa
+Pon1,SoD,N,S,Mar
+Pon1,ECh,N,S,Mar
+Pon2,Ile1,S,N,Terra
+Pon2,Ile2,S,N,Terra
+Pon2,Ile3,S,N,Terra
+Pon2,Pon1,S,N,Terra
+Pon2,Pon3,S,N,Terra
+Pon2,Fla1,S,N,Terra
+Pon2,Fla3,S,N,Terra
+Pon3,Ile2,S,N,Terra
+Pon3,Pon2,S,N,Terra
+Pon3,Fla3,S,N,Terra
+Pon3,Chm2,S,N,Terra
+Nor1,Ile3,S,N,Terra
+Nor1,Pon1,S,S,Terra e costa
+Nor1,Nor2,S,S,Terra e costa
+Nor1,Nor3,S,N,Terra
+Nor1,ECh,N,S,Mar
+Nor2,Nor1,S,S,Terra e costa
+Nor2,Nor3,S,S,Terra e costa
+Nor2,ECh,N,S,Mar
+Nor2,SBB,N,S,Mar
+Nor3,Ile3,S,N,Terra
+Nor3,Nor1,S,N,Terra
+Nor3,Nor2,S,S,Terra e costa
+Nor3,Anj2,S,S,Terra e costa
+Nor3,Orl2,S,N,Terra
+Nor3,SBB,N,S,Mar
+Aqu1,Aqu2,S,S,Terra e costa
+Aqu1,Aqu4,S,S,Terra e costa
+Aqu1,IBB,N,S,Mar
+Aqu2,Aqu1,S,S,Terra e costa
+Aqu2,Aqu3,S,N,Terra
+Aqu2,Aqu4,S,N,Terra
+Aqu2,Per1,S,N,Terra
+Aqu2,Per2,S,N,Terra
+Aqu2,Poi1,S,S,Terra e costa
+Aqu2,CPo,N,S,Mar
+Aqu2,IBB,N,S,Mar
+Aqu3,Aqu2,S,N,Terra
+Aqu3,Aqu4,S,N,Terra
+Aqu3,Per2,S,N,Terra
+Aqu3,Gas2,S,N,Terra
+Aqu4,Aqu1,S,S,Terra e costa
+Aqu4,Aqu2,S,N,Terra
+Aqu4,Aqu3,S,N,Terra
+Aqu4,Gas1,S,S,Terra e costa
+Aqu4,Gas2,S,N,Terra
+Aqu4,IBB,N,S,Mar
+Per1,Aqu2,S,N,Terra
+Per1,Per2,S,N,Terra
+Per1,Per3,S,N,Terra
+Per1,Poi1,S,N,Terra
+Per1,Lim1,S,N,Terra
+Per2,Aqu2,S,N,Terra
+Per2,Aqu3,S,N,Terra
+Per2,Per1,S,N,Terra
+Per2,Per3,S,N,Terra
+Per2,Gas2,S,N,Terra
+Per2,Gas3,S,N,Terra
+Per2,Tou1,S,N,Terra
+Per3,Per1,S,N,Terra
+Per3,Per2,S,N,Terra
+Per3,Lim1,S,N,Terra
+Per3,Lim3,S,N,Terra
+Per3,Auv1,S,N,Terra
+Per3,Auv3,S,N,Terra
+Per3,Tou1,S,N,Terra
+Per3,Tou2,S,N,Terra
+Poi1,Aqu2,S,S,Terra e costa
+Poi1,Per1,S,N,Terra
+Poi1,Poi2,S,S,Terra e costa
+Poi1,Poi3,S,N,Terra
+Poi1,Lim1,S,N,Terra
+Poi1,Lim2,S,N,Terra
+Poi1,CPo,N,S,Mar
+Poi2,Poi1,S,S,Terra e costa
+Poi2,Poi3,S,N,Terra
+Poi2,Anj1,S,N,Terra
+Poi2,Anj3,S,S,Terra e costa
+Poi2,CPo,N,S,Mar
+Poi3,Poi1,S,N,Terra
+Poi3,Poi2,S,N,Terra
+Poi3,Anj1,S,N,Terra
+Poi3,Lim2,S,N,Terra
+Poi3,Ber2,S,N,Terra
+Fla1,Pon1,S,S,Terra e costa
+Fla1,Pon2,S,N,Terra
+Fla1,Fla2,S,S,Terra e costa
+Fla1,Fla3,S,N,Terra
+Fla1,SoD,N,S,Mar
+Fla2,Fla1,S,S,Terra e costa
+Fla2,Fla3,S,N,Terra
+Fla2,SBi,N,S,Mar
+Fla2,SoD,N,S,Mar
+Fla3,Pon2,S,N,Terra
+Fla3,Pon3,S,N,Terra
+Fla3,Fla1,S,N,Terra
+Fla3,Fla2,S,N,Terra
+Chm1,Ile1,S,N,Terra
+Chm1,Ile4,S,N,Terra
+Chm1,Chm2,S,N,Terra
+Chm1,Chm3,S,N,Terra
+Chm1,Nev1,S,N,Terra
+Chm1,Nev2,S,N,Terra
+Chm2,Ile1,S,N,Terra
+Chm2,Ile2,S,N,Terra
+Chm2,Pon3,S,N,Terra
+Chm2,Chm1,S,N,Terra
+Chm2,Chm3,S,N,Terra
+Chm3,Chm1,S,N,Terra
+Chm3,Chm2,S,N,Terra
+Chm3,Bou1,S,N,Terra
+Chm3,Bou2,S,N,Terra
+Chm3,Nev2,S,N,Terra
+Bre1,Bre2,S,S,Terra e costa
+Bre1,Bre3,S,N,Terra
+Bre1,Anj2,S,S,Terra e costa
+Bre1,Anj3,S,N,Terra
+Bre1,SBB,N,S,Mar
+Bre2,Bre1,S,S,Terra e costa
+Bre2,Bre3,S,S,Terra e costa
+Bre2,LyB,N,S,Mar
+Bre2,SBB,N,S,Mar
+Bre2,CPo,N,S,Mar
+Bre3,Bre1,S,N,Terra
+Bre3,Bre2,S,S,Terra e costa
+Bre3,Anj3,S,S,Terra e costa
+Bre3,CPo,N,S,Mar
+Anj1,Poi2,S,N,Terra
+Anj1,Poi3,S,N,Terra
+Anj1,Anj2,S,N,Terra
+Anj1,Anj3,S,N,Terra
+Anj1,Orl2,S,N,Terra
+Anj1,Orl3,S,N,Terra
+Anj1,Ber2,S,N,Terra
+Anj2,Nor3,S,S,Terra e costa
+Anj2,Bre1,S,S,Terra e costa
+Anj2,Anj1,S,N,Terra
+Anj2,Anj3,S,N,Terra
+Anj2,Orl2,S,N,Terra
+Anj2,SBB,N,S,Mar
+Anj3,Poi2,S,S,Terra e costa
+Anj3,Bre1,S,N,Terra
+Anj3,Bre3,S,S,Terra e costa
+Anj3,Anj1,S,N,Terra
+Anj3,Anj2,S,N,Terra
+Anj3,CPo,N,S,Mar
+Orl1,Ile3,S,N,Terra
+Orl1,Ile4,S,N,Terra
+Orl1,Orl2,S,N,Terra
+Orl1,Orl3,S,N,Terra
+Orl1,Nev1,S,N,Terra
+Orl1,Ber1,S,N,Terra
+Orl2,Ile3,S,N,Terra
+Orl2,Nor3,S,N,Terra
+Orl2,Anj1,S,N,Terra
+Orl2,Anj2,S,N,Terra
+Orl2,Orl1,S,N,Terra
+Orl2,Orl3,S,N,Terra
+Orl3,Anj1,S,N,Terra
+Orl3,Orl1,S,N,Terra
+Orl3,Orl2,S,N,Terra
+Orl3,Ber1,S,N,Terra
+Orl3,Ber2,S,N,Terra
+Bou1,Chm3,S,N,Terra
+Bou1,Bou2,S,N,Terra
+Bou1,Bou3,S,N,Terra
+Bou1,Nev2,S,N,Terra
+Bou2,Chm3,S,N,Terra
+Bou2,Bou1,S,N,Terra
+Bou3,Bou1,S,N,Terra
+Bou3,Nev2,S,N,Terra
+Bou3,Nev3,S,N,Terra
+Bou3,Cis1,S,N,Terra
+Bou3,Cis3,S,N,Terra
+Nev1,Ile4,S,N,Terra
+Nev1,Chm1,S,N,Terra
+Nev1,Orl1,S,N,Terra
+Nev1,Nev2,S,N,Terra
+Nev1,Nev3,S,N,Terra
+Nev1,Ber1,S,N,Terra
+Nev2,Chm1,S,N,Terra
+Nev2,Chm3,S,N,Terra
+Nev2,Bou1,S,N,Terra
+Nev2,Bou3,S,N,Terra
+Nev2,Nev1,S,N,Terra
+Nev2,Nev3,S,N,Terra
+Nev3,Bou3,S,N,Terra
+Nev3,Nev1,S,N,Terra
+Nev3,Nev2,S,N,Terra
+Nev3,Auv1,S,N,Terra
+Nev3,Auv2,S,N,Terra
+Nev3,Cis1,S,N,Terra
+Nev3,Ber1,S,N,Terra
+Nev3,Ber3,S,N,Terra
+Lim1,Per1,S,N,Terra
+Lim1,Per3,S,N,Terra
+Lim1,Poi1,S,N,Terra
+Lim1,Lim2,S,N,Terra
+Lim1,Lim3,S,N,Terra
+Lim2,Poi1,S,N,Terra
+Lim2,Poi3,S,N,Terra
+Lim2,Lim1,S,N,Terra
+Lim2,Lim3,S,N,Terra
+Lim2,Ber2,S,N,Terra
+Lim3,Per3,S,N,Terra
+Lim3,Lim1,S,N,Terra
+Lim3,Lim2,S,N,Terra
+Lim3,Auv1,S,N,Terra
+Lim3,Ber2,S,N,Terra
+Lim3,Ber3,S,N,Terra
+Auv1,Per3,S,N,Terra
+Auv1,Nev3,S,N,Terra
+Auv1,Lim3,S,N,Terra
+Auv1,Auv2,S,N,Terra
+Auv1,Auv3,S,N,Terra
+Auv1,Ber3,S,N,Terra
+Auv2,Nev3,S,N,Terra
+Auv2,Auv1,S,N,Terra
+Auv2,Auv3,S,N,Terra
+Auv2,Cis1,S,N,Terra
+Auv2,Cis2,S,N,Terra
+Auv3,Per3,S,N,Terra
+Auv3,Auv1,S,N,Terra
+Auv3,Auv2,S,N,Terra
+Auv3,Cis2,S,N,Terra
+Auv3,Tou2,S,N,Terra
+Auv3,Sep2,S,N,Terra
+Auv3,Pro2,S,N,Terra
+Cis1,Bou3,S,N,Terra
+Cis1,Nev3,S,N,Terra
+Cis1,Auv2,S,N,Terra
+Cis1,Cis2,S,N,Terra
+Cis1,Cis3,S,N,Terra
+Cis2,Auv2,S,N,Terra
+Cis2,Auv3,S,N,Terra
+Cis2,Cis1,S,N,Terra
+Cis2,Cis3,S,N,Terra
+Cis2,Pro2,S,N,Terra
+Cis2,Pro3,S,N,Terra
+Cis3,Bou3,S,N,Terra
+Cis3,Cis1,S,N,Terra
+Cis3,Cis2,S,N,Terra
+Cis3,Pro3,S,N,Terra
+Gas1,Aqu4,S,S,Terra e costa
+Gas1,Gas2,S,N,Terra
+Gas1,Nav3,S,S,Terra e costa
+Gas1,IBB,N,S,Mar
+Gas2,Aqu3,S,N,Terra
+Gas2,Aqu4,S,N,Terra
+Gas2,Per2,S,N,Terra
+Gas2,Gas1,S,N,Terra
+Gas2,Gas3,S,N,Terra
+Gas2,Nav3,S,N,Terra
+Gas3,Per2,S,N,Terra
+Gas3,Gas2,S,N,Terra
+Gas3,Tou1,S,N,Terra
+Gas3,Tou3,S,N,Terra
+Gas3,Cat2,S,N,Terra
+Gas3,Nav3,S,N,Terra
+Tou1,Per2,S,N,Terra
+Tou1,Per3,S,N,Terra
+Tou1,Gas3,S,N,Terra
+Tou1,Tou2,S,N,Terra
+Tou1,Tou3,S,N,Terra
+Tou2,Per3,S,N,Terra
+Tou2,Auv3,S,N,Terra
+Tou2,Tou1,S,N,Terra
+Tou2,Tou3,S,N,Terra
+Tou2,Sep1,S,N,Terra
+Tou2,Sep2,S,N,Terra
+Tou3,Gas3,S,N,Terra
+Tou3,Tou1,S,N,Terra
+Tou3,Tou2,S,N,Terra
+Tou3,Sep1,S,N,Terra
+Tou3,Cat1,S,N,Terra
+Tou3,Cat2,S,N,Terra
+Tou3,Cat3,S,N,Terra
+Sep1,Tou2,S,N,Terra
+Sep1,Tou3,S,N,Terra
+Sep1,Sep2,S,N,Terra
+Sep1,Sep3,S,S,Terra e costa
+Sep1,Cat1,S,S,Terra e costa
+Sep1,GLy,N,S,Mar
+Sep2,Auv3,S,N,Terra
+Sep2,Tou2,S,N,Terra
+Sep2,Sep1,S,N,Terra
+Sep2,Sep3,S,N,Terra
+Sep2,Pro2,S,N,Terra
+Sep3,Sep1,S,S,Terra e costa
+Sep3,Sep2,S,N,Terra
+Sep3,Pro1,S,S,Terra e costa
+Sep3,Pro2,S,N,Terra
+Sep3,GLy,N,S,Mar
+Pro1,Sep3,S,S,Terra e costa
+Pro1,Pro2,S,N,Terra
+Pro1,Pro3,S,S,Terra e costa
+Pro1,GLy,N,S,Mar
+Pro1,Lig,N,S,Mar
+Pro1,SBo,N,S,Mar
+Pro2,Auv3,S,N,Terra
+Pro2,Cis2,S,N,Terra
+Pro2,Sep2,S,N,Terra
+Pro2,Sep3,S,N,Terra
+Pro2,Pro1,S,N,Terra
+Pro2,Pro3,S,N,Terra
+Pro3,Cis2,S,N,Terra
+Pro3,Cis3,S,N,Terra
+Pro3,Pro1,S,S,Terra e costa
+Pro3,Pro2,S,N,Terra
+Pro3,Lig,N,S,Mar
+Ber1,Orl1,S,N,Terra
+Ber1,Orl3,S,N,Terra
+Ber1,Nev1,S,N,Terra
+Ber1,Nev3,S,N,Terra
+Ber1,Ber2,S,N,Terra
+Ber1,Ber3,S,N,Terra
+Ber2,Poi3,S,N,Terra
+Ber2,Anj1,S,N,Terra
+Ber2,Orl3,S,N,Terra
+Ber2,Lim2,S,N,Terra
+Ber2,Lim3,S,N,Terra
+Ber2,Ber1,S,N,Terra
+Ber2,Ber3,S,N,Terra
+Ber3,Nev3,S,N,Terra
+Ber3,Lim3,S,N,Terra
+Ber3,Auv1,S,N,Terra
+Ber3,Ber1,S,N,Terra
+Ber3,Ber2,S,N,Terra
+Por1,Por2,S,S,Terra e costa
+Por1,Por4,S,N,Terra
+Por1,Ale1,S,N,Terra
+Por1,Ale2,S,S,Terra e costa
+Por1,CLi,N,S,Mar
+Por2,Por1,S,S,Terra e costa
+Por2,Por3,S,N,Terra
+Por2,Por4,S,N,Terra
+Por2,Gal2,S,S,Terra e costa
+Por2,Gal3,S,N,Terra
+Por2,CGa,N,S,Mar
+Por2,CLi,N,S,Mar
+Por3,Por2,S,N,Terra
+Por3,Por4,S,N,Terra
+Por3,Gal3,S,N,Terra
+Por3,Leo1,S,N,Terra
+Por3,Leo3,S,N,Terra
+Por3,Bad1,S,N,Terra
+Por3,Bad2,S,N,Terra
+Por4,Por1,S,N,Terra
+Por4,Por2,S,N,Terra
+Por4,Por3,S,N,Terra
+Por4,Ale1,S,N,Terra
+Por4,Ale3,S,N,Terra
+Por4,Bad1,S,N,Terra
+Ale1,Por1,S,N,Terra
+Ale1,Por4,S,N,Terra
+Ale1,Ale2,S,N,Terra
+Ale1,Ale3,S,N,Terra
+Ale1,Alg1,S,N,Terra
+Ale1,Alg2,S,N,Terra
+Ale2,Por1,S,S,Terra e costa
+Ale2,Ale1,S,N,Terra
+Ale2,Alg1,S,S,Terra e costa
+Ale2,CLi,N,S,Mar
+Ale3,Por4,S,N,Terra
+Ale3,Ale1,S,N,Terra
+Ale3,Alg2,S,N,Terra
+Ale3,Bad1,S,N,Terra
+Ale3,Sev2,S,N,Terra
+Ale3,Sev3,S,N,Terra
+Alg1,Ale1,S,N,Terra
+Alg1,Ale2,S,S,Terra e costa
+Alg1,Alg2,S,N,Terra
+Alg1,Alg3,S,S,Terra e costa
+Alg1,CLi,N,S,Mar
+Alg1,GCa,N,S,Mar
+Alg2,Ale1,S,N,Terra
+Alg2,Ale3,S,N,Terra
+Alg2,Alg1,S,N,Terra
+Alg2,Alg3,S,N,Terra
+Alg2,Sev3,S,N,Terra
+Alg3,Alg1,S,S,Terra e costa
+Alg3,Alg2,S,N,Terra
+Alg3,Sev1,S,S,Terra e costa
+Alg3,Sev3,S,N,Terra
+Alg3,GCa,N,S,Mar
+Ara1,Ara2,S,N,Terra
+Ara1,Ara3,S,N,Terra
+Ara1,Ara4,S,N,Terra
+Ara1,Val1,S,N,Terra
+Ara1,Val2,S,N,Terra
+Ara2,Ara1,S,N,Terra
+Ara2,Ara3,S,N,Terra
+Ara2,Ara4,S,N,Terra
+Ara2,Cat2,S,N,Terra
+Ara2,Nav1,S,N,Terra
+Ara2,Nav3,S,N,Terra
+Ara3,Ara1,S,N,Terra
+Ara3,Ara2,S,N,Terra
+Ara3,Nav1,S,N,Terra
+Ara3,Cas3,S,N,Terra
+Ara3,Mur3,S,N,Terra
+Ara3,Val2,S,N,Terra
+Ara4,Ara1,S,N,Terra
+Ara4,Ara2,S,N,Terra
+Ara4,Cat2,S,N,Terra
+Ara4,Cat3,S,S,Terra e costa
+Ara4,Val1,S,S,Terra e costa
+Ara4,Bal,N,S,Mar
+Cat1,Tou3,S,N,Terra
+Cat1,Sep1,S,S,Terra e costa
+Cat1,Cat3,S,S,Terra e costa
+Cat1,Bal,N,S,Mar
+Cat1,GLy,N,S,Mar
+Cat2,Gas3,S,N,Terra
+Cat2,Tou3,S,N,Terra
+Cat2,Ara2,S,N,Terra
+Cat2,Ara4,S,N,Terra
+Cat2,Cat3,S,N,Terra
+Cat2,Nav3,S,N,Terra
+Cat3,Tou3,S,N,Terra
+Cat3,Ara4,S,S,Terra e costa
+Cat3,Cat1,S,S,Terra e costa
+Cat3,Cat2,S,N,Terra
+Cat3,Bal,N,S,Mar
+Gal1,Gal2,S,S,Terra e costa
+Gal1,Gal3,S,N,Terra
+Gal1,Ast2,S,S,Terra e costa
+Gal1,CVe,N,S,Mar
+Gal1,CGa,N,S,Mar
+Gal2,Por2,S,S,Terra e costa
+Gal2,Gal1,S,S,Terra e costa
+Gal2,Gal3,S,N,Terra
+Gal2,CGa,N,S,Mar
+Gal3,Por2,S,N,Terra
+Gal3,Por3,S,N,Terra
+Gal3,Gal1,S,N,Terra
+Gal3,Gal2,S,N,Terra
+Gal3,Ast2,S,N,Terra
+Gal3,Leo1,S,N,Terra
+Ast1,Ast2,S,S,Terra e costa
+Ast1,Ast3,S,S,Terra e costa
+Ast1,Leo1,S,N,Terra
+Ast1,Leo2,S,N,Terra
+Ast1,CVe,N,S,Mar
+Ast2,Gal1,S,S,Terra e costa
+Ast2,Gal3,S,N,Terra
+Ast2,Ast1,S,S,Terra e costa
+Ast2,Leo1,S,N,Terra
+Ast2,CVe,N,S,Mar
+Ast3,Ast1,S,S,Terra e costa
+Ast3,Leo2,S,N,Terra
+Ast3,Nav2,S,S,Terra e costa
+Ast3,Cas1,S,N,Terra
+Ast3,IBB,N,S,Mar
+Ast3,CVe,N,S,Mar
+Leo1,Por3,S,N,Terra
+Leo1,Gal3,S,N,Terra
+Leo1,Ast1,S,N,Terra
+Leo1,Ast2,S,N,Terra
+Leo1,Leo2,S,N,Terra
+Leo1,Leo3,S,N,Terra
+Leo2,Ast1,S,N,Terra
+Leo2,Ast3,S,N,Terra
+Leo2,Leo1,S,N,Terra
+Leo2,Leo3,S,N,Terra
+Leo2,Cas1,S,N,Terra
+Leo2,Cas2,S,N,Terra
+Leo2,Tol2,S,N,Terra
+Leo3,Por3,S,N,Terra
+Leo3,Leo1,S,N,Terra
+Leo3,Leo2,S,N,Terra
+Leo3,Bad2,S,N,Terra
+Leo3,Tol2,S,N,Terra
+Nav1,Ara2,S,N,Terra
+Nav1,Ara3,S,N,Terra
+Nav1,Nav2,S,N,Terra
+Nav1,Nav3,S,N,Terra
+Nav1,Cas1,S,N,Terra
+Nav1,Cas3,S,N,Terra
+Nav2,Ast3,S,S,Terra e costa
+Nav2,Nav1,S,N,Terra
+Nav2,Nav3,S,S,Terra e costa
+Nav2,Cas1,S,N,Terra
+Nav2,IBB,N,S,Mar
+Nav3,Gas1,S,S,Terra e costa
+Nav3,Gas2,S,N,Terra
+Nav3,Gas3,S,N,Terra
+Nav3,Ara2,S,N,Terra
+Nav3,Cat2,S,N,Terra
+Nav3,Nav1,S,N,Terra
+Nav3,Nav2,S,S,Terra e costa
+Nav3,IBB,N,S,Mar
+Cas1,Ast3,S,N,Terra
+Cas1,Leo2,S,N,Terra
+Cas1,Nav1,S,N,Terra
+Cas1,Nav2,S,N,Terra
+Cas1,Cas2,S,N,Terra
+Cas1,Cas3,S,N,Terra
+Cas2,Leo2,S,N,Terra
+Cas2,Cas1,S,N,Terra
+Cas2,Cas3,S,N,Terra
+Cas2,Tol2,S,N,Terra
+Cas3,Ara3,S,N,Terra
+Cas3,Nav1,S,N,Terra
+Cas3,Cas1,S,N,Terra
+Cas3,Cas2,S,N,Terra
+Cas3,Tol2,S,N,Terra
+Cas3,Tol3,S,N,Terra
+Cas3,Mur3,S,N,Terra
+Bad1,Por3,S,N,Terra
+Bad1,Por4,S,N,Terra
+Bad1,Ale3,S,N,Terra
+Bad1,Bad2,S,N,Terra
+Bad1,Bad3,S,N,Terra
+Bad1,Sev2,S,N,Terra
+Bad2,Por3,S,N,Terra
+Bad2,Leo3,S,N,Terra
+Bad2,Bad1,S,N,Terra
+Bad2,Bad3,S,N,Terra
+Bad2,Tol2,S,N,Terra
+Bad3,Bad1,S,N,Terra
+Bad3,Bad2,S,N,Terra
+Bad3,Tol1,S,N,Terra
+Bad3,Tol2,S,N,Terra
+Bad3,Crb2,S,N,Terra
+Bad3,Sev2,S,N,Terra
+Tol1,Bad3,S,N,Terra
+Tol1,Tol2,S,N,Terra
+Tol1,Tol3,S,N,Terra
+Tol1,Mur3,S,N,Terra
+Tol1,Crb2,S,N,Terra
+Tol1,Crb3,S,N,Terra
+Tol2,Leo2,S,N,Terra
+Tol2,Leo3,S,N,Terra
+Tol2,Cas2,S,N,Terra
+Tol2,Cas3,S,N,Terra
+Tol2,Bad2,S,N,Terra
+Tol2,Bad3,S,N,Terra
+Tol2,Tol1,S,N,Terra
+Tol2,Tol3,S,N,Terra
+Tol3,Cas3,S,N,Terra
+Tol3,Tol1,S,N,Terra
+Tol3,Tol2,S,N,Terra
+Tol3,Mur3,S,N,Terra
+Mur2,Mur3,S,N,Terra
+Mur2,Val2,S,N,Terra
+Mur2,Val3,S,S,Terra e costa
+Mur2,Mur1,S,S,Terra e costa
+Mur3,Ara3,S,N,Terra
+Mur3,Cas3,S,N,Terra
+Mur3,Tol3,S,N,Terra
+Mur3,Mur2,S,N,Terra
+Mur3,Val2,S,N,Terra
+Mur3,Tol1,S,N,Terra
+Mur3,Mur1,S,N,Terra
+Mur3,Crb3,S,N,Terra
+Mur3,Gra2,S,N,Terra
+Val1,Ara1,S,N,Terra
+Val1,Ara4,S,S,Terra e costa
+Val1,Val2,S,N,Terra
+Val1,Val3,S,S,Terra e costa
+Val1,Bal,N,S,Mar
+Val2,Ara1,S,N,Terra
+Val2,Ara3,S,N,Terra
+Val2,Mur2,S,N,Terra
+Val2,Mur3,S,N,Terra
+Val2,Val1,S,N,Terra
+Val2,Val3,S,N,Terra
+Val3,Mur2,S,S,Terra e costa
+Val3,Val1,S,S,Terra e costa
+Val3,Val2,S,N,Terra
+Val3,CMu,N,S,Mar
+Mur1,Mur2,S,S,Terra e costa
+Mur1,Mur3,S,N,Terra
+Mur1,Gra2,S,S,Terra e costa
+Mur1,CMu,N,S,Mar
+Mur2,CMu,N,S,Mar
+Crb1,Crb2,S,N,Terra
+Crb1,Crb3,S,N,Terra
+Crb1,Sev1,S,N,Terra
+Crb1,Sev2,S,N,Terra
+Crb1,Gra1,S,N,Terra
+Crb2,Bad3,S,N,Terra
+Crb2,Tol1,S,N,Terra
+Crb2,Crb1,S,N,Terra
+Crb2,Crb3,S,N,Terra
+Crb2,Sev2,S,N,Terra
+Crb3,Tol1,S,N,Terra
+Crb3,Mur3,S,N,Terra
+Crb3,Crb1,S,N,Terra
+Crb3,Crb2,S,N,Terra
+Crb3,Gra1,S,N,Terra
+Crb3,Gra2,S,N,Terra
+Sev1,Alg3,S,S,Terra e costa
+Sev1,Crb1,S,N,Terra
+Sev1,Sev2,S,N,Terra
+Sev1,Sev3,S,N,Terra
+Sev1,Gra1,S,N,Terra
+Sev1,Gra3,S,S,Terra e costa
+Sev1,GCa,N,S,Mar
+Sev2,Ale3,S,N,Terra
+Sev2,Bad1,S,N,Terra
+Sev2,Bad3,S,N,Terra
+Sev2,Crb1,S,N,Terra
+Sev2,Crb2,S,N,Terra
+Sev2,Sev1,S,N,Terra
+Sev2,Sev3,S,N,Terra
+Sev3,Ale3,S,N,Terra
+Sev3,Alg2,S,N,Terra
+Sev3,Alg3,S,N,Terra
+Sev3,Sev1,S,N,Terra
+Sev3,Sev2,S,N,Terra
+Gra1,Crb1,S,N,Terra
+Gra1,Crb3,S,N,Terra
+Gra1,Gra2,S,S,Terra e costa
+Gra1,Gra3,S,S,Terra e costa
+Gra1,Alb,N,S,Mar
+Gra2,Mur3,S,N,Terra
+Gra2,Mur1,S,S,Terra e costa
+Gra2,Crb3,S,N,Terra
+Gra2,Gra1,S,S,Terra e costa
+Gra2,Alb,N,S,Mar
+Gra2,CMu,N,S,Mar
+Gra3,Gra1,S,S,Terra e costa
+Gra3,Alb,N,S,Mar
+Gra1,Sev1,S,N,Terra
+Gra3,Sev1,S,S,Terra e costa
+Gra3,GCa,N,S,Mar
+Mai1,Mai2,S,S,Terra e costa
+Mai1,Mai3,S,S,Terra e costa
+Mai1,Bal,N,S,Mar
+Mai2,Mai1,S,S,Terra e costa
+Mai2,Mai3,S,S,Terra e costa
+Mai2,Bal,N,S,Mar
+Mai3,Mai1,S,S,Terra e costa
+Mai3,Mai2,S,S,Terra e costa
+Mai3,Bal,N,S,Mar
+SBi,Fla2,N,S,Mar
+SBi,SoD,N,S,Mar
+SoD,Pon1,N,S,Mar
+SoD,Fla1,N,S,Mar
+SoD,Fla2,N,S,Mar
+SoD,SBi,N,S,Mar
+SoD,ECh,N,S,Mar
+ECh,Pon1,N,S,Mar
+ECh,Nor1,N,S,Mar
+ECh,Nor2,N,S,Mar
+ECh,SoD,N,S,Mar
+ECh,LyB,N,S,Mar
+ECh,SBB,N,S,Mar
+LyB,Bre2,N,S,Mar
+LyB,ECh,N,S,Mar
+LyB,SBB,N,S,Mar
+LyB,CPo,N,S,Mar
+SBB,Nor2,N,S,Mar
+SBB,Nor3,N,S,Mar
+SBB,Bre1,N,S,Mar
+SBB,Bre2,N,S,Mar
+SBB,Anj2,N,S,Mar
+SBB,ECh,N,S,Mar
+SBB,LyB,N,S,Mar
+CPo,Aqu2,N,S,Mar
+CPo,Poi1,N,S,Mar
+CPo,Poi2,N,S,Mar
+CPo,Bre2,N,S,Mar
+CPo,Bre3,N,S,Mar
+CPo,Anj3,N,S,Mar
+CPo,LyB,N,S,Mar
+CPo,IBB,N,S,Mar
+IBB,Aqu1,N,S,Mar
+IBB,Aqu2,N,S,Mar
+IBB,Aqu4,N,S,Mar
+IBB,Gas1,N,S,Mar
+IBB,Ast3,N,S,Mar
+IBB,Nav2,N,S,Mar
+IBB,Nav3,N,S,Mar
+IBB,LyB,N,S,Mar
+IBB,CPo,N,S,Mar
+IBB,CVe,N,S,Mar
+CVe,Gal1,N,S,Mar
+CVe,Ast1,N,S,Mar
+CVe,Ast2,N,S,Mar
+CVe,Ast3,N,S,Mar
+CVe,IBB,N,S,Mar
+CVe,CGa,N,S,Mar
+CGa,Por2,N,S,Mar
+CGa,Gal1,N,S,Mar
+CGa,Gal2,N,S,Mar
+CGa,CVe,N,S,Mar
+CGa,CLi,N,S,Mar
+CLi,Por1,N,S,Mar
+CLi,Por2,N,S,Mar
+CLi,Ale2,N,S,Mar
+CLi,Alg1,N,S,Mar
+CLi,CGa,N,S,Mar
+CLi,GCa,N,S,Mar
+GCa,Alg1,N,S,Mar
+GCa,Alg3,N,S,Mar
+GCa,Sev1,N,S,Mar
+GCa,Gra3,N,S,Mar
+GCa,CLi,N,S,Mar
+GCa,Alb,N,S,Mar
+Alb,Gra1,N,S,Mar
+Alb,Gra2,N,S,Mar
+Alb,Gra3,N,S,Mar
+Alb,GCa,N,S,Mar
+Alb,CMu,N,S,Mar
+CMu,Val3,N,S,Mar
+CMu,Mur1,N,S,Mar
+CMu,Mur2,N,S,Mar
+CMu,Gra2,N,S,Mar
+CMu,Alb,N,S,Mar
+CMu,Bal,N,S,Mar
+Bal,Ara4,N,S,Mar
+Bal,Cat1,N,S,Mar
+Bal,Cat3,N,S,Mar
+Bal,Val1,N,S,Mar
+Bal,Mai1,N,S,Mar
+Bal,Mai2,N,S,Mar
+Bal,Mai3,N,S,Mar
+Bal,CMu,N,S,Mar
+Bal,GLy,N,S,Mar
+Bal,SBo,N,S,Mar
+GLy,Sep1,N,S,Mar
+GLy,Sep3,N,S,Mar
+GLy,Pro1,N,S,Mar
+GLy,Cat1,N,S,Mar
+GLy,Bal,N,S,Mar
+GLy,SBo,N,S,Mar
+Lig,Pro1,N,S,Mar
+Lig,Pro3,N,S,Mar
+Lig,SBo,N,S,Mar
+SBo,Pro1,N,S,Mar
+SBo,Bal,N,S,Mar
+SBo,GLy,N,S,Mar
+SBo,Lig,N,S,Mar

@@ -1,0 +1,112 @@
+"""Pontos das regras finais (v5.0 aprovada) que não vêm de um exemplo do livro."""
+from motor import economia, onu, turno
+from motor.dados import carregar_mapa, carregar_regras
+from motor.estado import Unidade, estado_inicial
+from testes.util import jogar, minimapa, st
+
+M, R = carregar_mapa(), carregar_regras()
+
+
+def _vazio():
+    e = estado_inicial(M, R)
+    e.unidades = []
+    return e
+
+
+# ---------------------------------------------------------------- Pilhagem
+def test_castelo_ocupado_pilha_o_feudo_todo_mesmo_com_unidade_do_dono_num_campo():
+    e = _vazio()
+    e.unidades += [Unidade('Fas', 'K', 'Ara1'), Unidade('Aragón', 'A', 'Ara2'), Unidade('Portugal', 'A', 'Ara3')]
+    pil = economia.calcular_pilhagem(M, R, e)
+    assert pil == {'Ara1': 'Fas', 'Ara2': 'Fas', 'Ara3': 'Portugal', 'Ara4': 'Fas'}
+
+
+def test_campo_ocupado_pelo_dono_nao_e_pilhado_se_o_castelo_e_dele():
+    e = _vazio()
+    e.unidades += [Unidade('Aragón', 'A', 'Ara2'), Unidade('Fas', 'A', 'Ara3')]
+    assert economia.calcular_pilhagem(M, R, e) == {'Ara3': 'Fas'}
+
+
+def test_passagem_nao_pilha_nem_conquista():
+    e = _vazio()
+    e.unidades.append(Unidade('Fas', 'K', 'Ara1', passagem=True))
+    assert economia.calcular_pilhagem(M, R, e) == {}
+    assert economia.atualizar_feudos(M, R, e) == []
+
+
+# ---------------------------------------------------------------- Passagem
+def test_passagem_para_regiao_ocupada_nao_quebra_suporte():
+    m = minimapa('X1 Y1 Z1 W1', terra=['X1-Y1', 'Y1-Z1', 'W1-Z1', 'X1-Z1'])
+    us = 'London: A Y1, A W1; Fas: A Z1; Aquitaine: K X1'
+    ords = {'London': 'A W1-Z1\nA Y1 S A W1-Z1', 'Fas': 'A Z1 E'}
+    r = jogar(m, us, dict(ords, Aquitaine='K X1-Y1 (Passagem)'))
+    assert st(r, 'A Y1 S A W1-Z1') == 'executada' and r.desalojados == {'Z1': 'W1'}
+    r = jogar(m, us, dict(ords, Aquitaine='K X1-Y1'))                  # ataque de verdade quebra (e aqui desaloja)
+    assert st(r, 'A Y1 S A W1-Z1') == 'impedida'
+
+
+def test_cancelar_passagem_vale_mesmo_com_suporte_sem_efeito():
+    e = _vazio()
+    e.unidades += [Unidade('Fas', 'K', 'Ara1', passagem=True), Unidade('Fas', 'A', 'Ara2')]
+    novo, rel = turno.fase_ordens(M, R, e, {'Fas': 'K Ara1 S A Ara2 (Cancelar Passagem)\nA Ara2-Ara3'})
+    assert not novo.unidade_em('Ara1').passagem
+    # ordem anulada por erro de escrita não cancela nada
+    novo, rel = turno.fase_ordens(M, R, e, {'Fas': 'K Ara1-Lon1 (Cancelar Passagem)'})
+    assert novo.unidade_em('Ara1').passagem
+
+
+# ---------------------------------------------------------------- Comboio que não existe
+def test_ordem_anulada_por_falta_de_comboio_deixa_a_unidade_estacionaria():
+    """Sem comboio ordenado a ordem é anulada: a unidade fica parada, com suporte e bônus do Castelo."""
+    m = minimapa('A1* B1* C1 D1', mares=['Mar'], terra=['C1-A1', 'D1-A1'], costa=['A1-Mar', 'B1-Mar'], castelos=['A1'])
+    r = jogar(m, 'London: A A1, A D1; Fas: I C1', {'London': 'A A1-B1\nA D1 S A A1', 'Fas': 'I C1-A1'})
+    assert st(r, 'A A1-B1') == 'anulada' and st(r, 'A D1 S A A1') == 'executada'
+    assert not r.desalojados
+
+
+# ---------------------------------------------------------------- Transferências
+def test_transferencia_para_quem_nao_esta_em_jogo_e_anulada():
+    c5 = R.p['jogadores']['com_5']
+    e = estado_inicial(M, R, sem_jogador=c5['sem_jogador'], guarnicoes=c5['guarnicoes'])
+    e.tesouro['London'] = 10
+    e.estacao, e.turno, e.fase = 'Outono', 2, 'retiradas'
+    e, rel, priv = turno.fase_retiradas_e_atualizacao(M, R, e, {'London': 'Transferir 4 Coroas a Portugal'})
+    assert e.tesouro['London'] == 10 and any('não está em jogo' in x for x in priv['London'])
+
+
+# ---------------------------------------------------------------- Fim da partida
+def test_ultima_conquista_conta_e_desempate_segue_as_regras():
+    e = _vazio()
+    e.turno, e.estacao, e.fase = 20, 'Outono', 'retiradas'
+    e.unidades.append(Unidade('Aragón', 'I', 'Nav1'))
+    e.tesouro.update({'London': 10, 'Fas': 10})
+    e, rel, _ = turno.fase_retiradas_e_atualizacao(M, R, e, {})
+    assert e.fase == 'encerrada' and e.donos['Nav'] == 'Aragón'
+    p = rel['placar']
+    # Aragón: 4 Feudos = 20 PV; London e Fas: 3 Feudos (15) + 5 = 20 PV, mas TN menor
+    assert list(p)[:3] == ['Aragón', 'Fas', 'London']
+    assert [p[r]['posicao'] for r in list(p)[:4]] == [1, 2, 2, 4]
+
+
+def test_reino_deposto_nao_disputa_a_vitoria():
+    e = _vazio()
+    e.tesouro['Fas'] = 500
+    economia.depor(e, 'Fas', R)
+    p = economia.pontos_de_vitoria(M, R, e)
+    assert list(p)[-1] == 'Fas' and p['Fas']['posicao'] is None and p['Aquitaine']['posicao'] == 1
+
+
+# ---------------------------------------------------------------- ONU
+def test_congelado_e_avisado_de_que_a_fase_4_foi_ignorada():
+    e = _vazio()
+    e.estacao, e.turno, e.fase = 'Outono', 2, 'ordens'
+    onu.aplicar(M, R, e, 'onu_condenar', 'Fas', 'grave')
+    e, _ = turno.fase_ordens(M, R, e, {})
+    e, rel, priv = turno.fase_retiradas_e_atualizacao(M, R, e, {'Fas': 'A Fas1'})
+    assert e.unidade_em('Fas1') is None and any('congelado' in x.lower() for x in priv['Fas'])
+
+
+def test_ofensa_grave_pode_ir_direto_a_uma_pena_posterior():
+    e = _vazio()
+    onu.aplicar(M, R, e, 'onu_condenar', 'Fas', 'grave 4')
+    assert e.onu['Fas']['condenacoes'] == 4 and e.onu['Fas']['pv'] == R.p['onu']['perda_pv']

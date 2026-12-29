@@ -1,0 +1,84 @@
+# Parâmetros das regras do Diplomacia Idade Média (v5.0, aprovada pelo grupo em dezembro de 2026).
+# Tudo o que é número ou escolha de regra está aqui ou nas tabelas CSV desta pasta.
+# Para mudar uma regra, altere o valor e rode os testes (python -m pytest).
+
+partida:
+  turnos: 20                    # a partida termina ao final da Fase 3 deste turno
+  primeiro_ano: 1187            # ano exibido no Turno 1 (Primavera)
+  tesouro_inicial: 0            # Coroas de cada Reino antes da primeira Produção
+
+pontos_vitoria:
+  peso_tn: 5                    # PV = peso_tn x TN + fator_tesouro x Tesouro
+  fator_tesouro: 0.5            # v4.2 usava 1; a v5.0 conta o Tesouro pela metade
+  arredondar_tesouro: baixo     # baixo | cima | nenhum
+  desempate: [pv, tn, feudos, territorios]
+
+limites_tn:                     # máximo = floor(TN / divisor) + soma
+  I: {divisor: 3, soma: 1}
+  K: {divisor: 6, soma: 0}
+
+pilhagem:
+  modelo: v5                    # v5: verificada só no fim de cada Fase 3, sem efeito nos turnos seguintes
+  castelo_ocupado_pilha_feudo: true
+  neutros_produzem_para_ocupante: true
+
+producao:
+  estacao: Primavera            # a Produção é somada ao Tesouro ao fim da Fase 3 desta estação
+
+neutros:
+  recebem_bonus_castelo: true
+  desalojado: dispensa          # unidade neutra desalojada é dispensada
+
+fases:
+  outono_fases_3_e_4_juntas: true
+
+ordens:
+  exigir_reino_em_suporte_e_comboio_estrangeiro: true   # "S A Aragón Nav1"
+  exigir_m_de_mercenario: false # se true, ordem sem "M" para unidade mercenária é anulada
+  aceitar_nome_completo: true   # "Inner Bay of Biscay", "Aragón 1"
+  retirada_para_origem_de_atacante_comboiado: false
+
+economia:
+  elevacao_um_nivel_por_turno: true
+  mercenario_contrato_anos: 1
+  mercenario_renovacao_automatica: true
+  transferencia_parcial: false
+  tesouro_sigiloso: true
+
+onu:
+  caucao: 5                     # caução do primeiro pedido
+  caucao_incremento: 5          # a caução sobe isto a cada pedido negado do mesmo Reino (5, 10, 15...)
+  voto_aberto: true
+  multa: 10
+  perda_pv: 15
+
+renascimento:                   # Reino sem nenhum Feudo ao fim da Fase 3 do Outono
+  ativo: true                   # assume o Feudo neutro mais distante dos outros Reinos (empate: ordem alfabética do nome)
+  neutros_no_feudo: dispensar   # dispensar | manter (unidades neutras no Feudo assumido)
+  tesouro_para_conquistadores: true   # repartido igualmente entre quem tomou os últimos Feudos dele
+
+deposicao:                      # jogador que abandona a partida
+  dispensar_mercenarios: true
+  desalojada_dispensa: true
+
+calendario:                     # prazos; a rotina do GitHub confere a cada hora
+  fuso: America/Sao_Paulo
+  hora: "23:59"                 # todo prazo vence neste horário
+  duracoes:                     # dias de cada fase, contados a partir do prazo anterior
+    Primavera: {ordens: 4, retiradas: 1}
+    Outono:    {ordens: 5, retiradas: 2}   # no Outono, retiradas inclui a Fase 4
+  antecedencia_para_encurtar_horas: 24     # um prazo só pode ser antecipado com esta antecedência
+  adiamentos_dias: [1, 2, 3, 5, 7]         # opções do botão "adiar" da Central
+  lembrete_horas_antes: 24      # aviso a quem ainda não mandou ordens; 0 desliga
+  primavera_sem_retiradas_segue_direto: true   # sem retiradas pendentes na Primavera, o turno fecha na hora
+  # A Central muda as durações pelo botão; as mudanças ficam em partida/calendario.json (público).
+
+jogadores:                      # inscrição e sorteio dos Reinos, feitos pelo programa
+  minimo: 4                     # o número de jogadores é decidido no início, pelas inscrições
+  maximo: 6
+  com_4:                        # partida com 4 jogadores: mapa reduzido (França, Ibéria e Maiorca)
+    mapa: mapa_4j               # gerado por ferramentas/variante_4j.py
+    posicao: partida/posicao_inicial_4j.csv
+  com_5:                        # partida com 5 jogadores
+    sem_jogador: [Portugal]     # Reino que vira neutro (seus Feudos e Unidades)
+    guarnicoes: partida/guarnicoes_5_jogadores.csv   # guarnições neutras trocadas nessa partida

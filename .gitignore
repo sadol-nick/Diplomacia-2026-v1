@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# Dados da partida em texto aberto: só existem durante a rotina. O que fica guardado é o partida/cofre.bin (criptografado).
+partida/estado/
+partida/privado/
+partida/relatorios/
+partida/turnos/
+partida/arquivo/

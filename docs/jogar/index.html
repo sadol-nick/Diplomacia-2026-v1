@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b2118">
+<title>Ordens e simulador · Diplomacia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <a class="volta" href="../" aria-label="Voltar para a página da partida">‹ Partida</a>
+  <nav role="tablist" aria-label="Modo">
+    <button role="tab" id="aba-ordens" aria-controls="painel" aria-selected="true">Ordens</button>
+    <button role="tab" id="aba-simulador" aria-controls="painel" aria-selected="false">Simulador</button>
+  </nav>
+</header>
+<div id="corpo">
+  <section id="area-mapa" aria-label="Mapa">
+    <canvas id="mapa"></canvas>
+    <p id="legenda" aria-live="polite"></p>
+    <div id="zoom">
+      <button id="z-mais" aria-label="Aproximar">+</button>
+      <button id="z-menos" aria-label="Afastar">−</button>
+      <button id="z-tudo" aria-label="Ver o mapa inteiro">⤢</button>
+      <button id="z-alto" aria-label="Aumentar ou diminuir a área do mapa">↕</button>
+    </div>
+    <p id="carregando">Abrindo o mapa…</p>
+  </section>
+  <main id="painel" tabindex="-1"></main>
+</div>
+<div id="dito" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">Esta página precisa de JavaScript. As ordens também podem ser escritas direto no e-mail, no formato das regras.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+numpy>=1.26
+scipy>=1.11
+scikit-image>=0.22
+pillow>=10
+matplotlib>=3.8
+reportlab>=4
+pyyaml>=6
+pytest>=8
+cryptography>=42
+openpyxl>=3.1
+tzdata
+cairosvg>=2.7    # só é usado se o rsvg-convert não estiver instalado

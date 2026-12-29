@@ -1,0 +1,36 @@
+name: pagina
+# Publica a pasta docs/ no GitHub Pages. A rotina chama este arquivo depois de cada mudança, porque o que ela mesma
+# grava no repositório não dispara a publicação automática do GitHub. Exige Settings > Pages > Source: GitHub Actions.
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['docs/**']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pagina
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}      # o commit que a rotina acabou de gravar, e não o que disparou a execução
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - id: publicar
+        uses: actions/deploy-pages@v5
