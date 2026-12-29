@@ -77,6 +77,7 @@ def test_toda_ordem_oferecida_pelo_formulario_vale_para_o_juiz():
         prev = economia.previsto(m, carregar_regras(), est)
         assert s['donos'] == prev.donos
         mudou += prev.donos != est.donos
+        assert s['pilhados'] == economia.calcular_pilhagem(m, carregar_regras(), prev)
         for r, d in economia.indicadores(m, carregar_regras(), prev).items():
             x = s['recursos'][r]
             reg = [u.tipo for u in prev.unidades if u.reino == r and not u.merc]

@@ -619,7 +619,8 @@ function desenhar() {
   }
   for (const a of ['ordens', 'simulador']) $('aba-' + a).setAttribute('aria-selected', String(a === aba));
   $('legenda').textContent = legenda(m);
-  if (mapa.pasta === (m.e.mapa || 'mapa')) mapa.mostrar({ estado: m === S && S.editando ? m.e : { ...m.e, donos: m.donos() }, setas: setas(m), opcoes: m === S && S.editando ? new Set() : destinosDoToque(m), selecao: m === S && S.editando ? S.regiao : m.sel, pilhados: m.e.pilhados, desalojadas: m.e.fase === 'retiradas' ? m.e.retiradas : [] });
+  const donos = m === S && S.editando ? m.e.donos : m.donos();
+  if (mapa.pasta === (m.e.mapa || 'mapa')) mapa.mostrar({ estado: { ...m.e, donos }, setas: setas(m), opcoes: m === S && S.editando ? new Set() : destinosDoToque(m), selecao: m === S && S.editando ? S.regiao : m.sel, pilhados: m.P.pilhados(donos), desalojadas: m.e.fase === 'retiradas' ? m.e.retiradas : [] });
 }
 
 function irPara(nova, semHistorico) {

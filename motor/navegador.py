@@ -159,6 +159,7 @@ def tabelas():
         # limite de Infantarias e Cavalarias para cada TN inteira, de 0 ao máximo possível
         'limites': {u: [r.limite(u, t) for t in range(int(max(len(m.feudos) for m in map(_mapa, _mapas())) * max(n.tn for n in r.niveis)) + 1)]
                     for u in ('I', 'K')},
+        'pilhagem': {'castelo': bool(r.p['pilhagem']['castelo_ocupado_pilha_feudo']), 'neutros': bool(r.p['pilhagem']['neutros_produzem_para_ocupante'])},
         'turnos': r.p['partida']['turnos'],
         'mapas': mapas,
         'pecas': dict(icones.PECAS),

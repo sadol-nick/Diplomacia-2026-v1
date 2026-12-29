@@ -74,7 +74,7 @@ def fase_retiradas_e_atualizacao(mapa, regras, estado, textos, detalhes=None):
     rel = {'turno': e.turno, 'estacao': e.estacao, 'ano': e.ano,
            'fase': 'Fase 3 (Retiradas)' + (' e Fase 4 (Atualização)' if e.estacao == 'Outono' else ''),
            'retiradas': rel_ret, 'ordens_retirada': _fmt_ordens(ords_ret)}
-    # Pilhagem ao fim da Fase 3
+    # Pilhagem ao fim da Fase 3 (no Outono é refeita adiante, depois da atualização dos Feudos)
     pil = economia.calcular_pilhagem(mapa, regras, e)
     e.pilhados = pil
     rel['pilhados'] = pil
@@ -119,6 +119,9 @@ def fase_retiradas_e_atualizacao(mapa, regras, estado, textos, detalhes=None):
     elif ords_f4:
         for r, v in ords_f4.items():
             privado.setdefault(r, []).extend(f'Ordem "{o.texto}": ignorada (na Primavera só há retiradas)' for o in v or [])
+    if e.estacao == 'Outono':
+        # os Feudos mudaram de dono: quem conquistou não pilha o que agora é seu, e quem perdeu pilha se continuar lá dentro
+        e.pilhados = rel['pilhados'] = economia.calcular_pilhagem(mapa, regras, e)
     rel['indicadores'] = economia.indicadores(mapa, regras, e)
     # avanço do calendário
     if fim:

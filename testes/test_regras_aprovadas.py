@@ -21,6 +21,26 @@ def test_castelo_ocupado_pilha_o_feudo_todo_mesmo_com_unidade_do_dono_num_campo(
     assert pil == {'Ara1': 'Fas', 'Ara2': 'Fas', 'Ara3': 'Portugal', 'Ara4': 'Fas'}
 
 
+def test_no_outono_a_pilhagem_e_refeita_depois_da_conquista():
+    """Aragón tem o Castelo; Fas o toma e outros Reinos ficam nos Campos."""
+    def fim(estacao, f4=None):
+        e = _vazio()
+        e.turno, e.estacao, e.fase = (2, 'Outono', 'retiradas') if estacao == 'Outono' else (1, 'Primavera', 'retiradas')
+        e.unidades += [Unidade('Fas', 'A', 'Ara1'), Unidade('Aragón', 'A', 'Ara2'), Unidade('Portugal', 'A', 'Ara3')]
+        return turno.fase_retiradas_e_atualizacao(M, R, e, f4 or {})
+    # Primavera: o Feudo ainda é de Aragón, então o Castelo ocupado pilha tudo, e a Produção vai junto
+    e, rel, _ = fim('Primavera')
+    assert e.donos['Ara'] == 'Aragón'
+    assert e.pilhados == rel['pilhados'] == {'Ara1': 'Fas', 'Ara2': 'Fas', 'Ara3': 'Portugal', 'Ara4': 'Fas'}
+    # Outono: o Feudo passa a Fas, que não pilha o que é seu; quem ficou nos Campos é que pilha
+    e, rel, _ = fim('Outono')
+    assert e.donos['Ara'] == 'Fas'
+    assert e.pilhados == rel['pilhados'] == {'Ara2': 'Aragón', 'Ara3': 'Portugal'}
+    # unidade dispensada na Fase 4 deixa de pilhar
+    e, rel, _ = fim('Outono', {'Portugal': 'A Ara3 D'})
+    assert e.pilhados == {'Ara2': 'Aragón'}
+
+
 def test_campo_ocupado_pelo_dono_nao_e_pilhado_se_o_castelo_e_dele():
     e = _vazio()
     e.unidades += [Unidade('Aragón', 'A', 'Ara2'), Unidade('Fas', 'A', 'Ara3')]

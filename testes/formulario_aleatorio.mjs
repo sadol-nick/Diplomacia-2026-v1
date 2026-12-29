@@ -45,6 +45,6 @@ for (const [i, e] of casos.entries()) {
   }
   const volta = await desempacotar(await empacotar(e));
   const recursos = Object.fromEntries(Object.keys(P.M.reinos).map(r => [r, P.recursos(r)]));
-  saida.push({ textos, conta, recursos, donos: P.donosPrevistos({}), link: JSON.stringify(volta) === JSON.stringify(e) });
+  saida.push({ textos, conta, recursos, donos: P.donosPrevistos({}), pilhados: P.pilhados(P.donosPrevistos({})), link: JSON.stringify(volta) === JSON.stringify(e) });
 }
 process.stdout.write(JSON.stringify(saida));
