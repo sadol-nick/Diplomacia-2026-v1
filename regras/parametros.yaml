@@ -51,6 +51,10 @@ onu:
   voto_aberto: true
   multa: 10
   perda_pv: 15
+  votacao_horas: 24             # prazo para os Reinos de fora votarem a abertura
+  defesa_horas: 48
+  decisao_horas: 48             # prazo de quem foi sorteado para consultar o Claude; vencido, outro Reino é sorteado
+  dias_do_fato: 7               # só são aceitos fatos com no máximo esta idade
 
 renascimento:                   # Reino sem nenhum Feudo ao fim da Fase 3 do Outono
   ativo: true                   # assume o Feudo neutro mais distante dos outros Reinos (empate: ordem alfabética do nome)

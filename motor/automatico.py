@@ -4,12 +4,10 @@
   enviar                      manda os e-mails que estão na fila (depois de a partida ter sido gravada)
 
   rodar                       confere e-mails novos, manda lembretes e resolve a fase vencida (ou antes do prazo,
-                              se todos os Reinos marcaram PRONTO); antes da partida, recebe inscrições e códigos
+                              se todos os Reinos marcaram PRONTO) e cuida dos casos da ONU (motor/casos_onu.py);
+                              antes da partida, recebe inscrições e códigos
   sorteio                     sorteia os Reinos entre os inscritos e avisa cada um em particular
   voltar_fase VOLTAR [DATA]   desfaz a última fase resolvida (repetível); todos reenviam as ordens
-  onu_pedido REINO            cobra a caução de um pedido à ONU
-  onu_resultado REINO X       X = procedente (devolve a caução) ou negado
-  onu_condenar REINO [grave]  aplica a próxima pena da escada da ONU ("grave" = direto na 3ª; "grave 4", "grave 5")
   prorrogar N                 acrescenta N turnos à partida (decisão unânime dos jogadores)
   cadastrar REINO EMAIL       registra à mão o Gmail do Reino (alternativa ao código do sorteio)
   iniciar [DATA]              começa a partida; DATA é o primeiro prazo (sem ela, a duração padrão)
@@ -20,7 +18,7 @@
   nova_partida APAGAR         arquiva a partida e começa o cadastro de uma nova
   chave                       gera uma CHAVE_ESTADO nova (para criar o segredo)
 
-Segredos lidos do ambiente: CHAVE_ESTADO, GMAIL_ENDERECO, GMAIL_SENHA_APP; opcionais: CENTRAL_EMAIL, ONU_EMAIL.
+Segredos lidos do ambiente: CHAVE_ESTADO, GMAIL_ENDERECO, GMAIL_SENHA_APP; opcional: CENTRAL_EMAIL.
 Os e-mails dos Reinos são cadastrados pelo código do sorteio e ficam no cofre criptografado.
 Nada sigiloso é impresso: o registro do GitHub de um repositório público é visível para todos.
 
@@ -29,7 +27,6 @@ depois chama "enviar". Assim, se o Gmail falhar, nada se perde: a fila é tentad
 um sorteio ou uma fase nunca são refeitos porque um e-mail não saiu.
 """
 import hashlib
-import json
 import os
 import re
 import secrets
@@ -40,7 +37,9 @@ from datetime import datetime, timedelta
 
 from . import calendario, cofre, conferencia, correio, relatorio, saidas, site, turno
 from . import onu
-from .dados import RAIZ, carregar_mapa, carregar_regras, conta, normalizar, num, resolver_reino
+from .casos_onu import CasosONU
+from .dados import (RAIZ, carregar_mapa, carregar_regras, conta, gravar_json as _gravar_json, ler_json as _ler_json, normalizar,
+                    normalizar_frase, num, resolver_reino)
 from .estado import Estado, estado_inicial
 from .ordens import separar
 
@@ -58,17 +57,11 @@ MAX_TENTATIVAS = 72                               # uma por hora; depois disso o
 LETRAS_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 EMAIL_OK = re.compile(r'^[^@\s,;]+@[^@\s,;]+\.[a-z]{2,}$', re.I)
 ASSUNTO = '[Diplomacia]'
+MAX_ANEXOS = 18_000_000                           # o Gmail recusa mensagens de mais de 25 MB já codificadas
 ANTECIPADA = 'Todos os Reinos marcaram PRONTO, e a fase foi resolvida antes do prazo.\n\n'
 
 
 # ------------------------------------------------------------------ apoio
-def _ler_json(p, padrao):
-    if os.path.exists(p):
-        with open(p, encoding='utf-8') as fh:
-            return json.load(fh)
-    return padrao
-
-
 def carregar_jogadores():
     """{reino: [emails]} cadastrados pela Central. Devolve ({email: reino}, {reino: [emails]})."""
     por_reino = _ler_json(JOGADORES, {})
@@ -121,17 +114,6 @@ def _limpar_saidas(e):
                     shutil.rmtree(os.path.join(pt, nome, etapa), ignore_errors=True)
 
 
-def _gravar_json(p, dados, compacto=False):
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    with open(p, 'w', encoding='utf-8') as fh:
-        json.dump(dados, fh, ensure_ascii=False, indent=None if compacto else 1)
-
-
-def normalizar_frase(texto):
-    """Minúsculas e sem acento, mantendo os espaços."""
-    return ' '.join(normalizar(p) for p in re.split(r'[^\w]+', texto) if p)
-
-
 def linha_do_sorteio(s):
     """A linha exata de onde sai a impressão digital do sorteio."""
     return '; '.join(f'{r} = {v["nome"]}, {mascarar(v["pessoal"])}' for r, v in sorted(s['reinos'].items())) + f'; sal {s["sal"]}'
@@ -166,7 +148,7 @@ def _rotulo(e):
     return f'Turno {e.turno} · {e.estacao} de {e.ano}'
 
 
-class Rotina:
+class Rotina(CasosONU):
     def __init__(self):
         self.regras = carregar_regras()
         # a partida em andamento diz qual mapa usa (o de 4 jogadores é outro)
@@ -176,23 +158,29 @@ class Rotina:
         self.por_email, self.por_reino = carregar_jogadores()
         self.site = _site_url()
         self.endereco = os.environ.get('GMAIL_ENDERECO', '').strip()
-        self.onu = os.environ.get('ONU_EMAIL', '').strip()
         self.central = [x.strip().lower() for x in os.environ.get('CENTRAL_EMAIL', '').split(',') if x.strip()]
         self.diario = []          # o que vai para o registro público do GitHub
 
     # -------------------------------------------------------------- e-mail
-    def _na_fila(self, para, assunto, texto, anexos=(), cco=(), responde=None):
+    salvar = staticmethod(_salvar)
+
+    @staticmethod
+    def sorteio_guardado():
+        return _ler_json(SORTEIO, {})
+
+    def _na_fila(self, para, assunto, texto, anexos=(), cco=(), responde=None, anexos_de=()):
         fila = _ler_json(FILA, [])
         fila.append({'para': list(para), 'cco': list(cco), 'assunto': f'{ASSUNTO} {assunto}', 'texto': texto,
-                     'anexos': [os.path.relpath(a, RAIZ) for a in anexos], 'responde': responde})
+                     'anexos': [os.path.relpath(a, RAIZ) for a in anexos], 'responde': responde,
+                     **({'anexos_de': list(anexos_de)} if anexos_de else {})})
         _gravar_json(FILA, fila)
 
     def _todos(self):
         return sorted({x for v in self.por_reino.values() for x in v} | set(self.central))
 
-    def publico(self, assunto, texto, anexos=()):
+    def publico(self, assunto, texto, anexos=(), anexos_de=()):
         if self._todos():
-            self._na_fila([], assunto, texto + self.rodape(), anexos, cco=self._todos())
+            self._na_fila([], assunto, texto + self.rodape(), anexos, cco=self._todos(), anexos_de=anexos_de)
 
     def particular(self, reino, assunto, texto, responde=None):
         if self.por_reino.get(reino):
@@ -207,8 +195,6 @@ class Rotina:
             L.append(f'Ordens para: {self.endereco}')
         if self.site:
             L.append(f'Mapa, tabelas, formulário de ordens e simulador: {self.site}')
-        if self.onu:
-            L.append(f'Pedidos à ONU: {self.onu}')
         return '\n'.join(L) if len(L) > 3 else ''
 
     # -------------------------------------------------------------- mensagens recebidas
@@ -391,6 +377,8 @@ class Rotina:
         return novo
 
     def fase3(self, e, vale, rel2=None, antecipada=False):
+        if e.turno >= (e.turnos_total or self.regras.p['partida']['turnos']):
+            self.encerrar_onu(e)
         _empilhar(e, automatica=rel2 is not None)       # Primavera sem retiradas: fase que ninguém jogou
         textos = self.guardar_textos(e, 'retiradas', vale)
         base = min(datetime.fromisoformat(e.prazo), self.agora)
@@ -699,11 +687,13 @@ class Rotina:
                          + calendario.resumo_duracoes(self.regras) + '.')
         self.diario.append('durações alteradas')
 
-    # -------------------------------------------------------------- correções e ONU
+    # -------------------------------------------------------------- correções
     def voltar_fase(self, confirmacao, data=''):
         if confirmacao.strip().upper() != 'VOLTAR':
             raise SystemExit('para desfazer a última fase resolvida, escreva VOLTAR no campo de confirmação')
         atual = Estado.abrir(ATUAL)
+        if atual.fase != 'encerrada':                # o que chegou para a ONU desde a última hora não se perde com a volta
+            self.rodar_onu(atual, self.separar_onu(self.ler(self.inicio_da_leitura(atual)))[0])
         pilha = sorted(os.listdir(HIST)) if os.path.isdir(HIST) else []
         while pilha:
             arq = os.path.join(HIST, pilha.pop())
@@ -735,20 +725,13 @@ class Rotina:
                      f'até {calendario.por_extenso(novo)}. Quem não mandar fica com as unidades estacionárias.')
         self.diario.append(f'fase desfeita: volta a {_rotulo(e)}, {e.fase}')
 
-    def acao_onu(self, acao, reino_txt, detalhe=''):
+    def depor(self, reino_txt):
         e = Estado.abrir(ATUAL)
         reino = resolver_reino(self.mapa, reino_txt)
-        msgs = onu.aplicar(self.mapa, self.regras, e, acao, reino, detalhe)
-        _salvar(e, 'onu')
-        titulo = {'onu_pedido': 'Pedido à ONU', 'onu_resultado': 'Decisão sobre pedido à ONU',
-                  'onu_condenar': 'Condenação pela ONU', 'depor': 'Deposição Real'}[acao]
-        self.publico(f'{titulo} · {reino}', '\n'.join(msgs))
-        if acao in ('onu_pedido', 'onu_resultado', 'onu_condenar') and reino not in e.depostos:
-            self.particular(reino, f'Extrato sigiloso de {reino} · ONU',
-                            'Só você recebe esta mensagem.\n\n' + '\n'.join(msgs)
-                            + f'\nTesouro atual: {num(e.tesouro.get(reino, 0))} Coroas'
-                            + (' (negativo: a diferença sai da próxima Produção)' if e.tesouro.get(reino, 0) < 0 else ''))
-        self.diario.append(f'{titulo}: {reino}')
+        msgs = onu.aplicar(self.mapa, self.regras, e, 'depor', reino)
+        _salvar(e, 'deposicao')
+        self.publico(f'Deposição Real · {reino}', '\n'.join(msgs))
+        self.diario.append(f'Deposição Real: {reino}')
 
     def prorrogar(self, n):
         e = Estado.abrir(ATUAL)
@@ -795,7 +778,10 @@ class Rotina:
             self.diario.append('partida encerrada; nada a fazer')
             return e
         prazo = datetime.fromisoformat(e.prazo)
-        triadas, vale = self.triar(e, self.ler(datetime.fromisoformat(e.aberta_em)), prazo)
+        aberta = datetime.fromisoformat(e.aberta_em)
+        da_onu, msgs = self.separar_onu(self.ler(self.inicio_da_leitura(e)))
+        self.rodar_onu(e, da_onu)
+        triadas, vale = self.triar(e, [m for m in msgs if m.recebida >= aberta], prazo)
         self.conferir(e, triadas)
         antecipada = False
         if self.agora < prazo:
@@ -826,6 +812,17 @@ def despachar():
                 if len(anexos) < len(m['anexos']):
                     texto += '\n\n(O anexo desta mensagem está na página da partida.)'
                 try:
+                    if m.get('anexos_de'):                # provas da ONU: buscadas agora no Gmail do jogo
+                        cabem = 0
+                        provas = correio.do_ambiente().provas(m['anexos_de'])
+                        if not provas:
+                            texto += '\n\n(As provas não estão mais na caixa do jogo.)'
+                        for nome, dados in provas:
+                            cabem += len(dados)
+                            if cabem > MAX_ANEXOS:
+                                texto += f'\n\n({nome} não coube nesta mensagem.)'
+                            else:
+                                anexos.append((nome, dados))
                     enviar(para=m['para'], assunto=m['assunto'], texto=texto, anexos=anexos, cco=m['cco'], responde=m['responde'])
                     enviados += 1
                 except Exception as ex:                  # só o tipo do erro: o texto dele pode trazer endereços
@@ -848,7 +845,6 @@ def despachar():
 # botão -> campos do formulário do GitHub, na ordem em que a rotina os espera
 CAMPOS = {'cadastrar': ('reino', 'email'), 'iniciar': ('data',), 'adiar': ('dias',), 'prazo': ('data',),
           'duracoes': ('duracoes',), 'depor': ('reino',), 'voltar_fase': ('confirmacao', 'data'),
-          'onu_pedido': ('reino',), 'onu_resultado': ('reino', 'detalhe'), 'onu_condenar': ('reino', 'detalhe'),
           'prorrogar': ('detalhe',), 'nova_partida': ('confirmacao',)}
 
 
@@ -862,12 +858,12 @@ def _do_evento():
 
 def _publicar(rot):
     if os.path.exists(ATUAL):
-        site.publicar(rot.mapa, rot.regras, Estado.abrir(ATUAL), rot.endereco, rot.site, rot.onu)
+        site.publicar(rot.mapa, rot.regras, Estado.abrir(ATUAL), rot.endereco, rot.site)
         return
     s = _ler_json(SORTEIO, {})
     site.publicar_aguardando(rot.regras, len(_ler_json(INSCRITOS, {})), s.get('impressao'),
                              sum(1 for v in s.get('reinos', {}).values() if v.get('cadastrado')), len(s.get('reinos', {})),
-                             s.get('sem_jogador', []), rot.endereco, rot.onu)
+                             s.get('sem_jogador', []), rot.endereco)
 
 
 def main(argv):
@@ -896,7 +892,7 @@ def main(argv):
         print(conta(enviados, 'e-mail enviado', 'e-mails enviados') + (f'; {restam} na fila para a próxima hora ({erro})' if restam else ''))
         return 1 if restam and not enviados else 0
     rot = Rotina()
-    precisa_partida = ('depor', 'adiar', 'prazo', 'voltar_fase', 'onu_pedido', 'onu_resultado', 'onu_condenar', 'prorrogar')
+    precisa_partida = ('depor', 'adiar', 'prazo', 'voltar_fase', 'prorrogar')
     if acao in precisa_partida and not os.path.exists(ATUAL):
         print('a partida ainda não foi iniciada; nada a fazer')
         return 0
@@ -921,10 +917,10 @@ def main(argv):
         rot.mudar_duracoes(' '.join(arg))
     elif acao == 'nova_partida':
         rot.nova_partida(' '.join(arg))
-    elif acao in ('depor', 'onu_pedido', 'onu_resultado', 'onu_condenar'):
+    elif acao == 'depor':
         if not um(0):
             raise SystemExit('informe o Reino')
-        rot.acao_onu(acao, arg[0], ' '.join(arg[1:]))
+        rot.depor(arg[0])
     elif acao == 'voltar_fase':
         rot.voltar_fase(um(0), ' '.join(arg[1:]))
     elif acao == 'prorrogar':

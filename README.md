@@ -96,12 +96,13 @@ Linha de conversa é ignorada e só aparece na conferência particular do jogado
 | `motor/conferencia.py` | como cada ordem foi lida e se vale; usada no e-mail de conferência e no formulário |
 | `motor/navegador.py` | ponte entre o Juiz e a página; escolhe o que pode ser público |
 | `motor/automatico.py` | rotina horária: e-mail, prazos, PRONTO, lembretes, fila de envio, botões da Central |
+| `motor/casos_onu.py`, `motor/onu.py` | casos da ONU por e-mail (pedido, votos, defesa, sorteio de quem consulta o Claude) e efeito das decisões |
 | `motor/correio.py`, `motor/calendario.py`, `motor/cofre.py` | Gmail (IMAP/SMTP), prazos, criptografia do estado |
 | `motor/site.py` | página pública e planilhas |
 | `motor/desenho.py`, `mapa_fonte/` | mapa do turno |
 | `motor/pdf.py`, `motor/relatorio.py`, `motor/planilha.py` | PDF, Markdown/JSON e tabelas da planilha |
 | `pagina/jogar/` | formulário de ordens e simulador (HTML e JavaScript; o Juiz roda em Pyodide) |
-| `pagina/documentos/` | regras em PDF e Word, resumo, mapas, instrução da ONU e gerador da chave do cofre |
+| `pagina/documentos/` | regras em PDF e Word, resumo, mapas, página da ONU e gerador da chave do cofre |
 | `.github/` | rotina horária, publicação da página e testes |
 
 `docs/` é gerada: para mudar a página, mexa em `pagina/` ou em `motor/site.py`.

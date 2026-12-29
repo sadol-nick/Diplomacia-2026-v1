@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Instrução da ONU · Diplomacia</title>
+<title>ONU · Diplomacia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -15,13 +15,34 @@ a{color:#7a2e1d}
 textarea{width:100%;height:46vh;padding:12px;border:1px solid #a8966b;border-radius:8px;background:#fcf8ec;color:inherit;font:1rem/1.45 'EB Garamond',Georgia,serif;box-sizing:border-box}
 button{margin:10px 0;min-height:48px;padding:10px 20px;border:0;border-radius:9px;background:#7a2e1d;color:#fdf7e6;font:600 1rem 'EB Garamond',Georgia,serif;cursor:pointer}
 li{margin:6px 0}
+pre{white-space:pre-wrap;padding:12px;border:1px solid #a8966b;border-radius:8px;background:#fcf8ec;font:1rem/1.45 'EB Garamond',Georgia,serif}
+.botao{display:inline-block;min-height:48px;box-sizing:border-box;padding:11px 20px;border-radius:9px;background:#7a2e1d;color:#fdf7e6;font-weight:600;text-decoration:none}
 </style>
 </head>
 <body>
 <main>
 <p><a href="../">‹ Partida</a></p>
-<h1>Instrução para a consulta à ONU</h1>
-<p>Este é o texto fixo de toda consulta à ONU. Quem conduz o caso abre uma conversa nova com o Claude, cola a instrução sem mudar nada, preenche apenas o dossiê e anexa as provas, numeradas. A resposta é publicada inteira. Este é o texto do Anexo 7 das regras.</p>
+<h1>Como pedir um julgamento à ONU</h1>
+<p>A ONU só julga conduta: ofensa pessoal (a), ofensa à Central (b) ou desrespeito às regras de funcionamento do jogo (c). Mentir, ameaçar e trair dentro do jogo é permitido.</p>
+<p><a class="botao" id="pedir" href="mailto:?subject=ONU%3A%20">Escrever um pedido</a></p>
+<p>Mande do <strong>e-mail do seu Reino</strong> ao mesmo endereço das ordens, com o assunto <strong>ONU:</strong> seguido de um título, neste modelo:</p>
+<pre>Assunto: ONU: título da acusação
+
+Acusado: nome do Reino (ou Central)
+Categoria: a, b ou c
+Data do fato: dd/mm/aaaa
+Relato: o que aconteceu, citando as provas pelo número</pre>
+<p>Anexe as provas: capturas de tela, PDF ou texto. O fato tem de ter acontecido há no máximo 7 dias. Pedir custa uma caução de 5 Coroas, que volta se o pedido for procedente. Cuidado para as provas não mostrarem o seu nome.</p>
+<h2>O que acontece depois</h2>
+<ol>
+<li>O programa avisa todos os Reinos: quem pediu, quem é o acusado, a categoria e o título. O relato e as provas não vão nesse aviso.</li>
+<li>Os Reinos de fora respondem SIM ou NÃO em até 24 horas. O caso abre com pelo menos metade dos votos. Casos em que a Central é parte dispensam votação.</li>
+<li>O acusado recebe o relato e as provas e tem 48 horas para responder com a defesa.</li>
+<li>O programa sorteia, em segredo, um Reino de fora. Ele recebe tudo pronto, cola no Claude e devolve a resposta inteira em até 48 horas. Se não puder, responde NÃO POSSO, e outro é sorteado.</li>
+<li>O programa aplica o resultado e manda a decisão e o dossiê completo a todos os Reinos.</li>
+</ol>
+<h2>O texto fixo da consulta</h2>
+<p>É o Anexo 7 das regras. O programa manda este texto, já com o dossiê, a quem foi sorteado. Qualquer jogador pode refazer a consulta depois.</p>
 <textarea id="t" readonly aria-label="Instrução da ONU">Você é a ONU da partida de Diplomacia Idade Média, um jogo de estratégia por e-mail entre amigos. Julgue a conduta de um jogador, com base apenas nas regras abaixo e no dossiê que vem depois delas.
 
 O que você julga: (a) ofensa pessoal a outro jogador, isto é, ataque dirigido à pessoa, e não ao seu Reino; (b) ofensa ou desrespeito à Central; (c) desrespeito deliberado às regras de funcionamento do jogo: uso do grupo de mensagens como canal de jogo, quebra do anonimato de outro jogador, divulgação de ordens ou de mensagens privadas de terceiros, acesso não autorizado ao e-mail do jogo ou aos dados sigilosos, e atrasos deliberados e repetidos.
@@ -32,30 +53,15 @@ Como julgar: leia todas as provas, inclusive as imagens. Considere provado apena
 
 Responda exatamente nestes itens: 1. Fatos provados, com o número da prova de cada um. 2. Fatos alegados e não provados. 3. Regra violada (a, b, c) ou nenhuma. 4. Decisão: PROCEDENTE ou IMPROCEDENTE. 5. Gravidade: comum ou grave. É grave apenas o insulto ligado à vida pessoal, à família ou a características pessoais do outro jogador, ou a ameaça fora do contexto do jogo; se for grave, diga se a penalidade começa na 3ª, na 4ª ou na 5ª da sequência, e por quê. 6. Justificativa, em até 10 linhas, em linguagem respeitosa com todos.
 
-Dossiê
-
-Reino que pediu:
-Reino acusado:
-Categoria (a, b ou c):
-Data do fato:
-Data do pedido:
-Relato de quem pediu:
-Provas de quem pediu (em anexo, numeradas):
-Defesa do acusado, ou &quot;não enviou&quot;:
-Provas da defesa (em anexo, numeradas):</textarea>
+Última linha, obrigatória: termine com uma linha sozinha, lida pelo programa, igual a uma destas: "RESULTADO: IMPROCEDENTE", "RESULTADO: PROCEDENTE, COMUM", "RESULTADO: PROCEDENTE, GRAVE 3", "RESULTADO: PROCEDENTE, GRAVE 4" ou "RESULTADO: PROCEDENTE, GRAVE 5". Não escreva a palavra RESULTADO em nenhum outro lugar.</textarea>
 <button id="b" type="button">Copiar a instrução</button>
-<h2>Passo a passo de um caso</h2>
-<ol>
-<li>O jogador manda o pedido ao e-mail da ONU, do Gmail do seu Reino, com o fato, a categoria e as provas. O fato tem de ter acontecido há no máximo 7 dias.</li>
-<li>A Central registra o pedido no Juiz, que cobra a caução, e anuncia no grupo quem pediu, contra quem e em qual categoria.</li>
-<li>Os jogadores que não são parte do caso votam em até 24 horas. Ofensa à Central dispensa votação.</li>
-<li>Aberto o caso, o acusado tem 48 horas para mandar a defesa.</li>
-<li>Quem conduz o caso copia a instrução acima, preenche o dossiê, anexa as provas e consulta o Claude. A resposta sai em até 48 horas e é publicada inteira.</li>
-<li>A Central registra no Juiz o resultado do pedido e, se for procedente, a condenação do Reino acusado.</li>
-</ol>
-<p>Se a Central for parte do caso, um jogador sorteado, que não esteja envolvido, assume a condução.</p>
 </main>
 <script>
+// o endereço do jogo vem da página da partida; sem ele, o botão abre o e-mail só com o modelo
+const corpo = 'Acusado: \nCategoria: \nData do fato: \nRelato: ';
+const pedir = e => { document.getElementById('pedir').href = `mailto:${e}?subject=${encodeURIComponent('ONU: ')}&body=${encodeURIComponent(corpo)}`; };
+pedir('');
+fetch('../jogar/atual.json').then(r => r.json()).then(a => { if (a.endereco) pedir(a.endereco); }).catch(() => {});
 document.getElementById('b').onclick = async ev => {
   const t = document.getElementById('t');
   try { await navigator.clipboard.writeText(t.value); } catch { t.select(); document.execCommand('copy'); }

@@ -13,6 +13,7 @@ import email
 import email.utils
 import html
 import imaplib
+import io
 import json
 import mimetypes
 import os
@@ -35,6 +36,9 @@ class Mensagem:
     autenticada: bool
     nome: str = ''       # nome que aparece no remetente
     automatica: bool = False
+    inteiro: str = ''    # corpo sem cortes, só sem a citação de mensagens do próprio jogo (relatos e defesas da ONU)
+    provas: int = 0      # quantos anexos podem ser reencaminhados
+    recusados: tuple = ()  # nomes dos anexos de tipo não aceito
 
 
 _CORTE = re.compile(r'^(em .+ escreveu:|on .+ wrote:|enviado do meu|enviado de meu|enviado pelo|sent from my|obter o outlook|'
@@ -62,6 +66,51 @@ def limpar(texto):
     while linhas and not linhas[-1].strip():
         linhas.pop()
     return '\n'.join(linhas).strip()
+
+
+def sem_citacao_do_jogo(texto, endereco):
+    """Corta só a resposta citada do e-mail do jogo e a assinatura. O resto fica: pode ser uma conversa colada como prova."""
+    linhas = texto.replace('\r', '').split('\n')
+    endereco = endereco.strip().lower()
+    for i, l in enumerate(linhas):
+        junto = ' '.join(x.strip() for x in linhas[i:i + 3]).lower()
+        citacao = re.match(r'^(em|on)\s.*?(escreveu|wrote):', junto) or re.match(r'^\*?(de|from):', junto)
+        if l == '-- ' or (endereco and citacao and endereco in junto[:300]):
+            linhas = linhas[:i]
+            break
+    return '\n'.join(l.rstrip() for l in linhas).strip()
+
+
+def _provas(msg):
+    """(partes que podem ser reencaminhadas, nomes das recusadas). Aceita imagens, PDF e texto."""
+    boas, ruins = [], []
+    for p in msg.walk():
+        tipo, nome = p.get_content_type(), p.get_filename()
+        if p.is_multipart() or (tipo in ('text/plain', 'text/html') and not nome):
+            continue
+        if (tipo.startswith('image/') and 'svg' not in tipo) or tipo in ('application/pdf', 'text/plain'):
+            boas.append(p)
+        else:
+            ruins.append(nome or tipo)
+    return boas, ruins
+
+
+def _conteudo(parte):
+    """(bytes, extensão) da prova. Imagens são regravadas para perder os metadados, que podem dizer de quem é o aparelho."""
+    dados, tipo = parte.get_payload(decode=True) or b'', parte.get_content_type()
+    ext = {'image/jpeg': '.jpg', 'text/plain': '.txt'}.get(tipo) or mimetypes.guess_extension(tipo) or '.bin'
+    if tipo.startswith('image/'):
+        try:
+            from PIL import Image, ImageOps
+            im = Image.open(io.BytesIO(dados))
+            formato = im.format if im.format in ('JPEG', 'PNG', 'WEBP') else 'PNG'
+            limpa, sai = ImageOps.exif_transpose(im), io.BytesIO()
+            limpa.info = {}
+            limpa.save(sai, formato, **({'quality': 92} if formato != 'PNG' else {}))
+            return sai.getvalue(), {'JPEG': '.jpg', 'PNG': '.png', 'WEBP': '.webp'}[formato]
+        except Exception:
+            pass                              # formato que o Pillow não abre (HEIC): vai como veio
+    return dados, ext
 
 
 def _texto_de_html(h):
@@ -94,8 +143,9 @@ def _automatica(msg, remetente):
     return bool(_ROBO.match(remetente.split('@')[0]))
 
 
-def _interpretar(bruto, recebida):
+def _interpretar(bruto, recebida, endereco=''):
     msg = email.message_from_bytes(bruto, policy=POLITICA)
+    boas, ruins = _provas(msg)
     corpo = msg.get_body(preferencelist=('plain', 'html'))
     texto = ''
     if corpo is not None:
@@ -106,7 +156,8 @@ def _interpretar(bruto, recebida):
     return Mensagem(id=str(msg.get('Message-ID') or f'sem-id-{recebida.timestamp()}').strip(),
                     remetente=de.lower(), recebida=recebida, assunto=str(msg.get('Subject', '')),
                     texto=limpar(texto), autenticada=_autenticada(msg), nome=nome.strip(),
-                    automatica=_automatica(msg, de.lower()))
+                    automatica=_automatica(msg, de.lower()), inteiro=sem_citacao_do_jogo(texto, endereco),
+                    provas=len(boas), recusados=tuple(ruins))
 
 
 def _montar(de, para, assunto, texto, anexos=(), cco=(), responde=None):
@@ -123,15 +174,34 @@ def _montar(de, para, assunto, texto, anexos=(), cco=(), responde=None):
         m['In-Reply-To'] = responde
         m['References'] = responde
     m.set_content(texto)
-    for caminho in anexos:
-        tipo = mimetypes.guess_type(caminho)[0] or 'application/octet-stream'
-        principal, sub = tipo.split('/', 1)
-        with open(caminho, 'rb') as fh:
-            m.add_attachment(fh.read(), maintype=principal, subtype=sub, filename=os.path.basename(caminho))
+    for a in anexos:                           # caminho de um arquivo, ou (nome, bytes) de uma prova da ONU
+        if isinstance(a, tuple):
+            nome, dados = a
+        else:
+            nome = os.path.basename(a)
+            with open(a, 'rb') as fh:
+                dados = fh.read()
+        principal, sub = (mimetypes.guess_type(nome)[0] or 'application/octet-stream').split('/', 1)
+        m.add_attachment(dados, maintype=principal, subtype=sub, filename=nome)
     return m
 
 
-class Gmail:
+class _Caixa:
+    def provas(self, pedidos):
+        """Anexos de mensagens já recebidas, renumerados: [{'msg': id, 'prefixo': 'prova'}] -> [('prova 1.jpg', bytes)]."""
+        out, n = [], {}
+        for p in pedidos:
+            bruto = self._original(p['msg'])
+            if bruto is None:
+                continue
+            for parte in _provas(email.message_from_bytes(bruto, policy=POLITICA))[0]:
+                n[p['prefixo']] = n.get(p['prefixo'], 0) + 1
+                dados, ext = _conteudo(parte)
+                out.append((f"{p['prefixo']} {n[p['prefixo']]}{ext}", dados))
+        return out
+
+
+class Gmail(_Caixa):
     def __init__(self, endereco, senha):
         self.endereco, self.senha = endereco, senha.replace(' ', '')
 
@@ -171,8 +241,21 @@ class Gmail:
                     tt = imaplib.Internaldate2tuple(cab)
                     recebida = datetime.fromtimestamp(time.mktime(tt), tz=timezone.utc)
                     if recebida >= desde:
-                        out.append(_interpretar(bruto, recebida))
+                        out.append(_interpretar(bruto, recebida, self.endereco))
         return sorted(out, key=lambda m: m.recebida)
+
+    def _original(self, id_):
+        with imaplib.IMAP4_SSL('imap.gmail.com') as im:
+            im.login(self.endereco, self.senha)
+            for caixa in self._caixas(im):
+                if im.select(caixa, readonly=True)[0] != 'OK':
+                    continue
+                _, dados = im.uid('SEARCH', None, 'HEADER', 'Message-ID', '"' + re.sub(r'["\\\r\n]', '', id_) + '"')
+                for uid in (dados[0] or b'').split():
+                    _, partes = im.uid('FETCH', uid, '(RFC822)')
+                    if partes and isinstance(partes[0], tuple):
+                        return partes[0][1]
+        return None
 
     @contextlib.contextmanager
     def sessao(self):
@@ -182,7 +265,7 @@ class Gmail:
             yield lambda **k: s.send_message(_montar(self.endereco, **k))
 
 
-class Pasta:
+class Pasta(_Caixa):
     """Caixa de correio de mentira para os testes: entrada/*.eml (com X-Recebida) e saida/*.eml."""
 
     def __init__(self, pasta, endereco='jogo@exemplo.com'):
@@ -199,8 +282,17 @@ class Pasta:
             msg = email.message_from_bytes(bruto, policy=POLITICA)
             recebida = datetime.fromisoformat(str(msg['X-Recebida']))
             if recebida >= desde:
-                out.append(_interpretar(bruto, recebida))
+                out.append(_interpretar(bruto, recebida, self.endereco))
         return sorted(out, key=lambda m: m.recebida)
+
+    def _original(self, id_):
+        ent = os.path.join(self.pasta, 'entrada')
+        for nome in sorted(os.listdir(ent)):
+            with open(os.path.join(ent, nome), 'rb') as fh:
+                bruto = fh.read()
+            if str(email.message_from_bytes(bruto, policy=POLITICA)['Message-ID']).strip() == id_:
+                return bruto
+        return None
 
     @contextlib.contextmanager
     def sessao(self):
@@ -218,7 +310,7 @@ class Pasta:
             fh.write(bytes(m))
         with open(os.path.join(sai, f'{n:04d}.json'), 'w', encoding='utf-8') as fh:
             json.dump({'para': list(para), 'cco': list(cco), 'assunto': assunto, 'texto': texto,
-                       'anexos': [os.path.basename(a) for a in anexos]}, fh, ensure_ascii=False, indent=1)
+                       'anexos': [a[0] if isinstance(a, tuple) else os.path.basename(a) for a in anexos]}, fh, ensure_ascii=False, indent=1)
 
 
 def configurado():

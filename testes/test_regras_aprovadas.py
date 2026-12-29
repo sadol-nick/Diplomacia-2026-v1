@@ -130,3 +130,21 @@ def test_ofensa_grave_pode_ir_direto_a_uma_pena_posterior():
     e = _vazio()
     onu.aplicar(M, R, e, 'onu_condenar', 'Fas', 'grave 4')
     assert e.onu['Fas']['condenacoes'] == 4 and e.onu['Fas']['pv'] == R.p['onu']['perda_pv']
+
+
+def test_escada_de_penas_e_caucao():
+    e = _vazio()
+    e.fase, e.tesouro['Fas'] = 'ordens', 0
+    onu.aplicar(M, R, e, 'onu_pedido', 'Fas')
+    assert 'ficou perdida' in onu.aplicar(M, R, e, 'onu_resultado', 'Fas', 'negado')[0]
+    onu.aplicar(M, R, e, 'onu_pedido', 'Fas')
+    assert e.tesouro['Fas'] == e.tesouro_estimado['Fas'] == -15                 # 5, depois 10; falta de Coroas vira dívida
+    onu.aplicar(M, R, e, 'onu_resultado', 'Fas', 'procedente')
+    assert e.tesouro['Fas'] == -5
+    onu.aplicar(M, R, e, 'onu_pedido', 'Fas')
+    onu.aplicar(M, R, e, 'onu_arquivar', 'Fas')
+    assert e.tesouro['Fas'] == -5 and e.onu['Fas']['negados'] == 1 and e.onu['Fas']['caucao'] == 0
+    t = e.tesouro.get('London', 0)
+    penas = [onu.aplicar(M, R, e, 'onu_condenar', 'London')[0] for _ in range(5)]
+    assert [k in p for k, p in zip(('Advertência', 'multa', 'congelamento', 'Pontos de Vitória', 'Deposição'), penas)] == [True] * 5
+    assert e.tesouro['London'] == t - 10 and 'London' in e.depostos

@@ -229,7 +229,7 @@ def pacote_do_motor(regras):
     return json.dumps(textos, ensure_ascii=False, indent=0)
 
 
-def _publicar_jogar(regras, e=None, endereco='', onu=''):
+def _publicar_jogar(regras, e=None, endereco=''):
     """Copia a parte fixa da página e grava as tabelas, o Juiz e a posição pública atual."""
     if os.path.isdir(PAGINA):
         for pasta, _, nomes in os.walk(PAGINA):
@@ -241,7 +241,7 @@ def _publicar_jogar(regras, e=None, endereco='', onu=''):
     _escrever_se_mudou(os.path.join(destino, 'tabelas.json'),
                        json.dumps(navegador.tabelas(), ensure_ascii=False, separators=(',', ':')))
     _escrever_se_mudou(os.path.join(destino, 'juiz.json'), pacote_do_motor(regras))
-    atual = {'endereco': endereco, 'onu': onu, 'partida': None}
+    atual = {'endereco': endereco, 'partida': None}
     if e is not None:
         atual.update(partida=navegador.publico(e), etiqueta=conferencia.etiqueta(e), encerrada=e.fase == 'encerrada',
                      rotulo=f'Turno {e.turno} · {e.estacao} de {e.ano}', fase=FASE.get(e.fase, e.fase),
@@ -262,7 +262,7 @@ def _botoes(partida):
 
 DOCUMENTOS = [('regras.pdf', 'Livro de regras (PDF)'), ('regras.docx', 'Livro de regras (Word)'),
               ('unidades_e_castelos.pdf', 'Unidades e Castelos, resumo de uma página (PDF)'),
-              ('instrucao_onu.html', 'Como pedir um julgamento à ONU, com o texto fixo da consulta'),
+              ('instrucao_onu.html', 'Como pedir um julgamento à ONU'),
               ('mapa_6_jogadores.jpg', 'Mapa inicial com 6 jogadores'), ('mapa_5_jogadores.jpg', 'Mapa inicial com 5 jogadores'),
               ('mapa_4_jogadores.jpg', 'Mapa inicial com 4 jogadores')]
 
@@ -273,8 +273,10 @@ def _documentos():
     return '<!--jogar--><h2>Regras e mapas</h2><ul>' + ''.join(itens) + '</ul><!--/jogar-->' if itens else ''
 
 
-def _contatos(endereco, onu):
-    return f'<p>Pedidos à ONU para <a href="mailto:{_e(onu)}">{_e(onu)}</a>.</p>' if onu else ''
+def _contatos(endereco):
+    return ('<p>Pedidos à ONU vão ao mesmo e-mail das ordens, com o assunto começando por ONU'
+            + ('<!--jogar-->: <a href="documentos/instrucao_onu.html">veja como pedir</a><!--/jogar-->'
+               if os.path.exists(os.path.join(DOCS, 'documentos', 'instrucao_onu.html')) else '') + '.</p>') if endereco else ''
 
 
 def arquivar(carimbo):
@@ -308,10 +310,10 @@ PREVISTO = ('<p><small>Previsão: Feudos, Recrutamento e TN já contam os Castel
             'Uma retirada ainda pode mudar um Castelo.</small></p>')
 
 
-def publicar(mapa, regras, e, endereco='', site_url='', onu=''):
+def publicar(mapa, regras, e, endereco='', site_url=''):
     os.makedirs(DOCS, exist_ok=True)
     open(os.path.join(DOCS, '.nojekyll'), 'w').close()
-    _publicar_jogar(regras, e, endereco, onu)
+    _publicar_jogar(regras, e, endereco)
     _copiar_publicos()
     turnos = _turnos()
     ep = economia.previsto(mapa, regras, e)               # Outono, Fases 3 e 4: já com os Castelos conquistados
@@ -340,7 +342,7 @@ def publicar(mapa, regras, e, endereco='', site_url='', onu=''):
         L.append(_botoes(True))
         if endereco:
             L.append(f'<p>Ordens para <a href="mailto:{_e(endereco)}">{_e(endereco)}</a>, sempre do e-mail do seu Reino.</p>')
-        L.append(_contatos(endereco, onu))
+        L.append(_contatos(endereco))
         L.append(f'<p><small>Durações das fases: {_e(calendario.resumo_duracoes(regras))}. '
                  'Todo prazo vence às 23h59; mudanças de prazo são feitas pela Central e avisadas por e-mail.</small></p>')
     L.append('</header><main>')
@@ -371,7 +373,7 @@ def publicar(mapa, regras, e, endereco='', site_url='', onu=''):
     acoes = getattr(e, 'acoes_central', [])
     if acoes:
         nomes = {'onu_pedido': 'pedido à ONU, com caução', 'onu_resultado': 'resultado de pedido à ONU',
-                 'onu_condenar': 'condenação pela ONU', 'depor': 'Deposição Real'}
+                 'onu_condenar': 'condenação pela ONU', 'onu_arquivar': 'caso arquivado, caução devolvida', 'depor': 'Deposição Real'}
         L.append('<h2>Decisões da ONU e da Central</h2><ul>')
         for a in acoes:
             det = f" ({_e(a['detalhe'])})" if a.get('detalhe') else ''
@@ -400,11 +402,11 @@ def publicar(mapa, regras, e, endereco='', site_url='', onu=''):
         fh.write('\n'.join(L))
 
 
-def publicar_aguardando(regras, inscritos=0, impressao=None, cadastrados=0, sorteados=0, sem_jogador=(), endereco='', onu=''):
+def publicar_aguardando(regras, inscritos=0, impressao=None, cadastrados=0, sorteados=0, sem_jogador=(), endereco=''):
     """Página entre uma partida e outra: inscrições, sorteio e cadastro dos Reinos (sem nomes nem e-mails)."""
     os.makedirs(DOCS, exist_ok=True)
     open(os.path.join(DOCS, '.nojekyll'), 'w').close()
-    _publicar_jogar(regras, None, endereco, onu)
+    _publicar_jogar(regras, None, endereco)
     if not impressao:
         situacao = (f'<p class="fase">Inscrições abertas: {conta(inscritos, "inscrito", "inscritos")}.</p>'
                     f'<p>Para se inscrever, mande do seu e-mail pessoal uma mensagem com o assunto INSCRIÇÃO para '
@@ -418,7 +420,7 @@ def publicar_aguardando(regras, inscritos=0, impressao=None, cadastrados=0, sort
     html_ = ('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">'
              '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Diplomacia · Idade Média</title>'
              f'{FONTES}<style>{CSS}</style></head><body><header><h1>Diplomacia · Idade Média</h1>'
-             f'<p>Nova partida em preparação.</p>{situacao}{_contatos(endereco, onu)}{_botoes(False)}</header><main>'
+             f'<p>Nova partida em preparação.</p>{situacao}{_botoes(False)}</header><main>'
              + ('<p>Enquanto a partida não começa, o simulador já funciona: dá para treinar com a posição inicial de 4, 5 ou 6 jogadores.</p>'
                 if os.path.exists(os.path.join(DOCS, 'jogar', 'index.html')) else '')
              + _documentos()

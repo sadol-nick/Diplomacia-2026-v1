@@ -3,6 +3,7 @@ import csv
 import json
 import math
 import os
+import re
 import unicodedata
 from dataclasses import dataclass, field
 
@@ -202,6 +203,24 @@ def carregar_mapa(pasta='mapa'):
 def resolver_regiao(mapa, texto):
     """Devolve o código da região, ou None se desconhecida/ambígua."""
     return mapa.apelidos.get(normalizar(texto))
+
+
+def normalizar_frase(texto):
+    """Minúsculas e sem acento, mantendo os espaços."""
+    return ' '.join(p for p in (normalizar(x) for x in re.split(r'[^\w]+', texto)) if p)
+
+
+def ler_json(p, padrao):
+    if os.path.exists(p):
+        with open(p, encoding='utf-8') as fh:
+            return json.load(fh)
+    return padrao
+
+
+def gravar_json(p, dados, compacto=False):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as fh:
+        json.dump(dados, fh, ensure_ascii=False, indent=None if compacto else 1)
 
 
 def resolver_reino(mapa, texto):

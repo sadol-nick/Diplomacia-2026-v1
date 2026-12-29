@@ -1,4 +1,4 @@
-"""Decisões da ONU e outras ações da Central que mexem no estado da partida.
+"""Efeito das decisões da ONU (motor/casos_onu.py) e da Deposição Real no estado da partida.
 
 Toda ação fica registrada em estado.acoes_central. Assim, se a Central voltar uma fase
 (botão voltar_fase), as ações tomadas depois daquele ponto são reaplicadas sobre o estado
@@ -79,6 +79,12 @@ def aplicar(mapa, regras, estado, acao, reino, detalhe='', registrar=True):
                 msgs += aplicar(mapa, regras, estado, 'onu_condenar', reino, 'abuso', registrar=False)
         else:
             raise SystemExit('no campo detalhe, escreva procedente ou negado')
+    elif acao == 'onu_arquivar':
+        if not f['caucao']:
+            raise SystemExit(f'{reino} não tem pedido em andamento na ONU')
+        _cobrar(estado, reino, -f['caucao'])
+        msgs.append(f'A caução de {num(f["caucao"])} Coroas foi devolvida a {reino}.')
+        f['caucao'] = 0
     elif acao == 'onu_condenar':
         m = re.match(r'^grave\D*(\d)?', detalhe.strip().lower())
         grave = bool(m)

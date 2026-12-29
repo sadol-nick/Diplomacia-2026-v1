@@ -293,7 +293,9 @@ def test_voltar_fase_desfaz_e_todos_reenviam(partida):
     assert (e['turno'], e['estacao']) == (2, 'Outono')
     assert list((P.repo / 'docs' / 'turnos').glob('T01_*relatorio.pdf'))
     # ação da ONU depois da resolução: tem de sobreviver à volta
-    P.rodar('2026-12-10T09:00:00-03:00', 'onu_pedido', 'London')
+    P.mandar('lon@x.com', '2026-12-10T08:50:00-03:00', 'Acusado: Fas\nCategoria: b\nData do fato: 09/12/2026\nRelato: ofendeu a Central',
+             assunto='ONU: ofensa')
+    P.rodar('2026-12-10T09:00:00-03:00')
     # jogada "errada" de Portugal mandada depois do prazo original: descartada na volta
     P.mandar('por@x.com', '2026-12-10T10:00:00-03:00', 'I Por2-Leo2')
     assert 'VOLTAR' in P.rodar('2026-12-10T11:00:00-03:00', 'voltar_fase', 'sim', falha=True)
@@ -318,29 +320,18 @@ def test_voltar_fase_desfaz_e_todos_reenviam(partida):
     assert e['turno'] == 1 and e['prazo'].startswith('2026-12-20T23:59') and e['onu']['London']['caucao'] == 5
 
 
-def test_botoes_da_onu_e_prorrogacao(partida):
+def test_congelamento_pela_onu_e_prorrogacao(partida):
     P = partida
     _comecar(P)
-    P.rodar('2026-12-06T10:00:00-03:00', 'onu_pedido', 'Fas')
-    assert 'já tem um pedido' in P.rodar('2026-12-06T10:05:00-03:00', 'onu_pedido', 'Fas', falha=True)
-    pub = P.saidas()[-2]
-    assert pub['cco'] and 'caução de 5 Coroas' in pub['texto']
-    ext = P.saidas()[-1]
-    assert ext['para'] == ['fas@x.com'] and 'Tesouro atual: -5' in ext['texto']
-    P.rodar('2026-12-06T11:00:00-03:00', 'onu_resultado', 'Fas', 'negado')
-    P.rodar('2026-12-06T12:00:00-03:00', 'onu_pedido', 'Fas')
-    e = P.estado()
-    assert e['tesouro']['Fas'] == -15 and e['tesouro_estimado']['Fas'] == -15 and e['onu']['Fas']['negados'] == 1
-    P.rodar('2026-12-06T13:00:00-03:00', 'onu_resultado', 'Fas', 'procedente')
-    assert P.estado()['tesouro']['Fas'] == -5
-    # escada de penas
-    P.rodar('2026-12-06T14:00:00-03:00', 'onu_condenar', 'London')
-    assert 'Advertência' in P.saidas()[-2]['texto']
-    P.rodar('2026-12-06T14:10:00-03:00', 'onu_condenar', 'London')
-    assert P.estado()['tesouro']['London'] == -10
-    P.rodar('2026-12-06T14:20:00-03:00', 'onu_condenar', 'London')   # 3ª: congelamento já no Turno 1
-    assert 'congelamento do Reino no Turno 1' in P.saidas()[-2]['texto']
-    P.rodar('2026-12-06T14:30:00-03:00', 'onu_condenar', 'Aragón', 'grave')
+    # cada caso: pedido da categoria b (sem votação), defesa vencida, decisão. A escada de penas é percorrida em test_regras_aprovadas
+    P.mandar('fas@x.com', '2026-12-06T10:00:00-03:00', 'Acusado: London\nCategoria: b\nData do fato: 05/12/2026\nRelato: ofendeu', assunto='ONU: um')
+    P.mandar('por@x.com', '2026-12-06T10:00:00-03:00', 'Acusado: Aragón\nCategoria: b\nData do fato: 05/12/2026\nRelato: ofendeu', assunto='ONU: dois')
+    P.rodar('2026-12-06T10:17:00-03:00')
+    P.rodar('2026-12-08T10:17:00-03:00')
+    emails = {r: x.split(',')[0] for r, x in JOGADORES}
+    for c in P.cofre_aberto('onu.json')['casos']:
+        P.mandar(emails[c['condutor']], '2026-12-08T11:00:00-03:00', 'RESULTADO: PROCEDENTE, GRAVE 3', assunto=f"Re: [Diplomacia] ONU · caso {c['n']} · conduzir")
+    P.rodar('2026-12-08T11:17:00-03:00')
     e = P.estado()
     assert e['onu']['Aragón']['condenacoes'] == 3 and e['onu']['Aragón']['congelado_ate'] == 1
     P.mandar('lon@x.com', '2026-12-07T09:00:00-03:00', 'I Lon1-Lon2')

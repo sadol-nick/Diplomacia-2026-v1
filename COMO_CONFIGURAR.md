@@ -1,15 +1,16 @@
 # Como colocar a partida para rodar
 
-Tudo é gratuito: GitHub (repositório público, Actions e Pages) e dois Gmails comuns. Leva cerca de 40 minutos, uma vez só,
+Tudo é gratuito: GitHub (repositório público, Actions e Pages) e um Gmail comum. Leva cerca de 40 minutos, uma vez só,
 de preferência no computador. Depois disso a Central só usa os botões da seção 6.
 
-## 1. Os dois Gmails
+## 1. O Gmail do jogo
 
-1. **Gmail do jogo** (ex.: `diplomacia.medieval@gmail.com`): recebe inscrições e ordens e manda os resultados. Ninguém o abre
+1. **Gmail do jogo** (ex.: `diplomacia.medieval@gmail.com`): recebe inscrições, ordens e pedidos à ONU e manda os resultados. Ninguém o abre
    durante a partida.
 2. Nele, em Conta do Google > Segurança, ligue a **Verificação em duas etapas**. Depois abra
    `myaccount.google.com/apppasswords`, crie a senha de app "Diplomacia" e copie os 16 caracteres. Eles só aparecem uma vez.
-3. **Gmail da ONU** (ex.: `onu.diplomacia@gmail.com`): recebe os pedidos de julgamento e os votos. Só a Central usa.
+3. A ONU não tem e-mail próprio, e a Central não cuida dos casos: o programa faz tudo por este Gmail (seção 8). Não apague mensagens
+   dele durante a partida, porque as provas ficam guardadas só ali.
 
 ## 2. Repositório no GitHub
 
@@ -37,8 +38,7 @@ abre: faça os passos 1 e 2 sem fechar nem recarregar.
 | `CHAVE_ESTADO` | a chave da seção 3 |
 | `GMAIL_ENDERECO` | o Gmail do jogo |
 | `GMAIL_SENHA_APP` | a senha de app de 16 caracteres |
-| `CENTRAL_EMAIL` | o e-mail da Central, que recebe os avisos públicos e o andamento das inscrições |
-| `ONU_EMAIL` | o Gmail da ONU, que aparece na página e no rodapé dos e-mails |
+| `CENTRAL_EMAIL` | o e-mail da Central, que recebe os avisos públicos e o andamento das inscrições. Pode ser o pessoal, de qualquer provedor. Se a Central também joga, deve ser o mesmo endereço da inscrição dela: assim o programa não a sorteia nos casos em que ela é parte |
 
 Depois, em Actions > `turno` > Run workflow, rode a ação `rodar`. Se ficar verde, está tudo ligado: a página passa a mostrar o
 endereço para inscrições. Se ficar vermelha, abra a execução; a última linha diz o que falta.
@@ -66,9 +66,6 @@ Aperte um botão de cada vez e espere ficar verde. Se dois forem apertados junto
 | `prazo` | data, ex.: `2027-01-20` ou `2027-01-20 18:00` | marca outro prazo; antecipar só com 24 h de antecedência |
 | `duracoes` | ex.: `Primavera 4 1; Outono 5 2` | muda as durações padrão (Fase 2 e Fase 3) a partir da próxima fase |
 | `voltar_fase` | confirmação `VOLTAR`, data (opcional) | desfaz a última fase resolvida, só para erro do programa ou da Central. Todos reenviam as ordens até a data. Pode ser repetido, até 8 fases |
-| `onu_pedido` | Reino que pediu | registra um pedido à ONU e cobra a caução (5 Coroas, mais 5 por pedido negado antes) |
-| `onu_resultado` | Reino que pediu, detalhe `procedente` ou `negado` | devolve a caução ou a dá por perdida; do 3º pedido negado em diante, conta também como condenação |
-| `onu_condenar` | Reino condenado, detalhe vazio, `grave`, `grave 4` ou `grave 5` | aplica a próxima pena: advertência, multa, congelamento, perda de PV com congelamento, Deposição. "Grave" vai direto à 3ª, à 4ª ou à 5ª |
 | `depor` | Reino | Deposição Real de quem abandonou |
 | `prorrogar` | detalhe: nº de turnos | acrescenta turnos, por decisão unânime, antes do último turno |
 | `cadastrar` | Reino, Gmail do Reino | reserva, se o código do sorteio falhar. Nunca digite um e-mail pessoal aqui |
@@ -89,6 +86,21 @@ marcarem PRONTO.
 4. **Início:** combine o dia com o grupo e aperte `iniciar`, com a data do primeiro prazo se quiser.
 5. **Fim:** o e-mail final traz a classificação, os Tesouros e as Transferências, quem era quem e a linha para conferir a
    impressão digital do sorteio.
+
+## 8. A ONU
+
+Ninguém aperta botão nem abre caixa de e-mail. O jogador manda o pedido ao Gmail do jogo com o assunto `ONU: título`, no modelo da página
+`documentos/instrucao_onu.html`, e o programa faz o resto:
+
+1. Confere o pedido, cobra a caução e avisa todos os Reinos, sem o relato nem as provas.
+2. Conta os votos dos Reinos de fora (24 horas, SIM ou NÃO por resposta ao aviso).
+3. Manda o relato e as provas ao acusado, que tem 48 horas para se defender.
+4. Sorteia, em segredo, um Reino de fora e manda a ele o texto pronto para colar no Claude. Sem resposta em 48 horas, sorteia outro.
+5. Lê a linha `RESULTADO` da resposta, aplica a pena e manda a decisão e o dossiê a todos os Reinos.
+
+Se a Central for ofendida nessa função, ela pede do `CENTRAL_EMAIL`, e não do e-mail do seu Reino. Se for acusada, é nele que recebe o caso
+e por ele que se defende. As fotos são reencaminhadas com nome trocado e sem os metadados, mas o que aparece na imagem é
+responsabilidade de quem manda. Prazos e valores: bloco `onu` de `regras/parametros.yaml`. Instrução: `regras/instrucao_onu.txt`.
 
 ## O que acontece a cada hora
 
