@@ -101,7 +101,7 @@ Linha de conversa é ignorada e só aparece na conferência particular do jogado
 | `motor/desenho.py`, `mapa_fonte/` | mapa do turno |
 | `motor/pdf.py`, `motor/relatorio.py`, `motor/planilha.py` | PDF, Markdown/JSON e tabelas da planilha |
 | `pagina/jogar/` | formulário de ordens e simulador (HTML e JavaScript; o Juiz roda em Pyodide) |
-| `pagina/documentos/` | regras em PDF, resumo, mapas, instrução da ONU e gerador da chave do cofre |
+| `pagina/documentos/` | regras em PDF e Word, resumo, mapas, instrução da ONU e gerador da chave do cofre |
 | `.github/` | rotina horária, publicação da página e testes |
 
 `docs/` é gerada: para mudar a página, mexa em `pagina/` ou em `motor/site.py`.

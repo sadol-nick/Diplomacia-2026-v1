@@ -18,7 +18,7 @@ limites_tn:                     # máximo = floor(TN / divisor) + soma
   K: {divisor: 6, soma: 0}
 
 pilhagem:
-  modelo: v5                    # v5: verificada só no fim de cada Fase 3, sem efeito nos turnos seguintes
+  modelo: v5                    # v5: verificada a cada turno (Primavera: fim da Fase 3; Outono: depois da Fase 4), sem efeito nos turnos seguintes
   castelo_ocupado_pilha_feudo: true
   neutros_produzem_para_ocupante: true
 

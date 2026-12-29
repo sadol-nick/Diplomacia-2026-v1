@@ -260,7 +260,8 @@ def _botoes(partida):
     return ''.join(L) + '</nav><!--/jogar-->' if len(L) > 1 else ''
 
 
-DOCUMENTOS = [('regras.pdf', 'Livro de regras (PDF)'), ('unidades_e_castelos.pdf', 'Unidades e Castelos, resumo de uma página (PDF)'),
+DOCUMENTOS = [('regras.pdf', 'Livro de regras (PDF)'), ('regras.docx', 'Livro de regras (Word)'),
+              ('unidades_e_castelos.pdf', 'Unidades e Castelos, resumo de uma página (PDF)'),
               ('instrucao_onu.html', 'Como pedir um julgamento à ONU, com o texto fixo da consulta'),
               ('mapa_6_jogadores.jpg', 'Mapa inicial com 6 jogadores'), ('mapa_5_jogadores.jpg', 'Mapa inicial com 5 jogadores'),
               ('mapa_4_jogadores.jpg', 'Mapa inicial com 4 jogadores')]
