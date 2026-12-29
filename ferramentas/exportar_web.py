@@ -60,13 +60,13 @@ def exportar(pasta):
     terr, sea = L['terr'], L['sea']
     H, W = terr.shape
     ponto = desenho.pontos(terr, sea, meta, pos, np.load(pos_arq + '.rotulos.npy'))
-    jogo = (terr > 0) | (sea >= 0)
+    jogo = (terr >= 0) | (sea >= 0)
     rr, cc = np.nonzero(jogo)
     x0, y0 = max(int(cc.min()) - MARGEM, 0), max(int(rr.min()) - MARGEM, 0)
     x1, y1 = min(int(cc.max()) + MARGEM, W), min(int(rr.max()) + MARGEM, H)
     # o mar é estendido até a costa, para o toque na beirada também valer
     _, (ir, ic) = ndi.distance_transform_edt(sea < 0, return_indices=True)
-    perto = ndi.binary_dilation(sea >= 0, iterations=4) & (sea < 0) & (terr <= 0)
+    perto = ndi.binary_dilation(sea >= 0, iterations=4) & (sea < 0) & (terr < 0)
     mar = sea.copy()
     mar[perto] = sea[ir[perto], ic[perto]]
     regioes = {}

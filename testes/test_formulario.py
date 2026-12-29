@@ -5,6 +5,7 @@ import random
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -119,3 +120,27 @@ def test_simulador_em_um_arquivo_so(tmp_path):
     if shutil.which('node'):
         r = subprocess.run(['node', '--check', str(tmp_path / 'tudo.mjs')], capture_output=True, text=True)
         assert r.returncode == 0, r.stderr[-800:]
+
+
+@pytest.mark.parametrize('pasta,fonte', [('mapa', 'mapa_fonte'), ('mapa_4j', 'mapa_fonte_4j')])
+def test_mapa_da_pagina_pinta_toda_a_terra_e_nao_poe_peca_no_mar(pasta, fonte):
+    """O fundo é transparente sobre todo território (Lon1 tem o número 0 e já ficou azul), e toda peça fica em terra."""
+    import numpy as np
+    from PIL import Image
+    raiz = Path(__file__).resolve().parent.parent
+    g = json.loads((raiz / 'pagina/jogar' / f'geo_{pasta}.json').read_text(encoding='utf-8'))
+    meta = json.loads((raiz / fonte / 'meta.json').read_text(encoding='utf-8'))
+    terr = np.load(raiz / fonte / 'labels.npz')['terr']
+    a = np.array(Image.open(raiz / 'pagina/jogar' / f'fundo_{pasta}.webp').convert('RGBA'))[..., 3]
+    ex, ey = a.shape[1] / g['w'], a.shape[0] / g['h']
+    r = 20
+    yd, xd = np.ogrid[-r:r + 1, -r:r + 1]
+    disco = xd ** 2 + yd ** 2 <= r ** 2
+    for t in meta['territories']:
+        ys, xs = np.where(terr == t['id'])
+        ys, xs = ys[::29], xs[::29]
+        opaco = (a[((ys - g['y']) * ey).astype(int), ((xs - g['x']) * ex).astype(int)] > 200).mean()
+        assert opaco < 0.6, (t['code'], opaco)
+        x, y = g['regioes'][t['code']]['x'], g['regioes'][t['code']]['y']
+        terra = (terr[y - r:y + r + 1, x - r:x + r + 1][disco] >= 0).mean()
+        assert terra > (0.4 if t['code'].startswith('Mai') else 0.74), (t['code'], terra)      # Menorca e Ibiza são menores que a peça

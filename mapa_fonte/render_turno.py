@@ -136,7 +136,7 @@ add('''<defs>
 </defs>''')
 # parchment margin + sea
 if SO_FUNDO:
-    add(f'<clipPath id="foradaterra"><path clip-rule="evenodd" d="M{-M},{-M} H{W + M} V{H + M} H{-M} Z {mask_path(terr > 0, tol=0.5, smooth=2, min_len=4)}"/></clipPath>')
+    add(f'<clipPath id="foradaterra"><path clip-rule="evenodd" d="M{-M},{-M} H{W + M} V{H + M} H{-M} Z {mask_path(terr >= 0, tol=0.5, smooth=2, min_len=4)}"/></clipPath>')
     add('<g clip-path="url(#foradaterra)">')
 add(f'<rect x="{-M}" y="{-M}" width="{VW}" height="{VH}" fill="#e6d8b4"/>')
 add(f'<rect x="0" y="0" width="{W}" height="{H}" fill="url(#seagrad)"/>')

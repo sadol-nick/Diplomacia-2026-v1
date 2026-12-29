@@ -71,6 +71,12 @@ def _rasterizar(svg, png, zoom):
         cairosvg.svg2png(url=svg, write_to=png, scale=zoom)
 
 
+# onde a peça pode ficar em volta do Castelo; a primeira posição é a normal, as outras valem quando ela cairia no mar
+EM_VOLTA = [(31, -3), (-31, -3), (24, -24), (-24, -24), (0, -33), (24, 26), (-24, 26), (0, 35)]
+RAIO_PECA = 20
+TERRA_MINIMA = 0.75
+
+
 def pontos(terr, sea, meta, pos, rotulos=None):
     """Função regiao -> (x, y): onde fica a peça em cada região, fora do nome do Feudo, do número e do Castelo."""
     tid = {t['code']: t for t in meta['territories']}
@@ -91,19 +97,45 @@ def pontos(terr, sea, meta, pos, rotulos=None):
     if rotulos is not None and rotulos.shape == ocupados.shape:
         ocupados = ocupados | rotulos                   # nomes dos feudos: a peça não cobre o rótulo
 
+    r = RAIO_PECA
+    yd, xd = np.ogrid[-r:r + 1, -r:r + 1]
+    disco = xd ** 2 + yd ** 2 <= r ** 2
+    feudo_de = np.full(max(t['id'] for t in meta['territories']) + 2, -1)          # a última casa atende o -1 (nada)
+    for t in meta['territories']:
+        feudo_de[t['id']] = t['feudo']
+
+    def fatia(m, x, y):
+        """Parte do lugar da peça em que m é verdadeiro."""
+        x, y = int(round(x)), int(round(y))
+        if not (r <= x < W - r and r <= y < H - r):
+            return 0.0
+        return float(m[y - r:y + r + 1, x - r:x + r + 1][disco].mean())
+
+    def ao_lado_do_castelo(t):
+        x, y = pos['castle'][str(t['feudo'])]
+        opcoes = [(x + dx, y + dy) for dx, dy in EM_VOLTA]
+        if fatia(terr >= 0, *opcoes[0]) >= TERRA_MINIMA:
+            return opcoes[0]
+        dele = feudo_de[terr] == t['feudo']
+        coberto = ocupados & ((xx - x) ** 2 + (yy - y) ** 2 >= 16 ** 2)            # nomes, números e outros Castelos
+        return max(opcoes, key=lambda p: fatia(dele, *p) - 0.6 * fatia(coberto, *p))
+
     def ponto(regiao):
         if regiao in centro:
             return centro[regiao]
         t = tid[regiao]
         if t['castle']:
-            x, y = pos['castle'][str(t['feudo'])]
-            return x + 31, y - 3
+            return ao_lado_do_castelo(t)
         m = (terr == t['id']) & ~ocupados
         d = ndi.distance_transform_edt(m)
         if d.max() < 14:                                # território pequeno, quase todo coberto pelo nome
             d = ndi.distance_transform_edt((terr == t['id']) & livre_sem_rotulo)
-        r, c = np.unravel_index(np.argmax(d), d.shape)
-        return c + 0.5, r + 0.5
+        li, co = np.unravel_index(np.argmax(d), d.shape)
+        if fatia(terr >= 0, co, li) < TERRA_MINIMA:     # ilha pequena: vale o ponto com mais terra, mesmo sobre o número
+            ys, xs = np.nonzero(terr == t['id'])
+            passo = max(1, len(ys) // 1500)
+            li, co = max(zip(ys[::passo], xs[::passo]), key=lambda p: fatia(terr >= 0, p[1], p[0]))
+        return co + 0.5, li + 0.5
     return ponto
 
 

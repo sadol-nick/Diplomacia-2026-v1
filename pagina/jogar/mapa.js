@@ -167,9 +167,10 @@ export class Mapa {
 
   _ponto(r) {                                          // onde a peça fica na tela; ao lado do Castelo, sem cobri-lo
     const g = this.geo.regioes[r], t = this.M.territorios[r];
-    let x = g.x * this.z + this.x; const y = g.y * this.z + this.y;
-    if (t?.castelo) { const c = this.geo.castelos[t.feudo]; x = Math.max(x, c[0] * this.z + this.x + (this.tu + this.tc) * .36); }
-    return [x, y];
+    if (!t?.castelo) return [g.x * this.z + this.x, g.y * this.z + this.y];
+    // a peça sai do Castelo na direção escolhida no mapa (quase sempre à direita), e de longe se afasta o bastante para não o cobrir
+    const [cx, cy] = this.geo.castelos[t.feudo], dx = g.x - cx, dy = g.y - cy, n = Math.hypot(dx, dy) || 1, k = Math.max(this.z, (this.tu + this.tc) * .36 / n);
+    return [cx * this.z + this.x + dx * k, cy * this.z + this.y + dy * k];
   }
 
   _desenhar() {
