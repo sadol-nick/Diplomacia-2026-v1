@@ -71,8 +71,6 @@ def _rasterizar(svg, png, zoom):
         cairosvg.svg2png(url=svg, write_to=png, scale=zoom)
 
 
-# onde a peça pode ficar em volta do Castelo; a primeira posição é a normal, as outras valem quando ela cairia no mar
-EM_VOLTA = [(31, -3), (-31, -3), (24, -24), (-24, -24), (0, -33), (24, 26), (-24, 26), (0, 35)]
 RAIO_PECA = 20
 TERRA_MINIMA = 0.75
 
@@ -100,9 +98,6 @@ def pontos(terr, sea, meta, pos, rotulos=None):
     r = RAIO_PECA
     yd, xd = np.ogrid[-r:r + 1, -r:r + 1]
     disco = xd ** 2 + yd ** 2 <= r ** 2
-    feudo_de = np.full(max(t['id'] for t in meta['territories']) + 2, -1)          # a última casa atende o -1 (nada)
-    for t in meta['territories']:
-        feudo_de[t['id']] = t['feudo']
 
     def fatia(m, x, y):
         """Parte do lugar da peça em que m é verdadeiro."""
@@ -111,21 +106,12 @@ def pontos(terr, sea, meta, pos, rotulos=None):
             return 0.0
         return float(m[y - r:y + r + 1, x - r:x + r + 1][disco].mean())
 
-    def ao_lado_do_castelo(t):
-        x, y = pos['castle'][str(t['feudo'])]
-        opcoes = [(x + dx, y + dy) for dx, dy in EM_VOLTA]
-        if fatia(terr >= 0, *opcoes[0]) >= TERRA_MINIMA:
-            return opcoes[0]
-        dele = feudo_de[terr] == t['feudo']
-        coberto = ocupados & ((xx - x) ** 2 + (yy - y) ** 2 >= 16 ** 2)            # nomes, números e outros Castelos
-        return max(opcoes, key=lambda p: fatia(dele, *p) - 0.6 * fatia(coberto, *p))
-
     def ponto(regiao):
         if regiao in centro:
             return centro[regiao]
         t = tid[regiao]
         if t['castle']:
-            return ao_lado_do_castelo(t)
+            return tuple(pos['peca'][str(t['feudo'])])
         m = (terr == t['id']) & ~ocupados
         d = ndi.distance_transform_edt(m)
         if d.max() < 14:                                # território pequeno, quase todo coberto pelo nome

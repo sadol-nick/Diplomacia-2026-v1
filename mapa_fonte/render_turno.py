@@ -230,27 +230,12 @@ add(f'<line x1="{ox0:.1f}" y1="{oy0:.1f}" x2="{ox1:.1f}" y2="{oy1:.1f}" stroke="
 icons = []
 avoid = np.zeros((H, W), bool)
 castle_pos = {}
+import posicoes
+LUGARES = posicoes.castelos_e_pecas(terr, meta)
 for f in FE:
-    ct = f['terrs'][0]
-    tm = terr == ct
-    cx, cy = px(*f['city'])
-    ci, ri = int(cx), int(cy)
-    if not (0 <= ri < H and 0 <= ci < W and tm[ri, ci]):
-        # snap city into castle territory (keep a little inland)
-        inner = ndi.binary_erosion(tm, iterations=6)
-        if not inner.any():
-            inner = tm
-        rr, cc = np.nonzero(inner)
-        k = np.argmin((rr - cy) ** 2 + (cc - cx) ** 2)
-        cx, cy = cc[k] + 0.5, rr[k] + 0.5
-    else:
-        inner = ndi.binary_erosion(tm, iterations=6)
-        if inner.any() and not inner[ri, ci]:
-            rr, cc = np.nonzero(inner)
-            k = np.argmin((rr - cy) ** 2 + (cc - cx) ** 2)
-            cx, cy = cc[k] + 0.5, rr[k] + 0.5
+    cx, cy, ux, uy = LUGARES[f['id']]
     castle_pos[f['id']] = (cx, cy)
-    avoid |= disk(cx, cy, 15)
+    avoid |= disk(cx, cy - 4, 17) | disk(ux, uy, 20)          # nomes e números não ficam sob o Castelo nem sob a peça
     flag = KINGDOMS[f['kingdom']]['color'] if f['kingdom'] else '#8a8170'
     s = 1.0
     nivel = NIVEIS.get(f['abbr'], 0)
@@ -274,6 +259,48 @@ def run_len(mask, x, y, ang):
             t += 1
         tot += t
     return tot
+
+
+def caixa_do_nome(lines, size, rot, ls=1.6):
+    """Máscara pequena do retângulo que o nome e a sigla ocupam, centrada na âncora do texto."""
+    from PIL import Image, ImageDraw
+    nl = len(lines)
+    hw, hh = max(text_width(l, size, ls, 0.70) for l in lines) / 2 + 2, size * (nl + 1) / 2
+    cy_ = -(nl - 1) * size * 0.5 + nl * size / 2 - size * 0.4
+    ca, sa = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    R = int(math.hypot(hw, hh + abs(cy_))) + 2
+    pts = [(R + u * ca - (v + cy_) * sa, R + u * sa + (v + cy_) * ca) for u, v in ((-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh))]
+    im = Image.new('L', (2 * R + 1, 2 * R + 1), 0)
+    ImageDraw.Draw(im).polygon(pts, fill=1)
+    return np.array(im, float)
+
+
+def desviar(fm, x, y, rot, lines, size, name):
+    """Se o nome cobriria o Castelo ou a peça, procura outro lugar no Feudo, diminuindo ou dividindo o nome só se for preciso."""
+    from scipy.signal import fftconvolve
+    rr, cc = np.nonzero(fm)
+    r0, r1, c0, c1 = max(rr.min() - 60, 0), rr.max() + 61, max(cc.min() - 60, 0), cc.max() + 61
+    ruim, fora = avoid[r0:r1, c0:c1].astype(float), (~fm[r0:r1, c0:c1]).astype(float)
+
+    def custos(ls_, sz, ang):
+        k = caixa_do_nome(ls_, sz, ang)[::-1, ::-1]
+        return fftconvolve(ruim, k, mode='same') / k.sum(), fftconvolve(fora, k, mode='same') / k.sum()
+    if custos(lines, size, rot)[0][int(y) - r0, int(x) - c0] < 0.01:
+        return x, y, rot, lines, size
+    formas = [[name]] + ([[name.split(q, 1)[0] + ('-' if q == '-' else ''), name.split(q, 1)[1]] for q in '- ' if q in name][:1])
+    yy, xx = np.mgrid[r0:r1, c0:c1]
+    dentro = fm[r0:r1, c0:c1]
+    melhor = None
+    for forma in formas:
+        for ang in {rot, 0.0, -25.0, 25.0, -50.0, 50.0}:
+            for sz in range(max(size, 15), 10, -1):
+                a, b = custos(forma, sz, ang)
+                nota = 6 * a + 2 * b + 0.045 * (18 - sz) + 0.0012 * np.hypot(xx - x, yy - y) + 0.0012 * abs(ang - rot) + (~dentro) * 9
+                i = np.unravel_index(np.argmin(nota), nota.shape)
+                if melhor is None or nota[i] < melhor[0]:
+                    melhor = nota[i], float(i[1] + c0) + 0.5, float(i[0] + r0) + 0.5, ang, forma, sz
+    print('nome desviado:', name, 'tamanho', size, '->', melhor[5], 'ângulo', round(melhor[3]), file=sys.stderr)
+    return melhor[1:]
 
 
 labels = []
@@ -310,6 +337,10 @@ for f in FE:
         size = 20 if f['kingdom'] else 17
         while not fits(lines, size) and size > 12:
             size -= 1
+    if f['abbr'] == 'Mai':                       # ilha pequena: o nome vai no mar, logo acima dela
+        x, y, rot, lines, size = float(cc.mean()), float(rr.min()) - 26, 0.0, [name], 14
+    else:
+        x, y, rot, lines, size = desviar(fm, x, y, rot, lines, size, name)
     col = DARK[f['kingdom']] if f['kingdom'] else INK
     nl = len(lines)
     tsp = ''.join(f'<tspan x="0" dy="{(0 if i == 0 else size * 1.0):.1f}">{esc(l)}</tspan>' for i, l in enumerate(lines))
@@ -348,7 +379,7 @@ for t in TT:
 
 if os.environ.get('DIP_POS'):
     np.save(os.environ['DIP_POS'] + '.rotulos.npy', label_boxes)
-    json.dump({'castle': {str(k): [float(v[0]), float(v[1])] for k, v in castle_pos.items()}, 'num': {str(k): v for k, v in NUMPOS.items()}, 'W': W, 'H': H, 'M': M}, open(os.environ['DIP_POS'], 'w'))
+    json.dump({'castle': {str(k): [float(v[0]), float(v[1])] for k, v in castle_pos.items()}, 'peca': {str(k): list(v[2:]) for k, v in LUGARES.items()}, 'num': {str(k): v for k, v in NUMPOS.items()}, 'W': W, 'H': H, 'M': M}, open(os.environ['DIP_POS'], 'w'))
 # sea labels
 slabels = []
 landbuf = ndi.binary_dilation(group > 0, iterations=22)
