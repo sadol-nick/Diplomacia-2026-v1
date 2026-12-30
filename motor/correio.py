@@ -201,6 +201,18 @@ class _Caixa:
         return out
 
 
+def _corpo_e_resto(partes):
+    """Resposta de um FETCH: (a mensagem, tudo o que veio em volta). O Gmail manda a data ora antes, ora depois do corpo."""
+    corpo, resto = None, []
+    for p in partes or []:
+        if isinstance(p, tuple):
+            corpo = p[1] if corpo is None else corpo
+            resto.append(p[0])
+        elif p:
+            resto.append(p)
+    return corpo, b' '.join(resto)
+
+
 class Gmail(_Caixa):
     def __init__(self, endereco, senha):
         self.endereco, self.senha = endereco, senha.replace(' ', '')
@@ -235,10 +247,14 @@ class Gmail(_Caixa):
                 _, dados = im.uid('SEARCH', None, f'(SINCE {dia})')
                 for uid in (dados[0] or b'').split():
                     _, partes = im.uid('FETCH', uid, '(INTERNALDATE RFC822)')
-                    if not partes or not isinstance(partes[0], tuple):
+                    bruto, resto = _corpo_e_resto(partes)
+                    if bruto is None:
                         continue
-                    cab, bruto = partes[0][0], partes[0][1]
-                    tt = imaplib.Internaldate2tuple(cab)
+                    tt = imaplib.Internaldate2tuple(resto)
+                    if tt is None:                     # veio sem a data: pede só ela
+                        tt = imaplib.Internaldate2tuple(_corpo_e_resto(im.uid('FETCH', uid, '(INTERNALDATE)')[1])[1])
+                    if tt is None:
+                        raise SystemExit('o Gmail não informou a hora de chegada de uma mensagem; nada foi lido nesta hora')
                     recebida = datetime.fromtimestamp(time.mktime(tt), tz=timezone.utc)
                     if recebida >= desde:
                         out.append(_interpretar(bruto, recebida, self.endereco))
@@ -253,8 +269,9 @@ class Gmail(_Caixa):
                 _, dados = im.uid('SEARCH', None, 'HEADER', 'Message-ID', '"' + re.sub(r'["\\\r\n]', '', id_) + '"')
                 for uid in (dados[0] or b'').split():
                     _, partes = im.uid('FETCH', uid, '(RFC822)')
-                    if partes and isinstance(partes[0], tuple):
-                        return partes[0][1]
+                    bruto = _corpo_e_resto(partes)[0]
+                    if bruto is not None:
+                        return bruto
         return None
 
     @contextlib.contextmanager
