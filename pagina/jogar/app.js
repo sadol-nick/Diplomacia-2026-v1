@@ -425,6 +425,8 @@ function blocoResultado(res) {
     const por = {};
     for (const o of f2.ordens) (por[o.reino] ||= []).push(o);
     for (const [r, os] of Object.entries(por)) partes.push(h('h3', {}, bandeira(S, r), r), h('ul', { class: 'res' }, os.map(o => h('li', { class: CLASSE[o.status] || 'r-fato' }, h('code', {}, o.ordem), o.motivo ? ' · ' + o.motivo : ''))));
+    const parados = (f2.sem_ordens || []).filter(r => S.reinos().includes(r) && !(S.e.sem_jogador || []).includes(r));
+    if (f2.ordens.length && parados.length) partes.push(h('p', {}, `Sem ordens, todas as unidades paradas: ${parados.join(', ')}.`));
     const fatos = [...f2.retiradas_pendentes.map(p => fato(`${u(p.reino, p.tipo, p.local)} foi desalojada e pode ir para ${p.opcoes.join(', ')}`)), ...f2.dispensas_automaticas.map(a => fato(`${a.unidade}: dispensada, ${a.motivo}`)),
       ...(f2.regioes_empate.length ? [fato(`Empate, ninguém entra: ${f2.regioes_empate.join(', ')}`)] : [])];
     if (fatos.length) partes.push(h('h3', {}, 'Desalojamentos'), h('ul', { class: 'res' }, fatos));
