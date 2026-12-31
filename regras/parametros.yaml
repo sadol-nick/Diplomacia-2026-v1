@@ -21,6 +21,7 @@ pilhagem:
   modelo: v5                    # v5: verificada a cada turno (Primavera: fim da Fase 3; Outono: depois da Fase 4), sem efeito nos turnos seguintes
   castelo_ocupado_pilha_feudo: true
   neutros_produzem_para_ocupante: true
+  unidades_neutras_pilham: true   # o Território sob Unidade neutra não produz para ninguém
 
 producao:
   estacao: Primavera            # a Produção é somada ao Tesouro ao fim da Fase 3 desta estação
@@ -71,9 +72,12 @@ calendario:                     # prazos; a rotina do GitHub confere a cada hora
   duracoes:                     # dias de cada fase, contados a partir do prazo anterior
     Primavera: {ordens: 4, retiradas: 1}
     Outono:    {ordens: 5, retiradas: 2}   # no Outono, retiradas inclui a Fase 4
+  inicio_rapido: {anos: 2, ordens: 1}      # os primeiros anos têm 1 dia de ordens; no último deles a Central recebe um e-mail
+                                #   perguntando se passa às durações acima. Sem resposta, continua rápido e pergunta a cada ano
   antecedencia_para_encurtar_horas: 24     # um prazo só pode ser antecipado com esta antecedência
   adiamentos_dias: [1, 2, 3, 5, 7]         # opções do botão "adiar" da Central
   lembrete_horas_antes: 24      # aviso a quem ainda não mandou ordens; 0 desliga
+  lembrete_horas_antes_fase_curta: 8       # em fase de até 40 h, o aviso sai mais perto do prazo
   primavera_sem_retiradas_segue_direto: true   # sem retiradas pendentes na Primavera, o turno fecha na hora
   # A Central muda as durações pelo botão; as mudanças ficam em partida/calendario.json (público).
 

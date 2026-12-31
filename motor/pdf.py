@@ -210,7 +210,7 @@ def gerar(saida_pdf, mapa, regras, rel2, rel3, registro, mapa_jpg=None):
     if rel2.get('regioes_empate'):
         itens.append('Regiões com empate (ficaram vazias e não recebem retiradas): ' + _esc(', '.join(rel2['regioes_empate'])) + '.')
     if rel3.get('pilhados'):
-        itens.append('Territórios pilhados: ' + _esc(', '.join(f'{t} (para {r})' for t, r in sorted(rel3['pilhados'].items()))) + '.')
+        itens.append('Territórios pilhados: ' + _esc(', '.join(f'{t} (' + (f'para {r}' if r else 'Unidade neutra, ninguém recebe') + ')' for t, r in sorted(rel3['pilhados'].items()))) + '.')
     if not itens:
         itens.append('Nenhuma conquista, desalojamento ou pilhagem neste turno.')
     for i in itens:

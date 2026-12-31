@@ -11,7 +11,7 @@ on:
         required: true
         default: rodar
         type: choice
-        options: [rodar, sorteio, iniciar, adiar, prazo, duracoes, voltar_fase, depor, prorrogar, cadastrar, nova_partida]
+        options: [rodar, sorteio, iniciar, adiar, prazo, duracoes, ritmo_normal, ritmo_rapido, voltar_fase, depor, prorrogar, cadastrar, nova_partida]
       reino:
         description: 'Reino (depor, cadastrar)'
         required: false

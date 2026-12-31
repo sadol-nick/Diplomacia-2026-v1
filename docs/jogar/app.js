@@ -123,7 +123,7 @@ function sanear(e) {
     donos: Object.fromEntries(Object.keys(m.feudos).map(f => [f, e.donos?.[f] in m.reinos ? e.donos[f] : null])),
     niveis: Object.fromEntries(Object.keys(m.feudos).map(f => [f, Math.min(Math.max(Math.trunc(+e.niveis?.[f]) || 0, 0), T.niveis.length - 1)])),
     tesouro: Object.fromEntries(Object.keys(m.reinos).map(r => [r, +e.tesouro?.[r] || 0])),
-    pilhados: Object.fromEntries(Object.entries(e.pilhados || {}).filter(([t, r]) => t in m.territorios && r in m.reinos)),
+    pilhados: Object.fromEntries(Object.entries(e.pilhados || {}).filter(([t, r]) => t in m.territorios && (r === null || r in m.reinos))),
     regioes_empate: (Array.isArray(e.regioes_empate) ? e.regioes_empate : []).filter(reg), elevado_neste_turno: [],
     depostos: lista(e.depostos), eliminados: lista(e.eliminados), sem_jogador: lista(e.sem_jogador),
     turnos_total: Math.trunc(+e.turnos_total) || 0, onu: e.onu && typeof e.onu === 'object' && !Array.isArray(e.onu) ? e.onu : {}, prazo: '',

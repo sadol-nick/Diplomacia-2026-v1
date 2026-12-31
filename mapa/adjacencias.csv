@@ -22,14 +22,15 @@ Lon4,Ham3,S,N,Terra
 Lon4,Sta1,S,N,Terra
 Ham1,Ham2,S,N,Terra
 Ham1,Ham3,S,S,Terra e costa
-Ham1,Cor2,S,N,Terra
+Ham1,Cor2,S,S,Terra e costa
 Ham1,ECh,N,S,Costa → mar
 Ham2,Lon4,S,N,Terra
 Ham2,Ham1,S,N,Terra
 Ham2,Ham3,S,N,Terra
 Ham2,Sta1,S,N,Terra
-Ham2,Cor2,S,S,Terra e costa
+Ham2,Cor2,S,N,Terra
 Ham2,Wal3,S,N,Terra
+Ham2,Cor1,S,S,Terra e costa
 Ham2,BCh,N,S,Costa → mar
 Ham3,Lon1,S,S,Terra e costa
 Ham3,Lon4,S,N,Terra
@@ -54,17 +55,18 @@ Sta3,Sta1,S,N,Terra
 Sta3,Sta2,S,N,Terra
 Sta3,Yor1,S,S,Terra e costa
 Sta3,TWa,N,S,Costa → mar
-Cor1,Cor2,S,S,Terra e costa
+Cor1,Cor2,S,N,Terra
 Cor1,Cor3,S,S,Terra e costa
-Cor1,LyB,N,S,Costa → mar
+Cor1,Ham2,S,S,Terra e costa
 Cor1,BCh,N,S,Costa → mar
-Cor2,Ham1,S,N,Terra
-Cor2,Ham2,S,S,Terra e costa
-Cor2,Cor1,S,S,Terra e costa
+Cor2,Ham1,S,S,Terra e costa
+Cor2,Ham2,S,N,Terra
+Cor2,Cor1,S,N,Terra
+Cor2,Cor3,S,S,Terra e costa
 Cor2,ECh,N,S,Costa → mar
 Cor2,LyB,N,S,Costa → mar
-Cor2,BCh,N,S,Costa → mar
 Cor3,Cor1,S,S,Terra e costa
+Cor3,Cor2,S,S,Terra e costa
 Cor3,LyB,N,S,Costa → mar
 Cor3,BCh,N,S,Costa → mar
 Cor3,CeS,N,S,Costa → mar
@@ -152,24 +154,24 @@ Con1,Mun2,S,S,Terra e costa
 Con1,Con3,S,S,Terra e costa
 Con1,GBa,N,S,Costa → mar
 Con2,Lei1,S,S,Terra e costa
-Con2,Con3,S,N,Terra
+Con2,Con3,S,S,Terra e costa
 Con2,NCh,N,S,Costa → mar
 Con3,Lei1,S,N,Terra
 Con3,Lei2,S,N,Terra
 Con3,Con1,S,S,Terra e costa
-Con3,Con2,S,N,Terra
+Con3,Con2,S,S,Terra e costa
 Con3,NCh,N,S,Costa → mar
 Con3,GBa,N,S,Costa → mar
 Ile1,Ile2,S,N,Terra
 Ile1,Ile3,S,N,Terra
 Ile1,Ile4,S,N,Terra
-Ile1,Pon2,S,N,Terra
 Ile1,Chm1,S,N,Terra
 Ile1,Chm2,S,N,Terra
 Ile2,Ile1,S,N,Terra
 Ile2,Pon2,S,N,Terra
 Ile2,Pon3,S,N,Terra
 Ile2,Chm2,S,N,Terra
+Ile2,Ile3,S,N,Terra
 Ile3,Ile1,S,N,Terra
 Ile3,Ile4,S,N,Terra
 Ile3,Pon1,S,N,Terra
@@ -178,6 +180,7 @@ Ile3,Nor1,S,N,Terra
 Ile3,Nor3,S,N,Terra
 Ile3,Orl1,S,N,Terra
 Ile3,Orl2,S,N,Terra
+Ile3,Ile2,S,N,Terra
 Ile4,Ile1,S,N,Terra
 Ile4,Ile3,S,N,Terra
 Ile4,Chm1,S,N,Terra
@@ -189,7 +192,6 @@ Pon1,Nor1,S,S,Terra e costa
 Pon1,Fla1,S,S,Terra e costa
 Pon1,SoD,N,S,Costa → mar
 Pon1,ECh,N,S,Costa → mar
-Pon2,Ile1,S,N,Terra
 Pon2,Ile2,S,N,Terra
 Pon2,Ile3,S,N,Terra
 Pon2,Pon1,S,N,Terra
@@ -1033,7 +1035,6 @@ ECh,Nor2,N,S,Mar → costa
 ECh,SoD,N,S,Mar → mar
 ECh,LyB,N,S,Mar → mar
 ECh,SBB,N,S,Mar → mar
-LyB,Cor1,N,S,Mar → costa
 LyB,Cor2,N,S,Mar → costa
 LyB,Cor3,N,S,Mar → costa
 LyB,Bre2,N,S,Mar → costa
@@ -1051,7 +1052,6 @@ SBB,ECh,N,S,Mar → mar
 SBB,LyB,N,S,Mar → mar
 BCh,Ham2,N,S,Mar → costa
 BCh,Cor1,N,S,Mar → costa
-BCh,Cor2,N,S,Mar → costa
 BCh,Cor3,N,S,Mar → costa
 BCh,Wal2,N,S,Mar → costa
 BCh,Wal3,N,S,Mar → costa

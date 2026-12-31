@@ -18,6 +18,8 @@ def partida(tmp_path):
     repo = tmp_path / 'repo'
     shutil.copytree(RAIZ, repo, ignore=shutil.ignore_patterns('.git', 'docs', 'estado', 'privado', 'relatorios',
                                                               'turnos', 'cofre.bin', '__pycache__', '.pytest_cache'))
+    # os testes seguem as durações padrão (4+1 e 5+2); o ritmo rápido do começo tem o seu próprio teste
+    (repo / 'partida' / 'calendario.json').write_text('{"ritmo": "normal"}')
     caixa = tmp_path / 'caixa'
     sys.path.insert(0, str(repo))
     from motor import cofre
@@ -527,3 +529,43 @@ def test_pagina_do_jogo_nao_leva_nada_sigiloso(partida):
     assert 'transferencias' not in p and 'registro' not in p and '@x.com' not in json.dumps(p)
     pacote = json.loads((P.repo / 'docs' / 'jogar' / 'juiz.json').read_text())
     assert not any('estado/' in n or 'cofre' in n or 'privado' in n for n in pacote) and '@x.com' not in json.dumps(pacote)
+
+
+def test_ritmo_rapido_nos_dois_primeiros_anos_e_pergunta_a_central(partida):
+    P = partida
+    (P.repo / 'partida' / 'calendario.json').unlink()
+    P.env['CENTRAL_EMAIL'] = 'central@x.com'
+    pergunta = lambda: [s for s in P.saidas() if 'Aumentar os prazos' in s['assunto']]
+    lembretes = lambda: [s for s in P.saidas() if s['assunto'].count('Lembrete')]
+    _comecar(P)
+    assert P.estado()['prazo'].startswith('2026-12-06T23:59')
+    comeco = [s for s in P.saidas() if 'A partida começou' in s['assunto']][0]
+    assert 'Primavera: 1 dia para a Fase 2' in comeco['texto'] and 'ritmo rápido' in comeco['texto']
+    P.rodar('2026-12-06T11:00:00-03:00')
+    assert not lembretes()                                                  # num dia só, o aviso de 24 h não serve
+    P.rodar('2026-12-06T16:17:00-03:00')
+    assert len(lembretes()) == 6
+    P.rodar('2026-12-07T00:17:00-03:00')
+    assert (P.estado()['turno'], P.estado()['prazo'][:16]) == (2, '2026-12-07T23:59')
+    P.rodar('2026-12-08T00:17:00-03:00')
+    assert (P.estado()['fase'], P.estado()['prazo'][:16]) == ('retiradas', '2026-12-09T23:59')     # Outono: 2 dias, como antes
+    P.rodar('2026-12-10T00:17:00-03:00')
+    assert P.estado()['turno'] == 3 and not pergunta()
+    P.rodar('2026-12-11T00:17:00-03:00')
+    assert (P.estado()['turno'], P.estado()['estacao']) == (4, 'Outono')
+    (q,) = pergunta()
+    assert q['para'] == ['central@x.com'] and 'Ano 3' in q['assunto'] and 'ritmo_normal' in q['texto']
+    assert 'Primavera: 4 dias' in q['texto'] and 'Primavera: 1 dia' in q['texto']
+    # sem resposta continua rápido; com o botão, vale a partir da fase seguinte
+    P.rodar('2026-12-11T09:00:00-03:00', 'ritmo_normal')
+    assert P.estado()['prazo'].startswith('2026-12-11T23:59')
+    assert any('Ritmo normal' in s['assunto'] for s in P.saidas())
+    P.rodar('2026-12-12T00:17:00-03:00')
+    P.rodar('2026-12-14T00:17:00-03:00')
+    assert (P.estado()['turno'], P.estado()['prazo'][:16]) == (5, '2026-12-17T23:59')
+    assert 'já é o normal' in P.rodar('2026-12-14T09:00:00-03:00', 'ritmo_normal')
+    P.rodar('2026-12-14T10:00:00-03:00', 'ritmo_rapido')
+    assert json.loads((P.repo / 'partida' / 'calendario.json').read_text())['ritmo'] == 'rapido'
+    # uma partida nova começa rápida outra vez
+    P.rodar('2026-12-14T11:00:00-03:00', 'nova_partida', 'APAGAR')
+    assert not (P.repo / 'partida' / 'calendario.json').exists()

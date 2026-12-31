@@ -154,7 +154,7 @@ def desenhar(mapa, regras, estado, saida_jpg, titulo, movimentos=(), falhas=(), 
     ponto = pontos(terr, sea, meta, pos, np.load(pos_arq + '.rotulos.npy') if os.path.exists(pos_arq + '.rotulos.npy') else None)
 
     camadas = []
-    # pilhagem: hachurado na cor de quem recebe a Produção
+    # pilhagem: hachurado na cor de quem recebe a Produção (cinza: Unidade neutra, ninguém recebe)
     if pilhados:
         defs = []
         for i, (t, r) in enumerate(sorted(pilhados.items())):

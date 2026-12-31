@@ -19,3 +19,16 @@ jobs:
           cache: pip
       - run: pip install -q -r requirements.txt
       - run: python -m pytest -q testes
+  # Desenha um mapa de verdade: os testes pulam o desenho, e uma dependência faltando só apareceria no início da partida.
+  desenho:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin >/dev/null
+      - run: pip install -q -r requirements.txt
+      - run: python ferramentas/desenhar_inicio.py 4 mapa.jpg

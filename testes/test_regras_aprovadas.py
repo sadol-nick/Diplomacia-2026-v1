@@ -1,5 +1,5 @@
 """Pontos das regras finais (v5.0 aprovada) que não vêm de um exemplo do livro."""
-from motor import economia, onu, turno
+from motor import economia, onu, relatorio, turno
 from motor.dados import carregar_mapa, carregar_regras
 from motor.estado import Unidade, estado_inicial
 from testes.util import jogar, minimapa, st
@@ -45,6 +45,27 @@ def test_campo_ocupado_pelo_dono_nao_e_pilhado_se_o_castelo_e_dele():
     e = _vazio()
     e.unidades += [Unidade('Aragón', 'A', 'Ara2'), Unidade('Fas', 'A', 'Ara3')]
     assert economia.calcular_pilhagem(M, R, e) == {'Ara3': 'Fas'}
+
+
+def test_unidade_neutra_pilha_e_ninguem_recebe():
+    """Bretagne é de Île-de-France, mas a Infantaria neutra continua em Bre3."""
+    e = _vazio()
+    e.donos['Bre'] = 'Île-de-France'
+    e.fase = 'retiradas'
+    e.unidades += [Unidade(None, 'I', 'Bre3'), Unidade(None, 'I', 'Cas3')]          # Castilla é neutra: nada a pilhar
+    assert economia.calcular_pilhagem(M, R, e) == {'Bre3': None}
+    sem = e.copia()
+    sem.unidades = []
+    antes = {r: economia.producao(M, R, sem, {})[0].get(r, 0) for r in M.reinos}
+    ganho, det = economia.producao(M, R, e, {'Bre3': None})
+    assert ganho['Île-de-France'] == antes['Île-de-France'] - 1 and sum(ganho.values()) == sum(antes.values()) - 1
+    assert det['Île-de-France']['perdido'] == 1 and None not in det
+    _, rel, priv = turno.fase_retiradas_e_atualizacao(M, R, e, {})
+    assert rel['pilhados'] == {'Bre3': None}
+    assert 'ninguém recebe' in relatorio._md(rel)
+    # com o Castelo tomado por outro Reino, o Campo sob a Unidade neutra continua sem dar nada a ninguém
+    e.unidades.append(Unidade('Fas', 'K', 'Bre1'))
+    assert economia.calcular_pilhagem(M, R, e) == {'Bre1': 'Fas', 'Bre2': 'Fas', 'Bre3': None}
 
 
 def test_passagem_nao_pilha_nem_conquista():

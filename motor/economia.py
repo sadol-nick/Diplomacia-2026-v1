@@ -51,7 +51,7 @@ def indicadores(mapa, regras, estado):
 
 # ------------------------------------------------------------------ Pilhagem (modelo v5)
 def calcular_pilhagem(mapa, regras, estado):
-    """território -> Reino beneficiado, segundo a situação ao fim da Fase 3."""
+    """território -> Reino que recebe a Produção, segundo a situação ao fim da Fase 3; None: Unidade neutra em cima, ninguém recebe."""
     pil = {}
     ocup = {u.local: u for u in estado.unidades if mapa.eh_terra(u.local)}
     castelo_tomado = {}
@@ -64,6 +64,10 @@ def calcular_pilhagem(mapa, regras, estado):
         f = mapa.feudo_de(t)
         dono = estado.donos.get(f)
         u = ocup.get(t)
+        if u and u.reino is None and regras.p['pilhagem'].get('unidades_neutras_pilham', True):
+            if dono is not None:
+                pil[t] = None
+            continue
         if u and u.reino and not u.passagem and u.reino != dono:
             if dono is None and not regras.p['pilhagem']['neutros_produzem_para_ocupante']:
                 continue
@@ -84,8 +88,9 @@ def producao(mapa, regras, estado, pilhados):
         for t in f.territorios:
             v = producao_territorio(mapa, regras, estado, t)
             if t in pilhados:
-                ganho[pilhados[t]] += v
-                detalhe[pilhados[t]]['pilhagem'] += v
+                if pilhados[t] is not None:
+                    ganho[pilhados[t]] += v
+                    detalhe[pilhados[t]]['pilhagem'] += v
                 if dono:
                     detalhe[dono]['perdido'] += v
             elif dono:

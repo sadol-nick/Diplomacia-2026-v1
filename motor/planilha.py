@@ -18,7 +18,7 @@ def tabelas(mapa, regras, estado, rel2, rel3):
         n = estado.niveis.get(f.sigla, 0)
         feudos.append([f.sigla, f.nome, f.grupo, estado.donos.get(f.sigla) or 'neutro', regras.niveis[n].hierarquia,
                        regras.niveis[n].castelo, len(f.territorios),
-                       ', '.join(f'{t}→{pil[t]}' for t in f.territorios if t in pil)])
+                       ', '.join(f'{t}→{pil[t] or "ninguém"}' for t in f.territorios if t in pil)])
     unidades = [['Reino', 'Tipo', 'Unidade', 'Local', 'Mercenária', 'Em passagem']]
     for u in sorted(estado.unidades, key=lambda u: (u.reino or 'zz', u.local)):
         unidades.append([u.reino or 'neutro', u.tipo, regras.unidades[u.tipo].nome, u.local,

@@ -152,13 +152,16 @@ export class Posicao {
       ? Object.fromEntries(Object.keys(this.M.feudos).map(f => [f, this.donoNaFase4(f, ret)])) : this.e.donos;
   }
 
-  // território -> Reino que pilha, pela posição que está na tela (a mesma conta do Juiz)
+  // território -> Reino que pilha (null: Unidade neutra em cima, ninguém recebe), pela posição que está na tela (a mesma conta do Juiz)
   pilhados(donos = this.e.donos) {
     const out = {}, regra = this.T.pilhagem, invasor = (t, d) => { const u = this.em.get(t); return u && u.reino && !u.passagem && u.reino !== d ? u.reino : null; };
     for (const [f, x] of Object.entries(this.M.feudos)) {
       const d = donos[f] ?? null, tomado = regra.castelo ? invasor(x.castelo, d) : null;
       if (d === null && !regra.neutros) continue;
-      for (const t of x.territorios) { const r = invasor(t, d) || tomado; if (r) out[t] = r; }
+      for (const t of x.territorios) {
+        if (regra.neutras && this.em.get(t)?.reino === null) { if (d !== null) out[t] = null; continue; }
+        const r = invasor(t, d) || tomado; if (r) out[t] = r;
+      }
     }
     return out;
   }

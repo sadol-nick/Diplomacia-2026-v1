@@ -14,6 +14,8 @@
   adiar DIAS                  adia o prazo da fase atual
   prazo DATA                  marca o prazo da fase atual (antecipar só com 24 h de antecedência)
   duracoes TEXTO              muda as durações padrão, ex.: "Primavera 4 1; Outono 5 2"
+  ritmo_normal                passa às durações padrão (a partida começa no ritmo rápido: 1 dia de ordens)
+  ritmo_rapido                volta ao ritmo rápido
   depor REINO                 Deposição Real
   nova_partida APAGAR         arquiva a partida e começa o cadastro de uma nova
   chave                       gera uma CHAVE_ESTADO nova (para criar o segredo)
@@ -71,6 +73,9 @@ def carregar_jogadores():
 
 # o que vale para um Reino na fase: o texto da última mensagem com ordens e se ele está pronto
 Valida = namedtuple('Valida', 'texto remetente recebida pronto')
+
+
+_RITMO = {'normal': 'normal', 'rapido': 'rápido'}
 
 
 def _empilhar(e, automatica=False):
@@ -317,8 +322,11 @@ class Rotina(CasosONU):
 
     # -------------------------------------------------------------- lembrete
     def lembrar(self, e, vale):
-        h = float(self.regras.p['calendario'].get('lembrete_horas_antes', 0) or 0)
+        cal = self.regras.p['calendario']
+        h = float(cal.get('lembrete_horas_antes', 0) or 0)
         prazo = datetime.fromisoformat(e.prazo)
+        if h and prazo - datetime.fromisoformat(e.aberta_em) <= timedelta(hours=40):
+            h = min(h, float(cal.get('lembrete_horas_antes_fase_curta', h)))
         if not h or e.lembrete_enviado or not (prazo - timedelta(hours=h) <= self.agora < prazo):
             return
         if e.fase == 'ordens':
@@ -390,6 +398,9 @@ class Rotina(CasosONU):
         _salvar(novo, 'inicio')
         arqs = saidas.fechar_turno(self.mapa, self.regras, novo, rel, arq)
         self.diario.append(f'{_rotulo(e)}: turno encerrado')
+        ultimo = novo.turnos_total or self.regras.p['partida']['turnos']
+        if novo.fase == 'ordens' and novo.turno < ultimo and calendario.hora_de_perguntar(self.regras, novo.turno, novo.estacao):
+            self.perguntar_ritmo(novo)
         if novo.fase == 'encerrada':
             rev = rel.get('revelacao', {})
             txt = ('A partida terminou.\n\nClassificação final:\n'
@@ -462,7 +473,7 @@ class Rotina(CasosONU):
                      'mensagem com ordens recebida até o prazo.\n\n'
                      + self.diretorio()
                      + (f'\nSem jogador nesta partida, tratado como neutro: {", ".join(sem)}.\n' if sem else '')
-                     + '\nDurações das fases: ' + calendario.resumo_duracoes(self.regras) + '.',
+                     + '\nDurações das fases: ' + calendario.resumo_duracoes(self.regras) + '.' + calendario.nota_ritmo(self.regras),
                      [site.reduzir(jpg, jpg[:-4] + '_email.jpg', 1600)])
         self.diario.append('partida iniciada')
         return e
@@ -686,6 +697,27 @@ class Rotina(CasosONU):
                          'A Central mudou as durações padrão. Valem a partir da próxima fase; o prazo atual não muda.\n'
                          + calendario.resumo_duracoes(self.regras) + '.')
         self.diario.append('durações alteradas')
+
+    def mudar_ritmo(self, novo):
+        if calendario.ritmo(self.regras) == novo:
+            self.diario.append(f'o ritmo já é o {_RITMO[novo]}; nada mudou')
+            return
+        calendario.gravar_duracoes(novo_ritmo=novo)
+        if self.por_reino:
+            self.publico(f'Ritmo {_RITMO[novo]} dos prazos',
+                         f'A Central passou a partida para o ritmo {_RITMO[novo]}. Vale a partir da próxima fase; o prazo atual não muda.\n'
+                         + calendario.resumo_duracoes(self.regras) + '.')
+        self.diario.append(f'ritmo {_RITMO[novo]}')
+
+    def perguntar_ritmo(self, e):
+        self._avisar_central(f'Aumentar os prazos a partir do Ano {e.turno // 2 + 1}?',
+                             f'Começou o {_rotulo(e)}, o último turno do Ano {e.turno // 2} da partida, ainda no ritmo rápido.\n\n'
+                             f'Hoje: {calendario.resumo_duracoes(self.regras)}.\n'
+                             f'No ritmo normal: {calendario.resumo_duracoes(self.regras, "normal")}.\n\n'
+                             'Para passar ao ritmo normal, aperte o botão ritmo_normal (GitHub, Actions, turno, Run workflow) antes de este '
+                             'turno terminar. Para outras durações, use o botão duracoes. Todos os Reinos são avisados da mudança.\n\n'
+                             'Para continuar no ritmo rápido, não faça nada: eu pergunto de novo no ano que vem.')
+        self.diario.append('pergunta sobre o ritmo enviada à Central')
 
     # -------------------------------------------------------------- correções
     def voltar_fase(self, confirmacao, data=''):
@@ -915,6 +947,8 @@ def main(argv):
         rot.marcar_prazo(' '.join(arg))
     elif acao == 'duracoes':
         rot.mudar_duracoes(' '.join(arg))
+    elif acao in ('ritmo_normal', 'ritmo_rapido'):
+        rot.mudar_ritmo(acao[6:])
     elif acao == 'nova_partida':
         rot.nova_partida(' '.join(arg))
     elif acao == 'depor':
@@ -931,7 +965,7 @@ def main(argv):
         raise SystemExit(f'ação desconhecida: {acao}')
     mudou = cofre.assinatura() != antes
     # sem partida em andamento a página é refeita sempre: sai igual se nada mudou, e pega na hora um endereço recém-cadastrado
-    if mudou or acao == 'duracoes' or not os.path.exists(ATUAL) or not os.path.exists(os.path.join(site.DOCS, 'index.html')):
+    if mudou or acao in ('duracoes', 'ritmo_normal', 'ritmo_rapido') or not os.path.exists(ATUAL) or not os.path.exists(os.path.join(site.DOCS, 'index.html')):
         _publicar(rot)
     if mudou:
         cofre.fechar(chave)

@@ -35,8 +35,8 @@ que o `.gitignore` impede de irem para o repositório.
 | Guarnições iniciais (Reinos e neutros) | `partida/posicao_inicial.csv` | uma linha por unidade |
 | Partida com 5 jogadores | `regras/parametros.yaml` (bloco `jogadores`) e `partida/guarnicoes_5_jogadores.csv` | Reino sem jogador e guarnições trocadas |
 | Partida com 4 jogadores | `mapa_4j/`, `mapa_fonte_4j/`, `partida/posicao_inicial_4j.csv` | mapa reduzido gerado por `python ferramentas/variante_4j.py`; não editar à mão, editar o gerador |
-| Durações padrão das fases, horário dos prazos, lembrete | `regras/parametros.yaml` (`calendario`) | `Outono: {ordens: 5, retiradas: 2}` |
-| Ajustes de prazo durante a partida | botão da Central (Actions > turno) | adiar, prazo, duracoes |
+| Durações padrão das fases, ritmo rápido dos primeiros anos, horário dos prazos, lembrete | `regras/parametros.yaml` (`calendario`) | `Outono: {ordens: 5, retiradas: 2}` |
+| Ajustes de prazo durante a partida | botão da Central (Actions > turno) | adiar, prazo, duracoes, ritmo_normal, ritmo_rapido |
 
 Depois de qualquer mudança, rode `python -m pytest -q testes`. Os testes reproduzem os exemplos do livro de
 regras; se uma regra mudar de propósito, o teste do exemplo correspondente precisa ser ajustado junto.

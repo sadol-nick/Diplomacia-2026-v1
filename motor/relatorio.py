@@ -39,7 +39,7 @@ def _md(rel):
         L.append('')
     if rel.get('pilhados'):
         L.append('## Territórios pilhados')
-        L += [f'- {t}: Produção vai para {r}' for t, r in sorted(rel['pilhados'].items())]
+        L += [f'- {t}: ' + (f'Produção vai para {r}' if r else 'Unidade neutra em cima, ninguém recebe a Produção') for t, r in sorted(rel['pilhados'].items())]
         L.append('')
     if rel.get('conquistas'):
         L.append('## Feudos conquistados')

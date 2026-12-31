@@ -2,13 +2,13 @@ origem,destino,exercito,nau,tipo
 Ile1,Ile2,S,N,Terra
 Ile1,Ile3,S,N,Terra
 Ile1,Ile4,S,N,Terra
-Ile1,Pon2,S,N,Terra
 Ile1,Chm1,S,N,Terra
 Ile1,Chm2,S,N,Terra
 Ile2,Ile1,S,N,Terra
 Ile2,Pon2,S,N,Terra
 Ile2,Pon3,S,N,Terra
 Ile2,Chm2,S,N,Terra
+Ile2,Ile3,S,N,Terra
 Ile3,Ile1,S,N,Terra
 Ile3,Ile4,S,N,Terra
 Ile3,Pon1,S,N,Terra
@@ -17,6 +17,7 @@ Ile3,Nor1,S,N,Terra
 Ile3,Nor3,S,N,Terra
 Ile3,Orl1,S,N,Terra
 Ile3,Orl2,S,N,Terra
+Ile3,Ile2,S,N,Terra
 Ile4,Ile1,S,N,Terra
 Ile4,Ile3,S,N,Terra
 Ile4,Chm1,S,N,Terra
@@ -28,7 +29,6 @@ Pon1,Nor1,S,S,Terra e costa
 Pon1,Fla1,S,S,Terra e costa
 Pon1,SoD,N,S,Mar
 Pon1,ECh,N,S,Mar
-Pon2,Ile1,S,N,Terra
 Pon2,Ile2,S,N,Terra
 Pon2,Ile3,S,N,Terra
 Pon2,Pon1,S,N,Terra

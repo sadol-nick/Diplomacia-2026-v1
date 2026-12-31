@@ -343,7 +343,7 @@ def publicar(mapa, regras, e, endereco='', site_url=''):
         if endereco:
             L.append(f'<p>Ordens para <a href="mailto:{_e(endereco)}">{_e(endereco)}</a>, sempre do e-mail do seu Reino.</p>')
         L.append(_contatos(endereco))
-        L.append(f'<p><small>Durações das fases: {_e(calendario.resumo_duracoes(regras))}. '
+        L.append(f'<p><small>Durações das fases: {_e(calendario.resumo_duracoes(regras))}.{_e(calendario.nota_ritmo(regras))} '
                  'Todo prazo vence às 23h59; mudanças de prazo são feitas pela Central e avisadas por e-mail.</small></p>')
     L.append('</header><main>')
     if e.fase == 'retiradas' and e.retiradas:

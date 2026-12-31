@@ -61,16 +61,22 @@ Aperte um botão de cada vez e espere ficar verde. Se dois forem apertados junto
 | Ação | Campos | Uso |
 |---|---|---|
 | `sorteio` | | sorteia os Reinos entre os inscritos (4, 5 ou 6) e avisa cada um, em particular, do seu Reino e de um código |
-| `iniciar` | data (opcional) | começa a partida; a data é o primeiro prazo. Sem ela, vale a duração padrão |
+| `iniciar` | data (opcional) | começa a partida; a data é o primeiro prazo. Sem ela, vale 1 dia, do ritmo rápido |
 | `adiar` | dias (1, 2, 3, 5 ou 7) | adia o prazo da fase atual, antes que ele vença |
 | `prazo` | data, ex.: `2027-01-20` ou `2027-01-20 18:00` | marca outro prazo; antecipar só com 24 h de antecedência |
-| `duracoes` | ex.: `Primavera 4 1; Outono 5 2` | muda as durações padrão (Fase 2 e Fase 3) a partir da próxima fase |
+| `duracoes` | ex.: `Primavera 4 1; Outono 5 2` | muda as durações (Fase 2 e Fase 3) a partir da próxima fase, e encerra o ritmo rápido |
+| `ritmo_normal` | | passa às durações normais (Primavera 4 + 1 dias, Outono 5 + 2) a partir da próxima fase |
+| `ritmo_rapido` | | volta a 1 dia de negociação e ordens |
 | `voltar_fase` | confirmação `VOLTAR`, data (opcional) | desfaz a última fase resolvida, só para erro do programa ou da Central. Todos reenviam as ordens até a data. Pode ser repetido, até 8 fases |
 | `depor` | Reino | Deposição Real de quem abandonou |
 | `prorrogar` | detalhe: nº de turnos | acrescenta turnos, por decisão unânime, antes do último turno |
 | `cadastrar` | Reino, Gmail do Reino | reserva, se o código do sorteio falhar. Nunca digite um e-mail pessoal aqui |
 | `nova_partida` | confirmação `APAGAR` | arquiva a partida e zera inscrições, sorteio e cadastro |
 | `rodar` | | roda a rotina agora, sem esperar a hora cheia |
+
+**Ritmo rápido:** toda partida começa com 1 dia para negociação e ordens; as retiradas não mudam. No último turno do 2º ano, a
+Central recebe um e-mail perguntando se os prazos aumentam. Para aumentar, aperte `ritmo_normal`. Sem resposta, o ritmo rápido
+continua, e a pergunta volta a cada ano. Para mudar o número de anos: `inicio_rapido`, em `regras/parametros.yaml`.
 
 Não existe botão para encerrar uma fase antes do prazo, porque a Central também joga. A fase só adianta se todos os Reinos
 marcarem PRONTO.
@@ -106,7 +112,7 @@ responsabilidade de quem manda. Prazos e valores: bloco `onu` de `regras/paramet
 
 1. Lê no Gmail do jogo, inclusive no spam, as mensagens chegadas desde o início da fase.
 2. Responde a cada Reino, em particular, como cada ordem foi lida, se vale e quais unidades ficaram sem ordem.
-3. Na véspera do prazo, avisa quem ainda não mandou ordens.
+3. Cerca de 24 horas antes do prazo, ou 8 horas nas fases de 1 dia, avisa quem ainda não mandou ordens.
 4. Vencido o prazo, ou com todos os Reinos prontos, resolve a fase com a última mensagem de ordens de cada Reino.
 5. Grava a partida no repositório e publica a página; só então envia os e-mails.
 

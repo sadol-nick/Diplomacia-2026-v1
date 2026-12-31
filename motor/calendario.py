@@ -3,6 +3,7 @@
 Cada fase dura um número fixo de dias (por estação), contado a partir do prazo anterior, e vence sempre
 no mesmo horário (23h59). A Central ajusta pelo botão do GitHub: adia, marca outra data ou muda as durações.
 As durações alteradas ficam em partida/calendario.json, público, para todos verem.
+A partida começa em ritmo rápido (inicio_rapido, em regras/parametros.yaml): 1 dia de ordens até a Central passar ao ritmo normal.
 """
 import json
 import os
@@ -33,13 +34,32 @@ def _hora(regras):
     return h, m
 
 
-def duracoes(regras):
-    """{estacao: {'ordens': dias, 'retiradas': dias}}, já com os ajustes da Central."""
-    d = {e: dict(v) for e, v in regras.p['calendario']['duracoes'].items()}
+def _ajustes():
     if os.path.exists(AJUSTES):
         with open(AJUSTES, encoding='utf-8') as fh:
-            for e, v in json.load(fh).get('duracoes', {}).items():
-                d.setdefault(e, {}).update({k: int(x) for k, x in v.items()})
+            return json.load(fh)
+    return {}
+
+
+def ritmo(regras):
+    """'rapido' ou 'normal'. Toda partida começa no rápido, se as regras tiverem inicio_rapido."""
+    return _ajustes().get('ritmo') or ('rapido' if regras.p['calendario'].get('inicio_rapido') else 'normal')
+
+
+def hora_de_perguntar(regras, turno, estacao):
+    """No Outono do último ano rápido, e de cada ano seguinte enquanto o ritmo não mudar."""
+    r = regras.p['calendario'].get('inicio_rapido')
+    return bool(r) and ritmo(regras) == 'rapido' and estacao == 'Outono' and turno >= 2 * int(r['anos'])
+
+
+def duracoes(regras, qual=None):
+    """{estacao: {'ordens': dias, 'retiradas': dias}}, já com os ajustes da Central. qual: 'rapido' ou 'normal' (padrão: o atual)."""
+    d = {e: dict(v) for e, v in regras.p['calendario']['duracoes'].items()}
+    for e, v in _ajustes().get('duracoes', {}).items():
+        d.setdefault(e, {}).update({k: int(x) for k, x in v.items()})
+    if (qual or ritmo(regras)) == 'rapido':
+        for v in d.values():
+            v['ordens'] = int(regras.p['calendario']['inicio_rapido']['ordens'])
     return d
 
 
@@ -93,12 +113,12 @@ def ler_duracoes(texto):
     return out
 
 
-def gravar_duracoes(novas):
-    atual = {}
-    if os.path.exists(AJUSTES):
-        with open(AJUSTES, encoding='utf-8') as fh:
-            atual = json.load(fh)
-    atual.setdefault('duracoes', {}).update(novas)
+def gravar_duracoes(novas=None, novo_ritmo='normal'):
+    """Durações escolhidas à mão valem como estão: por isso também encerram o ritmo rápido."""
+    atual = _ajustes()
+    atual['ritmo'] = novo_ritmo
+    if novas:
+        atual.setdefault('duracoes', {}).update(novas)
     os.makedirs(os.path.dirname(AJUSTES), exist_ok=True)
     with open(AJUSTES, 'w', encoding='utf-8') as fh:
         json.dump(atual, fh, ensure_ascii=False, indent=1)
@@ -108,8 +128,15 @@ def por_extenso(t):
     return f"{NOMES[t.weekday()]}, {t:%d/%m/%Y} às {t:%H:%M}"
 
 
-def resumo_duracoes(regras):
-    d = duracoes(regras)
+def nota_ritmo(regras):
+    if ritmo(regras) != 'rapido':
+        return ''
+    return (f' Este é o ritmo rápido dos {regras.p["calendario"]["inicio_rapido"]["anos"]} primeiros anos; '
+            'depois deles a Central decide se os prazos aumentam, e todos são avisados.')
+
+
+def resumo_duracoes(regras, qual=None):
+    d = duracoes(regras, qual)
     dias = lambda n: conta(n, 'dia', 'dias')
     return '; '.join(f'{e}: {dias(v["ordens"])} para a Fase 2 e {dias(v["retiradas"])} para {"as Fases 3 e 4" if e == "Outono" else "a Fase 3"}'
                      for e, v in d.items())
