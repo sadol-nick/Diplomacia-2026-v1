@@ -265,7 +265,7 @@ def test_partida_com_4_jogadores_usa_o_mapa_reduzido(partida):
     P.rodar('2026-12-02T16:00:00-03:00', 'rodar')
     P.rodar('2026-12-03T10:00:00-03:00', 'iniciar')
     e = P.estado()
-    assert e['mapa'] == 'mapa_4j' and not e['sem_jogador'] and len(e['unidades']) == 46
+    assert e['mapa'] == 'mapa_4j' and not e['sem_jogador'] and len(e['unidades']) == 45
     # primeiro turno no mapa reduzido: o programa precisa reabrir o mapa certo
     P.mandar(contas['Aragón'], '2026-12-04T10:00:00-03:00', 'A Val1-Val2')
     P.rodar('2026-12-04T11:00:00-03:00')

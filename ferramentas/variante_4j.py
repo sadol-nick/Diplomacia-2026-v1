@@ -33,7 +33,9 @@ FUSOES = {
 }
 SOMEM = {'Mal', 'LaM'}          # feudos absorvidos pelas fusões
 CIDADE = {'Gra': (-3.60, 37.18), 'Mur': (-0.99, 37.60)}
-SEM_GUARNICAO = {'Lim1'}        # Castelo de Limoges vazio: compensa Aquitaine, como Champagne compensa Île-de-France
+# Castelos vazios além de Champagne (que compensa Île-de-France): Limoges compensa Aquitaine; Septimanie compensa Aragón, que no
+# mapa inteiro alcança La Mancha no 1º ano, e aqui ela faz parte de Murcia
+SEM_GUARNICAO = {'Lim1', 'Sep1'}
 
 
 def ler(nome):

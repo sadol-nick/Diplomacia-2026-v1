@@ -127,8 +127,8 @@ def test_mapa_reduzido_de_4_jogadores():
     assert any(d.startswith('Gra') for t in m4.feudos['Sev'].territorios for d in m4.exercito.get(t, ()))
     assert not any(d.startswith('Tan') for ds in m4.exercito.values() for d in ds)       # sem travessia de Gibraltar
     e = estado_inicial(m4, R, arquivo=c4['posicao'])
-    assert e.mapa == 'mapa_4j' and len(e.unidades) == 46
-    assert e.unidade_em('Chm1') is None and e.unidade_em('Lim1') is None and e.unidade_em('Gra1').tipo == 'A'
+    assert e.mapa == 'mapa_4j' and len(e.unidades) == 45
+    assert e.unidade_em('Chm1') is None and e.unidade_em('Lim1') is None and e.unidade_em('Sep1') is None and e.unidade_em('Gra1').tipo == 'A'
     for r in m4.reinos:
         assert sorted(u.tipo for u in e.unidades if u.reino == r) == ['A', 'A', 'I']
     # um turno resolvido no mapa reduzido
